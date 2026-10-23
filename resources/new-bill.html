@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="es" class="h-full"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva Factura o Servicio — FinanzApp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'outline': '#E2E8F0',
+        'outline-variant': '#CBD5E1',
+        'light-primary': '#121316',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F1F3F5',
+        'light-on-primary-container': '#121316',
+        'light-secondary': '#475467',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2F4F7',
+        'light-on-secondary-container': '#1D2939',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#101828',
+        'light-surface-variant': '#F8F9FA',
+        'light-on-surface-variant': '#667085',
+        'light-background': '#F2F4F7',
+        'light-on-background': '#101828',
+        'dark-primary': '#F8F9FA',
+        'dark-on-primary': '#121316',
+        'dark-primary-container': '#1E2229',
+        'dark-on-primary-container': '#F8F9FA',
+        'dark-secondary': '#98A2B3',
+        'dark-on-secondary': '#121316',
+        'dark-secondary-container': '#1F242F',
+        'dark-on-secondary-container': '#EAECF0',
+        'dark-surface': '#16191F',
+        'dark-on-surface': '#F8F9FA',
+        'dark-surface-variant': '#1F232B',
+        'dark-on-surface-variant': '#98A2B3',
+        'dark-background': '#0E1014',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Mobile Device Shell Frame (390px max-width) -->
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-8 shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Status Bar -->
+    <header class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10">
+      <span class="font-headline text-[14px] font-semibold">9:41</span>
+      <div class="flex items-center gap-1.5 text-light-on-surface">
+        <span class="material-symbols-outlined text-[17px]">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[17px]">wifi</span>
+        <span class="material-symbols-outlined text-[20px]">battery_full</span>
+      </div>
+    </header>
+
+    <!-- Contextual Header (Task Flow Archetype) -->
+    <div class="px-6 py-2 flex items-center justify-between">
+      <a href="../servicios-mensuales/ServiciosMensuales.html" class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm" aria-label="Cancelar y volver">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </a>
+      <h1 class="font-headline text-headline-sm font-bold text-light-on-surface text-center" data-design-text-token="headline-sm">Nueva Factura</h1>
+      <button type="button" class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface transition-colors shadow-sm" title="Ayuda / Escaneo QR" aria-label="Escanear código de barras">
+        <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+      </button>
+    </div>
+
+    <!-- Main Form Content -->
+    <main class="px-5 pt-3 flex-1 flex flex-col gap-5 overflow-y-auto">
+
+      <!-- Header description card -->
+      <div class="bg-light-surface p-4 rounded-xl border border-outline/40 shadow-sm flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0">
+          <span class="material-symbols-outlined text-[22px]">receipt</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-body-md font-semibold text-light-on-surface">Programación de Pago Recurrente</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Registra tu servicio para recibir alertas de vencimiento mes a mes.</p>
+        </div>
+      </div>
+
+      <form id="form-factura" class="flex flex-col gap-4" onsubmit="event.preventDefault(); alert(&#39;¡Factura guardada con éxito!&#39;); window.location.href=&#39;../servicios-mensuales/ServiciosMensuales.html&#39;;">
+        
+        <!-- 1. Tipo o Categoría del Servicio -->
+        <div class="flex flex-col gap-2">
+          <label class="font-label text-label-md font-semibold text-light-on-surface">Tipo de Servicio</label>
+          <div class="grid grid-cols-5 gap-2">
+            
+            <label class="cursor-pointer">
+              <input type="radio" name="categoria" value="agua" class="peer sr-only">
+              <div class="p-2.5 rounded-lg border border-outline bg-light-surface peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary flex flex-col items-center gap-1 transition-all text-center">
+                <span class="material-symbols-outlined text-[20px]">water_drop</span>
+                <span class="font-label text-[10px] font-semibold">Agua</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="categoria" value="luz" checked class="peer sr-only">
+              <div class="p-2.5 rounded-lg border border-outline bg-light-surface peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary flex flex-col items-center gap-1 transition-all text-center">
+                <span class="material-symbols-outlined text-[20px]">bolt</span>
+                <span class="font-label text-[10px] font-semibold">Luz</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="categoria" value="gas" class="peer sr-only">
+              <div class="p-2.5 rounded-lg border border-outline bg-light-surface peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary flex flex-col items-center gap-1 transition-all text-center">
+                <span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+                <span class="font-label text-[10px] font-semibold">Gas</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="categoria" value="internet" class="peer sr-only">
+              <div class="p-2.5 rounded-lg border border-outline bg-light-surface peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary flex flex-col items-center gap-1 transition-all text-center">
+                <span class="material-symbols-outlined text-[20px]">wifi</span>
+                <span class="font-label text-[10px] font-semibold">Internet</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="categoria" value="arriendo" class="peer sr-only">
+              <div class="p-2.5 rounded-lg border border-outline bg-light-surface peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary flex flex-col items-center gap-1 transition-all text-center">
+                <span class="material-symbols-outlined text-[20px]">home_work</span>
+                <span class="font-label text-[10px] font-semibold">Arriendo</span>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- 2. Asignación del Lugar / Inmueble (Clasificación Clave) -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label class="font-label text-label-md font-semibold text-light-on-surface">¿A qué lugar pertenece?</label>
+            <button type="button" class="text-label-xs font-label text-light-primary font-semibold hover:underline flex items-center gap-0.5">
+              <span class="material-symbols-outlined text-[14px]">add</span>
+              <span>Nuevo lugar</span>
+            </button>
+          </div>
+          
+          <div class="grid grid-cols-3 gap-2">
+            
+            <label class="cursor-pointer">
+              <input type="radio" name="lugar_factura" value="mi-casa" checked class="peer sr-only">
+              <div class="p-3 rounded-lg border border-outline bg-light-surface peer-checked:border-light-primary peer-checked:ring-2 peer-checked:ring-light-primary/20 flex flex-col items-center gap-1.5 transition-all text-center shadow-xs">
+                <div class="w-9 h-9 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]">home</span>
+                </div>
+                <div>
+                  <span class="font-label text-[12px] font-semibold block text-light-on-surface">Mi Casa</span>
+                  <span class="font-body text-[10px] text-light-on-surface-variant block">Residencia</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="lugar_factura" value="familia" class="peer sr-only">
+              <div class="p-3 rounded-lg border border-outline bg-light-surface peer-checked:border-light-primary peer-checked:ring-2 peer-checked:ring-light-primary/20 flex flex-col items-center gap-1.5 transition-all text-center shadow-xs">
+                <div class="w-9 h-9 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]">family_restroom</span>
+                </div>
+                <div>
+                  <span class="font-label text-[12px] font-semibold block text-light-on-surface">Familia</span>
+                  <span class="font-body text-[10px] text-light-on-surface-variant block">Casa Padres</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="lugar_factura" value="arriendo" class="peer sr-only">
+              <div class="p-3 rounded-lg border border-outline bg-light-surface peer-checked:border-light-primary peer-checked:ring-2 peer-checked:ring-light-primary/20 flex flex-col items-center gap-1.5 transition-all text-center shadow-xs">
+                <div class="w-9 h-9 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]">apartment</span>
+                </div>
+                <div>
+                  <span class="font-label text-[12px] font-semibold block text-light-on-surface">Arriendo</span>
+                  <span class="font-body text-[10px] text-light-on-surface-variant block">Apto 302</span>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- 3. Proveedor o Nombre de la Factura -->
+        <!-- COMPONENT: input-field-text -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label text-label-md font-semibold text-light-on-surface" data-design-text-token="label-md">Empresa Prestadora o Alias</label>
+          <div class="relative flex items-center">
+            <input type="text" required value="Enel Energía Eléctrica" placeholder="Ej. Enel, Acueducto, Movistar..." class="w-full bg-light-surface border border-outline rounded-md px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all">
+          </div>
+        </div>
+
+        <!-- 4. Número de Referencia o Código de Pago -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label text-label-md font-semibold text-light-on-surface">Código de Pago / Referencia (Opcional)</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 material-symbols-outlined text-[18px] text-light-on-surface-variant">tag</span>
+            <input type="text" placeholder="Número de cuenta o código de barras" class="w-full bg-light-surface border border-outline rounded-md pl-10 pr-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums">
+          </div>
+        </div>
+
+        <!-- 5. Monto Estimado o Fijo a Pagar -->
+        <!-- COMPONENT: input-field-icon -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label text-label-md font-semibold text-light-on-surface" data-design-text-token="label-md">Monto a Pagar Mes a Mes ($)</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-4 font-headline text-headline-sm font-bold text-light-on-surface-variant">$</span>
+            <input type="text" required value="178,400" placeholder="0.00" class="w-full bg-light-surface border border-outline rounded-md pl-10 pr-4 py-3 font-headline text-headline-sm font-bold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums">
+          </div>
+        </div>
+
+        <!-- 6. Día de Vencimiento Mensual & Recordatorio -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md font-semibold text-light-on-surface">Día de corte</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 material-symbols-outlined text-[18px] text-light-on-surface-variant">calendar_today</span>
+              <select class="w-full bg-light-surface border border-outline rounded-md pl-10 pr-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all appearance-none">
+                <option value="5">Día 05 de cada mes</option>
+                <option value="10">Día 10 de cada mes</option>
+                <option value="15" selected>Día 15 de cada mes</option>
+                <option value="20">Día 20 de cada mes</option>
+                <option value="30">Día 30 de cada mes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md font-semibold text-light-on-surface">Alerta previa</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 material-symbols-outlined text-[18px] text-light-on-surface-variant">alarm</span>
+              <select class="w-full bg-light-surface border border-outline rounded-md pl-10 pr-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all appearance-none">
+                <option value="1">1 día antes</option>
+                <option value="3" selected>3 días antes</option>
+                <option value="5">5 días antes</option>
+                <option value="7">1 semana antes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de Envío Primario -->
+        <div class="pt-4 flex flex-col gap-2.5">
+          <!-- COMPONENT: button-primary -->
+          <button type="submit" class="w-full bg-light-primary text-light-on-primary py-4 rounded-full font-label text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">check</span>
+            <span data-design-text-token="label-lg">Registrar Factura</span>
+          </button>
+
+          <a href="../servicios-mensuales/ServiciosMensuales.html" class="w-full py-2.5 rounded-full font-label text-label-md text-light-secondary hover:text-light-on-surface text-center transition-colors">
+            Cancelar y volver a servicios
+          </a>
+        </div>
+
+      </form>
+
+    </main>
+
+  </div>
+
+
+</body></html>

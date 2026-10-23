@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicios por Pagar — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Top Navigation Header -->
+      <div class="px-6 py-2 flex items-center justify-between">
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <h1
+          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
+          data-design-text-token="headline-sm"
+        >
+          Servicios del Mes
+        </h1>
+        <a
+          href="../registro-factura/RegistroFactura.html"
+          class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:opacity-90 transition-opacity shadow-sm"
+          aria-label="Nueva Factura"
+          title="Agregar nueva factura"
+        >
+          <span class="material-symbols-outlined text-[20px]">add</span>
+        </a>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-2 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Resumen de Obligaciones Pendientes -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-outline/50 flex flex-col relative"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant"
+              data-design-text-token="body-sm"
+              >Total a pagar en Noviembre</span
+            >
+            <span
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning/10 text-warning font-label text-[11px] font-semibold"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+              3 pendientes
+            </span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <h2
+              class="font-headline text-[32px] leading-tight font-bold text-light-primary tabular-nums tracking-tight"
+              data-design-text-token="display-lg-mobile"
+            >
+              $1,894,300
+            </h2>
+            <span class="text-body-sm text-light-on-surface-variant font-body"
+              >de 5 facturas</span
+            >
+          </div>
+
+          <!-- Barra de Progreso de Pago del Mes -->
+          <div
+            class="w-full bg-light-surface-variant h-2 rounded-full mt-3 overflow-hidden"
+          >
+            <div
+              class="bg-success h-full rounded-full transition-all duration-300"
+              style="width: 48%"
+            ></div>
+          </div>
+          <div
+            class="flex items-center justify-between mt-2 text-label-sm font-label text-light-on-surface-variant"
+          >
+            <span class="text-success font-medium">Pagado: $1,750,000 (2)</span>
+            <span>Falta: $1,894,300</span>
+          </div>
+        </article>
+
+        <!-- Segmented Tabs / Filtro de Agrupación por Inmueble (Requisito clave) -->
+        <!-- COMPONENT: tabs-horizontal -->
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between px-1">
+            <span
+              class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+              >Agrupar por Lugar:</span
+            >
+            <span
+              id="filtro-count"
+              class="font-label text-label-xs text-light-secondary font-medium"
+              >5 servicios</span
+            >
+          </div>
+
+          <div
+            data-component-id="tabs-horizontal"
+            data-component-type="tabs"
+            data-component-variant="horizontal"
+            class="bg-light-surface-variant p-1 rounded-full border border-outline/50 flex items-center gap-1 overflow-x-auto"
+          >
+            <div
+              role="tablist"
+              aria-label="Filtro de Inmuebles"
+              class="flex items-center gap-1 w-full justify-between"
+            >
+              <button
+                id="filter-all"
+                type="button"
+                class="filter-pill flex-1 py-1.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold transition-all text-center whitespace-nowrap shadow-sm"
+                onclick="filtrarServicios(&#39;todos&#39;)"
+              >
+                Todos
+              </button>
+              <button
+                id="filter-casa"
+                type="button"
+                class="filter-pill flex-1 py-1.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm font-medium transition-all text-center whitespace-nowrap"
+                onclick="filtrarServicios(&#39;mi-casa&#39;)"
+              >
+                Mi Casa
+              </button>
+              <button
+                id="filter-familia"
+                type="button"
+                class="filter-pill flex-1 py-1.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm font-medium transition-all text-center whitespace-nowrap"
+                onclick="filtrarServicios(&#39;familia&#39;)"
+              >
+                Familia
+              </button>
+              <button
+                id="filter-arriendo"
+                type="button"
+                class="filter-pill flex-1 py-1.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm font-medium transition-all text-center whitespace-nowrap"
+                onclick="filtrarServicios(&#39;arriendo&#39;)"
+              >
+                Arriendo
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Listado de Servicios Agrupados / Identificados -->
+        <section class="flex flex-col gap-3 pb-4" id="lista-servicios">
+          <!-- Item 1: Arriendo Apto Arrendado -->
+          <article
+            data-lugar="arriendo"
+            class="servicio-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3 transition-all"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >apartment</span
+                  >
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3
+                      class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                    >
+                      Canon de Arriendo
+                    </h3>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-primary font-label text-[11px] font-semibold"
+                    >
+                      Apto Arrendado
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Inmobiliaria Central</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-danger/10 text-danger font-label text-[11px] font-semibold"
+              >
+                Vence en 2 días
+              </span>
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-2 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Vencimiento: 12 Nov</span
+                >
+                <span
+                  class="font-headline text-headline-sm font-bold text-light-primary tabular-nums"
+                  >$1,250,000</span
+                >
+              </div>
+              <button
+                type="button"
+                class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
+              >
+                <span>Pagar</span>
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_forward</span
+                >
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 2: Energía Eléctrica (Luz) - Mi Casa -->
+          <article
+            data-lugar="mi-casa"
+            class="servicio-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3 transition-all"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >bolt</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Energía Eléctrica (Luz)
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-primary font-label text-[11px] font-semibold"
+                    >
+                      Mi Casa
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Enel Codensa</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-warning/15 text-warning font-label text-[11px] font-semibold"
+              >
+                Vence en 6 días
+              </span>
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-2 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Vencimiento: 16 Nov</span
+                >
+                <span
+                  class="font-headline text-headline-sm font-bold text-light-primary tabular-nums"
+                  >$178,400</span
+                >
+              </div>
+              <button
+                type="button"
+                class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
+              >
+                <span>Pagar</span>
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_forward</span
+                >
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 3: Agua y Alcantarillado - Casa Familia -->
+          <article
+            data-lugar="familia"
+            class="servicio-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3 transition-all"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >water_drop</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Acueducto y Alcantarillado
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-primary font-label text-[11px] font-semibold"
+                    >
+                      Casa Familia
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Empresa de Agua</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-warning/15 text-warning font-label text-[11px] font-semibold"
+              >
+                Vence en 8 días
+              </span>
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-2 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Vencimiento: 18 Nov</span
+                >
+                <span
+                  class="font-headline text-headline-sm font-bold text-light-primary tabular-nums"
+                  >$95,900</span
+                >
+              </div>
+              <button
+                type="button"
+                class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
+              >
+                <span>Pagar</span>
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_forward</span
+                >
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 4: Gas Natural - Mi Casa (Ya Pagado) -->
+          <article
+            data-lugar="mi-casa"
+            class="servicio-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3 transition-all opacity-85"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >local_fire_department</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Gas Natural
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-primary font-label text-[11px] font-semibold"
+                    >
+                      Mi Casa
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Vanti Gas</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-[11px] font-bold"
+              >
+                <span class="material-symbols-outlined text-[14px]">check</span>
+                Pagado
+              </span>
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-2 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Pagado el 05 Nov</span
+                >
+                <span
+                  class="font-headline text-headline-sm font-bold text-light-on-surface-variant tabular-nums line-through"
+                  >$42,300</span
+                >
+              </div>
+              <button
+                type="button"
+                class="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-secondary font-label text-label-sm hover:text-light-on-surface transition-colors flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >receipt</span
+                >
+                <span>Comprobante</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 5: Internet Fibra Óptica - Casa Familia -->
+          <article
+            data-lugar="familia"
+            class="servicio-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3 transition-all"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >wifi</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Internet Fibra 300MB
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-primary font-label text-[11px] font-semibold"
+                    >
+                      Casa Familia
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Movistar Hogar</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-warning/15 text-warning font-label text-[11px] font-semibold"
+              >
+                Vence en 14 días
+              </span>
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-2 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Vencimiento: 24 Nov</span
+                >
+                <span
+                  class="font-headline text-headline-sm font-bold text-light-primary tabular-nums"
+                  >$99,900</span
+                >
+              </div>
+              <button
+                type="button"
+                class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
+              >
+                <span>Pagar</span>
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_forward</span
+                >
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tarjeta para Crear Nuevo Inmueble o Servicio Rápido -->
+        <section class="mb-4">
+          <a
+            href="../registro-factura/RegistroFactura.html"
+            class="w-full border-2 border-dashed border-outline hover:border-light-primary/60 rounded-xl p-4 flex items-center justify-center gap-2 text-light-secondary hover:text-light-primary bg-light-surface/40 hover:bg-light-surface transition-all group"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </div>
+            <span class="font-label text-label-md font-semibold"
+              >Registrar nueva factura o servicio</span
+            >
+          </a>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar (Consistent with Home) -->
+      <nav
+        class="fixed bottom-0 w-full max-w-[390px] bg-light-surface/95 backdrop-blur-md border-t border-outline/60 px-6 py-2.5 flex items-center justify-between z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]"
+      >
+        <!-- Tab 1: Home -->
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Inicio</span>
+        </a>
+
+        <!-- Tab 2: Servicios (Active) -->
+        <a
+          href="../servicios-mensuales/ServiciosMensuales.html"
+          class="flex flex-col items-center gap-1 text-light-primary"
+        >
+          <div
+            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >receipt_long</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-semibold">Servicios</span>
+        </a>
+
+        <!-- Tab 3: Botón Acción Rápida Central (+) -->
+        <a
+          href="../registro-factura/RegistroFactura.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+          title="Nueva Factura"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]"
+              >add_circle</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Registrar</span>
+        </a>
+
+        <!-- Tab 4: Inmuebles -->
+        <a
+          href="#lugares"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">apartment</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Inmuebles</span>
+        </a>
+
+        <!-- Tab 5: Ajustes -->
+        <a
+          href="#"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">settings</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Ajustes</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Script para filtrado dinámico por lugar/inmueble -->
+    <script>
+      function filtrarServicios(lugar) {
+        const cards = document.querySelectorAll(".servicio-card");
+        const pills = document.querySelectorAll(".filter-pill");
+        let visibles = 0;
+
+        // Actualizar estado de las pastillas
+        pills.forEach((pill) => {
+          pill.classList.remove(
+            "bg-light-primary",
+            "text-light-on-primary",
+            "shadow-sm",
+            "font-semibold",
+          );
+          pill.classList.add("text-light-on-surface-variant", "font-medium");
+        });
+
+        const activePill = document.getElementById(
+          lugar === "todos"
+            ? "filter-all"
+            : lugar === "mi-casa"
+              ? "filter-casa"
+              : lugar === "familia"
+                ? "filter-familia"
+                : "filter-arriendo",
+        );
+        if (activePill) {
+          activePill.classList.add(
+            "bg-light-primary",
+            "text-light-on-primary",
+            "shadow-sm",
+            "font-semibold",
+          );
+          activePill.classList.remove(
+            "text-light-on-surface-variant",
+            "font-medium",
+          );
+        }
+
+        // Filtrar tarjetas
+        cards.forEach((card) => {
+          const cardLugar = card.getAttribute("data-lugar");
+          if (lugar === "todos" || cardLugar === lugar) {
+            card.classList.remove("hidden");
+            visibles++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        const countBadge = document.getElementById("filtro-count");
+        if (countBadge) {
+          countBadge.textContent =
+            visibles + (visibles === 1 ? " servicio" : " servicios");
+        }
+      }
+    </script>
+  </body>
+</html>
