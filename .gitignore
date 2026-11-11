@@ -17,6 +17,9 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# Angular Native (generated Tailwind sheet)
+.angular-native/
+
 # Metro
 .metro-health-check*
 

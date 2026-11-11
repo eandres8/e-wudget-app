@@ -1,0 +1,4 @@
+/* Without preflight: it is the browser reset, and there is no browser. */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+@import '@ng-native/tailwind/native.css';
