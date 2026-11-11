@@ -1,0 +1,141 @@
+/*
+ * FinanzApp "Clean Slate", from resources/theme.md.
+ *
+ * The surface and brand colours change with the appearance, so they are variables: `:root` is the
+ * light palette and `.dark` the dark one. `dark` lands on the root by itself and follows the
+ * system (`watchConditions` in main.ts), so `bg-surface` is right in both and needs no `dark:`.
+ */
+:root {
+  --primary: #121316;
+  --on-primary: #ffffff;
+  --primary-container: #f1f3f5;
+  --on-primary-container: #121316;
+  --secondary: #475467;
+  --on-secondary: #ffffff;
+  --secondary-container: #f2f4f7;
+  --on-secondary-container: #1d2939;
+  --surface: #ffffff;
+  --on-surface: #101828;
+  --surface-variant: #f8f9fa;
+  --on-surface-variant: #667085;
+  --background: #f2f4f7;
+  --on-background: #101828;
+  --card-border: #eef2f6;
+  --accent-neutral: #ebeff2;
+}
+
+.dark {
+  --primary: #f8f9fa;
+  --on-primary: #121316;
+  --primary-container: #1e2229;
+  --on-primary-container: #f8f9fa;
+  --secondary: #98a2b3;
+  --on-secondary: #121316;
+  --secondary-container: #1f242f;
+  --on-secondary-container: #eaecf0;
+  --surface: #16191f;
+  --on-surface: #f8f9fa;
+  --surface-variant: #1f232b;
+  --on-surface-variant: #98a2b3;
+  --background: #0e1014;
+  --on-background: #f8f9fa;
+  --card-border: #232830;
+  --accent-neutral: #1f242f;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-card-border: var(--card-border);
+  --color-accent-neutral: var(--accent-neutral);
+}
+
+@theme {
+  /* The same in both appearances. */
+  --color-success: #16a34a;
+  --color-on-success: #272727;
+  --color-danger: #dc2626;
+  --color-on-danger: #ffffff;
+  --color-warning: #d97706;
+  --color-on-warning: #2a2a2a;
+  --color-info: #2563eb;
+  --color-on-info: #ffffff;
+  --color-outline: #e2e8f0;
+  --color-outline-variant: #cbd5e1;
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+
+  --shadow-card: 0 4px 20px -2px rgb(0 0 0 / 0.04);
+
+  /*
+   * A bundled font is one family per weight, named as expo-google-fonts registers it (see
+   * main.ts), and `font-weight` does not pick between them. The weight is in the family name:
+   * `font-display` is bold, `font-display-semibold` and the `font-body-*` ones follow.
+   */
+  --font-display: 'PlusJakartaSans_700Bold';
+  --font-display-semibold: 'PlusJakartaSans_600SemiBold';
+  --font-body: 'Inter_400Regular';
+  --font-body-medium: 'Inter_500Medium';
+  --font-body-semibold: 'Inter_600SemiBold';
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.3px;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+}

@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "skills": {
+    "atomic-design-fundamentals": {
+      "source": "TheBushidoCollective/han",
+      "sourceType": "github",
+      "skillPath": "plugins/patterns/atomic-design/skills/atomic-design-fundamentals/SKILL.md",
+      "computedHash": "d58c3a26d6038c0979bcf000eb1b87f095a4d8bb2e391d1ddc48cd11f636ee99"
+    },
+    "domain-driven-design": {
+      "source": "wondelai/skills",
+      "sourceType": "github",
+      "skillPath": "domain-driven-design/SKILL.md",
+      "computedHash": "0f25f965b072a450ea1a0f408e0b50da4bb09256e4f37420fdde23284e7dbd55"
+    }
+  }
+}

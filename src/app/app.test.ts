@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { Component } from '@angular/core';
 import { View } from '@ng-native/components';
 import { compileCss, render, screen, userEvent } from '@ng-native/testing';
@@ -25,4 +26,10 @@ test('applies a global stylesheet to utility classes', async () => {
   });
 
   expect(screen.getByTestId('probe').props['backgroundColor']).toBe('rgb(43, 127, 255)');
+});
+
+test('theme tokens follow the dark class', async () => {
+  const theme = readFileSync(new URL('../theme.css', import.meta.url), 'utf8');
+  expect(theme).toContain('--background: #f2f4f7');
+  expect(theme).toMatch(/\.dark \{[^}]*--background: #0e1014/);
 });

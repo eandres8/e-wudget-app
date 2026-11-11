@@ -9,66 +9,28 @@ import { StatusBar } from '@ng-native/device';
 @Component({
   imports: [Pressable, SafeAreaProvider, SafeAreaView, Text, View],
   selector: 'app-root',
+  host: { style: 'flex: 1' },
   template: `
     <safe-area-provider>
-      <safe-area-view class="screen">
-        <view class="body">
-          <text class="title">Angular, natively</text>
-          <text class="hint">Real native views. React is never in the render path.</text>
+      <safe-area-view class="flex-1 bg-background">
+        <view class="flex-1 justify-center gap-gutter-md p-page-margin">
+          <text class="font-display text-headline-lg text-on-background">Angular, natively</text>
+          <text class="font-body text-body-lg text-on-surface-variant">
+            Real native views. React is never in the render path.
+          </text>
 
-          <pressable accessibilityRole="button" class="button" (press)="count.set(count() + 1)">
-            <text class="label">Tapped {{ count() }} times</text>
+          <pressable
+            accessibilityRole="button"
+            class="mt-gutter-sm items-center rounded-full bg-primary p-gutter-lg active:scale-[0.98]"
+            (press)="count.set(count() + 1)"
+          >
+            <text class="font-body-semibold text-label-lg text-on-primary">
+              Tapped {{ count() }} times
+            </text>
           </pressable>
         </view>
       </safe-area-view>
     </safe-area-provider>
-  `,
-  styles: `
-    :host {
-      flex: 1;
-    }
-    .screen {
-      flex: 1;
-      background-color: #f5f5f7;
-    }
-    .body {
-      flex: 1;
-      justify-content: center;
-      gap: 12px;
-      padding: 24px;
-    }
-    .title {
-      color: #101014;
-      font-size: 28px;
-      font-weight: 700;
-    }
-    .hint {
-      color: #5f5f6b;
-      font-size: 15px;
-    }
-    .button {
-      align-items: center;
-      margin-top: 8px;
-      padding: 14px;
-      border-radius: 10px;
-      background-color: #3b6ef5;
-    }
-    .label {
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    @media (prefers-color-scheme: dark) {
-      .screen {
-        background-color: #101014;
-      }
-      .title {
-        color: #ffffff;
-      }
-      .hint {
-        color: #8b8b96;
-      }
-    }
   `,
 })
 export class App {

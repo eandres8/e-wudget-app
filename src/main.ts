@@ -2,6 +2,12 @@
 // structuredClone. Metro runs it before this file only when something imports it, and nothing
 // else does in a release build, which would then get React Native's fetch, with no body.
 import 'expo';
+import { loadAsync } from 'expo-font';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import {
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import { AppRegistry, Image, Platform, processColor } from 'react-native';
 import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
@@ -11,7 +17,18 @@ import { App } from './app/app.ts';
 
 registerPlatformComponents(Platform.OS);
 
-AppRegistry.registerRunnable('main', ({ rootTag }) => {
+// The families the theme's `font-*` tokens name. Started now and awaited before the first mount,
+// so no screen paints once in the system font and again in Inter.
+const fonts = loadAsync({
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+});
+
+AppRegistry.registerRunnable('main', async ({ rootTag }) => {
+  await fonts.catch(() => undefined);
   const app = mount(Number(rootTag), App, getFabricUIManager(), {
     // The Tailwind sheet Metro generates from `src/styles.css`.
     globalStyles: tailwind,
