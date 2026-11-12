@@ -83,3 +83,11 @@ change; both are fast.
 `getByText` or `getByTestId` (which matches `nativeID` and `testID`), and act with
 `userEvent.setup().press(...)` or `.type(...)`, all from `@ng-native/testing`. Tests run in Node
 with no simulator, so write one alongside a change.
+
+## Rules
+
+- La aplicación debe ser desarrollada mediante la arquitectura MVVM
+  - la carpeta `src/core` almacenara la capa de dominio (services, repositories, models, etc)
+- El dominio debe utilizar el skill `domain-driven-design` para el modelado de la lógica.
+- Los componentes deben ser creados basados en el skill `atomic-design-fundamentals` y se deben almacenar en la carpeta `app/shared`
+- Se debe indicar siempre al final de cada plan o ejecución de sesion de agentes que skill se uso.

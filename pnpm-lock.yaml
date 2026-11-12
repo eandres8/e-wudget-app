@@ -17,6 +17,9 @@ importers:
       '@expo-google-fonts/inter':
         specifier: ^0.4.2
         version: 0.4.2
+      '@expo-google-fonts/material-symbols-outlined':
+        specifier: ^0.4.65
+        version: 0.4.65
       '@expo-google-fonts/plus-jakarta-sans':
         specifier: ^0.4.2
         version: 0.4.2
@@ -539,6 +542,9 @@ packages:
 
   '@expo-google-fonts/inter@0.4.2':
     resolution: {integrity: sha512-syfiImMaDmq7cFi0of+waE2M4uSCyd16zgyWxdPOY7fN2VBmSLKEzkfbZgeOjJq61kSqPBNNtXjggiQiSD6gMQ==}
+
+  '@expo-google-fonts/material-symbols-outlined@0.4.65':
+    resolution: {integrity: sha512-z86eQyuX2deyl8bnGeiZ2CmVoi+kz3byCiF02akvA+l0g0T6aqR95HA8wIPXrBWBXm0ovUAK4Z0th7GU9M9taA==}
 
   '@expo-google-fonts/plus-jakarta-sans@0.4.2':
     resolution: {integrity: sha512-6LYVmVGwjQvH+uzzWlVc9+oMj4lkNQ41aymVDjO+x8aFk8kCye20wOyLomYMZaMezA++Uf1mZRCw3W3Fy/hxEA==}
@@ -3537,6 +3543,8 @@ snapshots:
       '@babel/helper-validator-identifier': 8.0.6
 
   '@expo-google-fonts/inter@0.4.2': {}
+
+  '@expo-google-fonts/material-symbols-outlined@0.4.65': {}
 
   '@expo-google-fonts/plus-jakarta-sans@0.4.2': {}
 

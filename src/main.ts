@@ -4,6 +4,7 @@
 import 'expo';
 import { loadAsync } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { MaterialSymbolsOutlined_400Regular } from '@expo-google-fonts/material-symbols-outlined';
 import {
   PlusJakartaSans_600SemiBold,
   PlusJakartaSans_700Bold,
@@ -14,6 +15,7 @@ import { currentConditions, deviceTokens, watchConditions } from '@ng-native/dev
 import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabric';
 import tailwind from '../.angular-native/app.tailwind.js';
 import { App } from './app/app.ts';
+import { provideCore } from './core/core.providers.ts';
 
 registerPlatformComponents(Platform.OS);
 
@@ -25,11 +27,13 @@ const fonts = loadAsync({
   Inter_600SemiBold,
   PlusJakartaSans_600SemiBold,
   PlusJakartaSans_700Bold,
+  MaterialSymbolsOutlined_400Regular,
 });
 
 AppRegistry.registerRunnable('main', async ({ rootTag }) => {
   await fonts.catch(() => undefined);
   const app = mount(Number(rootTag), App, getFabricUIManager(), {
+    providers: [provideCore()],
     // The Tailwind sheet Metro generates from `src/styles.css`.
     globalStyles: tailwind,
     // Colours, as the integers the platform wants.
