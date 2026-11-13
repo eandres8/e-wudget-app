@@ -1,31 +1,48 @@
+import { Decimal } from '../../shared/numeric/decimal.ts';
+
 /** Value object: an amount of Colombian pesos, always a whole number and immutable. */
 export class Money {
-  private constructor(readonly pesos: number) {}
+  private constructor(private readonly amount: Decimal) {}
 
-  static of(pesos: number): Money {
-    return new Money(Math.round(pesos));
+  static of(pesos: number | string | Decimal): Money {
+    return new Money(Decimal.of(pesos).round());
   }
 
   static readonly zero = Money.of(0);
 
+  get pesos(): number {
+    return this.amount.toNumber();
+  }
+
+  get isPositive(): boolean {
+    return this.amount.isPositive();
+  }
+
   plus(other: Money): Money {
-    return Money.of(this.pesos + other.pesos);
+    return Money.of(this.amount.plus(other.amount));
   }
 
   minus(other: Money): Money {
-    return Money.of(this.pesos - other.pesos);
+    return Money.of(this.amount.minus(other.amount));
+  }
+
+  /** Scales by a rate or quantity, rounding to whole pesos: `Money.of(1000).times('0.19')`. */
+  times(factor: number | string): Money {
+    return Money.of(this.amount.times(Decimal.of(factor)));
   }
 
   negate(): Money {
-    return Money.of(-this.pesos);
+    return Money.of(this.amount.negate());
+  }
+
+  equals(other: Money): boolean {
+    return this.amount.equals(other.amount);
   }
 
   /** `$4,850,200`; with `signed`, `+$6,200,000` or `-$1,349,800`. */
   format(options: { signed?: boolean } = {}): string {
-    const grouped = Math.abs(this.pesos)
-      .toString()
-      .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    const sign = this.pesos < 0 ? '-' : options.signed ? '+' : '';
+    const grouped = this.amount.abs().toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const sign = this.amount.isNegative() ? '-' : options.signed ? '+' : '';
     return `${sign}$${grouped}`;
   }
 }

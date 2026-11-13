@@ -1,3 +1,9 @@
+import {
+  differenceInCalendarDays,
+  formatDayMonth,
+  formatTime12h,
+  type Moment,
+} from '../../shared/time/calendar.ts';
 import { Money } from './money.ts';
 
 export type MovementKind = 'income' | 'expense';
@@ -11,17 +17,15 @@ export interface MovementProps {
   place: string;
   /** Who it was paid to, or what it was for: "Enel Codensa", "Ingreso laboral". */
   detail: string;
-  occurredAt: Date;
+  occurredAt: Moment;
   /** Material Symbols name that illustrates the concept. */
   icon: string;
 }
 
-const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-
 /** Entity: one income or expense recorded against a place. */
 export class Movement {
   constructor(private readonly props: MovementProps) {
-    if (props.amount.pesos <= 0) throw new Error('A movement amount must be positive');
+    if (!props.amount.isPositive) throw new Error('A movement amount must be positive');
   }
 
   get id(): string {
@@ -42,7 +46,7 @@ export class Movement {
   get icon(): string {
     return this.props.icon;
   }
-  get occurredAt(): Date {
+  get occurredAt(): Moment {
     return this.props.occurredAt;
   }
   get isIncome(): boolean {
@@ -55,16 +59,12 @@ export class Movement {
   }
 
   /** "Hoy, 11:30 am", "Ayer, 8:15 am", or "08 Nov" for anything older. */
-  describeWhen(now: Date): string {
-    const day = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    const daysAgo = Math.round((day(now).getTime() - day(this.occurredAt).getTime()) / 86_400_000);
-    const hours = this.occurredAt.getHours();
-    const minutes = this.occurredAt.getMinutes().toString().padStart(2, '0');
-    const time = `${hours % 12 || 12}:${minutes} ${hours < 12 ? 'am' : 'pm'}`;
+  describeWhen(now: Moment): string {
+    const daysAgo = differenceInCalendarDays(now, this.occurredAt);
+    const time = formatTime12h(this.occurredAt);
 
     if (daysAgo === 0) return `Hoy, ${time}`;
     if (daysAgo === 1) return `Ayer, ${time}`;
-    const date = this.occurredAt.getDate().toString().padStart(2, '0');
-    return `${date} ${MONTHS[this.occurredAt.getMonth()]}`;
+    return formatDayMonth(this.occurredAt);
   }
 }

@@ -4,6 +4,7 @@ import { Movement } from '../../core/ledger/domain/movement.ts';
 import { MovementRepository } from '../../core/ledger/domain/movement.repository.ts';
 import { ProfileRepository } from '../../core/profile/domain/profile.repository.ts';
 import { UserProfile } from '../../core/profile/domain/user-profile.ts';
+import { now } from '../../core/shared/time/calendar.ts';
 import type { MovementRow } from '../shared/organisms/recent-movements.ts';
 
 const HIDDEN = '••••••';
@@ -29,14 +30,14 @@ export class DashboardViewModel {
   );
   readonly expense = computed(() => this.reveal(this.balance()?.monthlyExpense.negate().format()));
   readonly rows = computed<MovementRow[]>(() => {
-    const now = new Date();
+    const current = now();
     return this.movements().map((movement) => ({
       id: movement.id,
       concept: movement.concept,
       icon: movement.icon,
       income: movement.isIncome,
       place: movement.place,
-      when: movement.describeWhen(now),
+      when: movement.describeWhen(current),
       amount: movement.signedAmount.format({ signed: true }),
       detail: movement.detail,
     }));

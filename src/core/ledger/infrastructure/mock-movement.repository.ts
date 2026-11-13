@@ -1,19 +1,16 @@
 import { Injectable } from '@angular/core';
+
 import { BalanceSummary } from '../domain/balance-summary.ts';
 import { Money } from '../domain/money.ts';
 import { Movement, type MovementProps } from '../domain/movement.ts';
+import { daysAgo } from '../../shared/time/calendar.ts';
 import { MovementRepository } from '../domain/movement.repository.ts';
 
 /** Mock data until the real source exists. Dates are relative to now, so "Hoy" stays today. */
 @Injectable()
 export class MockMovementRepository extends MovementRepository {
   async recent(limit: number): Promise<readonly Movement[]> {
-    const at = (daysAgo: number, hours: number, minutes: number) => {
-      const date = new Date();
-      date.setDate(date.getDate() - daysAgo);
-      date.setHours(hours, minutes, 0, 0);
-      return date;
-    };
+    const at = (days: number, hours: number, minutes: number) => daysAgo(days, { hours, minutes });
     const movement = (props: Omit<MovementProps, 'amount'> & { pesos: number }) =>
       new Movement({ ...props, amount: Money.of(props.pesos) });
 
