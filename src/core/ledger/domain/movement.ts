@@ -67,6 +67,9 @@ export class Movement {
   get concept(): string {
     return this.props.concept;
   }
+  get amount(): Money {
+    return this.props.amount;
+  }
   get kind(): MovementKind {
     return this.props.kind;
   }

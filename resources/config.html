@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configuración de Lugares y Servicios — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Contextual Navigation Header -->
+      <div
+        class="px-6 py-2 flex items-center justify-between border-b border-outline/30 pb-3 bg-light-background/90 backdrop-blur-sm sticky top-0 z-20"
+      >
+        <a
+          href="../registro-factura/RegistroFactura.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <h1
+          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
+          data-design-text-token="headline-sm"
+        >
+          Catálogos &amp; Opciones
+        </h1>
+        <button
+          type="button"
+          id="btn-quick-info"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface transition-colors shadow-sm"
+          title="Información"
+        >
+          <span class="material-symbols-outlined text-[20px]">tune</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-3 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Informative Subtitle Card -->
+        <div
+          class="bg-light-surface p-4 rounded-xl border border-outline/40 shadow-xs flex items-center gap-3"
+        >
+          <div
+            class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
+          >
+            <span class="material-symbols-outlined text-[22px]">category</span>
+          </div>
+          <div>
+            <h2
+              class="font-headline text-body-md font-semibold text-light-on-surface"
+            >
+              Personalización de Opciones
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Crea o elimina las opciones que usas en tus facturas y
+              movimientos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Segmented Control: Pestañas para alternar entre Lugares y Tipos de Servicio -->
+        <!-- COMPONENT: tabs-horizontal -->
+        <div
+          data-component-id="tabs-horizontal"
+          data-component-type="tabs"
+          data-component-variant="horizontal"
+          class="bg-light-surface-variant p-1 rounded-full border border-outline/60 flex items-center"
+        >
+          <div
+            role="tablist"
+            aria-label="Secciones de configuración"
+            class="grid grid-cols-2 gap-1 w-full"
+          >
+            <button
+              id="tab-lugares"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              onclick="switchTab(&#39;lugares&#39;)"
+              class="py-2 px-3 rounded-full font-label text-label-md font-semibold bg-light-primary text-light-on-primary shadow-sm flex items-center justify-center gap-1.5 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >home_work</span
+              >
+              <span>Lugares / Inmuebles</span>
+            </button>
+            <button
+              id="tab-servicios"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              onclick="switchTab(&#39;servicios&#39;)"
+              class="py-2 px-3 rounded-full font-label text-label-md font-medium text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1.5 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >electric_bolt</span
+              >
+              <span>Tipos de Servicio</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- SECCIÓN 1: LUGARES / INMUEBLES -->
+        <!-- ======================================================== -->
+        <section id="section-lugares" class="flex flex-col gap-4">
+          <!-- Formulario para Agregar Nuevo Lugar -->
+          <div
+            class="bg-light-surface p-4 rounded-xl border border-outline/50 shadow-xs flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h3
+                class="font-headline text-body-md font-bold text-light-on-surface flex items-center gap-1.5"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px] text-light-primary"
+                  >add_home</span
+                >
+                <span>Crear Nuevo Lugar o Inmueble</span>
+              </h3>
+              <span class="text-label-sm font-label text-light-secondary"
+                >Paso 1 de 2</span
+              >
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <!-- Nombre del lugar -->
+              <!-- COMPONENT: input-field-text -->
+              <label class="flex flex-col gap-1">
+                <span
+                  class="font-label text-label-sm font-semibold text-light-on-surface"
+                  >Nombre del lugar</span
+                >
+                <input
+                  id="input-nuevo-lugar"
+                  type="text"
+                  placeholder="Ej. Finca Campestre, Oficina 401..."
+                  class="w-full bg-light-surface-variant/70 border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+                />
+              </label>
+
+              <!-- Icono del lugar -->
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-label text-label-sm font-semibold text-light-on-surface"
+                  >Icono representativo</span
+                >
+                <div class="grid grid-cols-5 gap-1.5" id="icon-picker-lugares">
+                  <button
+                    type="button"
+                    class="icon-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
+                    data-icon="home"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >home</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
+                    data-icon="apartment"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >apartment</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
+                    data-icon="family_restroom"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >family_restroom</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
+                    data-icon="cottage"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >cottage</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
+                    data-icon="store"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >store</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Botón Agregar Lugar -->
+              <!-- COMPONENT: button-primary -->
+              <button
+                type="button"
+                onclick="agregarLugar()"
+                class="w-full mt-1 bg-light-primary text-light-on-primary py-2.5 rounded-full font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>Guardar Lugar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Listado de Lugares Existentes (con opción de eliminar) -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between px-1">
+              <span
+                class="font-label text-label-sm font-semibold uppercase tracking-wider text-light-on-surface-variant"
+                >Lugares Registrados:</span
+              >
+              <span
+                id="contador-lugares"
+                class="font-label text-label-xs text-light-secondary font-medium"
+                >3 activos</span
+              >
+            </div>
+
+            <div id="lista-lugares" class="flex flex-col gap-2">
+              <!-- Item Lugar 1: Mi Casa -->
+              <div
+                class="lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >home</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Mi Casa
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Residencia principal (3 servicios activos)</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Mi Casa&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este lugar"
+                  aria-label="Eliminar lugar Mi Casa"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+
+              <!-- Item Lugar 2: Casa Familiar -->
+              <div
+                class="lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >family_restroom</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Casa Familia
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Casa de padres (2 servicios activos)</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Casa Familia&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este lugar"
+                  aria-label="Eliminar lugar Casa Familia"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+
+              <!-- Item Lugar 3: Apto Arrendado -->
+              <div
+                class="lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >apartment</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Apto Arrendado
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Propiedad en renta (Apto 302)</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Apto Arrendado&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este lugar"
+                  aria-label="Eliminar lugar Apto Arrendado"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SECCIÓN 2: TIPOS DE SERVICIO (AGUA, GAS, LUZ, INTERNET...) -->
+        <!-- ======================================================== -->
+        <section id="section-servicios" class="flex flex-col gap-4 hidden">
+          <!-- Formulario para Crear Nuevo Tipo de Servicio -->
+          <div
+            class="bg-light-surface p-4 rounded-xl border border-outline/50 shadow-xs flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h3
+                class="font-headline text-body-md font-bold text-light-on-surface flex items-center gap-1.5"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px] text-light-primary"
+                  >receipt_long</span
+                >
+                <span>Crear Nuevo Tipo de Servicio</span>
+              </h3>
+              <span class="text-label-sm font-label text-light-secondary"
+                >Categorías</span
+              >
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <!-- Nombre del Tipo de Servicio -->
+              <label class="flex flex-col gap-1">
+                <span
+                  class="font-label text-label-sm font-semibold text-light-on-surface"
+                  >Nombre del servicio</span
+                >
+                <input
+                  id="input-nuevo-servicio"
+                  type="text"
+                  placeholder="Ej. Telefonía móvil, Streaming, Cuota administración..."
+                  class="w-full bg-light-surface-variant/70 border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+                />
+              </label>
+
+              <!-- Icono del Tipo de Servicio -->
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-label text-label-sm font-semibold text-light-on-surface"
+                  >Icono de la categoría</span
+                >
+                <div
+                  class="grid grid-cols-6 gap-1.5"
+                  id="icon-picker-servicios"
+                >
+                  <button
+                    type="button"
+                    class="icon-srv-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center transition-colors"
+                    data-icon="bolt"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >bolt</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
+                    data-icon="water_drop"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >water_drop</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
+                    data-icon="local_fire_department"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >local_fire_department</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
+                    data-icon="wifi"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >wifi</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
+                    data-icon="home_work"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >home_work</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
+                    data-icon="smartphone"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >smartphone</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Botón Agregar Tipo de Servicio -->
+              <button
+                type="button"
+                onclick="agregarServicio()"
+                class="w-full mt-1 bg-light-primary text-light-on-primary py-2.5 rounded-full font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>Guardar Tipo de Servicio</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Listado de Tipos de Servicio Disponibles (con eliminación) -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between px-1">
+              <span
+                class="font-label text-label-sm font-semibold uppercase tracking-wider text-light-on-surface-variant"
+                >Servicios Disponibles:</span
+              >
+              <span
+                id="contador-servicios"
+                class="font-label text-label-xs text-light-secondary font-medium"
+                >5 activos</span
+              >
+            </div>
+
+            <div id="lista-servicios-tipos" class="flex flex-col gap-2">
+              <!-- Servicio 1: Agua -->
+              <div
+                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >water_drop</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Agua / Acueducto
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Servicio básico esencial</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Agua / Acueducto&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este tipo de servicio"
+                  aria-label="Eliminar servicio Agua"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+
+              <!-- Servicio 2: Luz / Energía -->
+              <div
+                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >bolt</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Luz / Energía
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Servicio eléctrico</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Luz / Energía&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este tipo de servicio"
+                  aria-label="Eliminar servicio Luz"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+
+              <!-- Servicio 3: Gas Natural -->
+              <div
+                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >local_fire_department</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Gas Natural
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Suministro de gas doméstico</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Gas Natural&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este tipo de servicio"
+                  aria-label="Eliminar servicio Gas Natural"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+
+              <!-- Servicio 4: Internet / Telefonía -->
+              <div
+                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >wifi</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Internet &amp; Telefonía
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Conectividad hogar</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Internet &amp; Telefonía&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este tipo de servicio"
+                  aria-label="Eliminar servicio Internet"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+
+              <!-- Servicio 5: Arriendo -->
+              <div
+                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >home_work</span
+                    >
+                  </div>
+                  <div>
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface"
+                    >
+                      Arriendo / Alquiler
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Canon mensual de arrendamiento</span
+                    >
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarItem(this, &#39;Arriendo / Alquiler&#39;)"
+                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+                  title="Eliminar este tipo de servicio"
+                  aria-label="Eliminar servicio Arriendo"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >delete</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Botón de Retorno Directo al Formulario de Factura -->
+        <div class="pt-2">
+          <a
+            href="../registro-factura/RegistroFactura.html"
+            class="w-full bg-light-surface border border-outline text-light-primary py-3 rounded-full font-label text-label-md font-semibold flex items-center justify-center gap-2 hover:bg-light-surface-variant transition-colors"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >arrow_back</span
+            >
+            <span>Volver al Formulario de Factura</span>
+          </a>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav
+        class="fixed bottom-0 w-full max-w-[390px] bg-light-surface/95 backdrop-blur-md border-t border-outline/60 px-6 py-2.5 flex items-center justify-between z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]"
+      >
+        <!-- Tab 1: Home -->
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Inicio</span>
+        </a>
+
+        <!-- Tab 2: Servicios -->
+        <a
+          href="../servicios-mensuales/ServiciosMensuales.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]"
+              >receipt_long</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Servicios</span>
+        </a>
+
+        <!-- Tab 3: Botón Acción Rápida Central (+) -->
+        <a
+          href="../bottomsheet-movimiento/BottomSheetMovimiento.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+          title="Registrar movimiento"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]"
+              >add_circle</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Registrar</span>
+        </a>
+
+        <!-- Tab 4: Configuración (Activo) -->
+        <a
+          href="../configuracion-opciones/ConfiguracionOpciones.html"
+          class="flex flex-col items-center gap-1 text-light-primary"
+        >
+          <div
+            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[18px]">settings</span>
+          </div>
+          <span class="font-label text-[11px] font-semibold">Ajustes</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Script interactivo para pestañas, creación y eliminación de elementos -->
+    <script>
+      let iconoLugarSeleccionado = "home";
+      let iconoServicioSeleccionado = "bolt";
+
+      // Manejo de tabs entre Lugares y Servicios
+      function switchTab(tab) {
+        const tabLugares = document.getElementById("tab-lugares");
+        const tabServicios = document.getElementById("tab-servicios");
+        const secLugares = document.getElementById("section-lugares");
+        const secServicios = document.getElementById("section-servicios");
+
+        if (tab === "lugares") {
+          tabLugares.className =
+            "py-2 px-3 rounded-full font-label text-label-md font-semibold bg-light-primary text-light-on-primary shadow-sm flex items-center justify-center gap-1.5 transition-all";
+          tabServicios.className =
+            "py-2 px-3 rounded-full font-label text-label-md font-medium text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1.5 transition-all";
+          secLugares.classList.remove("hidden");
+          secServicios.classList.add("hidden");
+        } else {
+          tabServicios.className =
+            "py-2 px-3 rounded-full font-label text-label-md font-semibold bg-light-primary text-light-on-primary shadow-sm flex items-center justify-center gap-1.5 transition-all";
+          tabLugares.className =
+            "py-2 px-3 rounded-full font-label text-label-md font-medium text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1.5 transition-all";
+          secServicios.classList.remove("hidden");
+          secLugares.classList.add("hidden");
+        }
+      }
+
+      // Selector de icono para Lugares
+      document
+        .querySelectorAll("#icon-picker-lugares .icon-opt")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll("#icon-picker-lugares .icon-opt")
+              .forEach((b) => {
+                b.className =
+                  "icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors";
+              });
+            btn.className =
+              "icon-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center transition-colors";
+            iconoLugarSeleccionado = btn.getAttribute("data-icon");
+          });
+        });
+
+      // Selector de icono para Servicios
+      document
+        .querySelectorAll("#icon-picker-servicios .icon-srv-opt")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll("#icon-picker-servicios .icon-srv-opt")
+              .forEach((b) => {
+                b.className =
+                  "icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors";
+              });
+            btn.className =
+              "icon-srv-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center transition-colors";
+            iconoServicioSeleccionado = btn.getAttribute("data-icon");
+          });
+        });
+
+      // Agregar nuevo lugar dinámicamente
+      function agregarLugar() {
+        const input = document.getElementById("input-nuevo-lugar");
+        const nombre = input.value.trim();
+        if (!nombre) {
+          alert("Por favor ingresa un nombre para el nuevo lugar.");
+          return;
+        }
+
+        const lista = document.getElementById("lista-lugares");
+        const item = document.createElement("div");
+        item.className =
+          "lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all";
+        item.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">${iconoLugarSeleccionado}</span>
+          </div>
+          <div>
+            <h4 class="font-headline text-body-md font-semibold text-light-on-surface">${nombre}</h4>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Nuevo lugar configurado</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="eliminarItem(this, '${nombre}')"
+          class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+          title="Eliminar este lugar"
+        >
+          <span class="material-symbols-outlined text-[18px]">delete</span>
+        </button>
+      `;
+        lista.prepend(item);
+        input.value = "";
+        actualizarContadores();
+        alert(`¡Lugar "${nombre}" agregado con éxito!`);
+      }
+
+      // Agregar nuevo servicio dinámicamente
+      function agregarServicio() {
+        const input = document.getElementById("input-nuevo-servicio");
+        const nombre = input.value.trim();
+        if (!nombre) {
+          alert("Por favor ingresa un nombre para el nuevo servicio.");
+          return;
+        }
+
+        const lista = document.getElementById("lista-servicios-tipos");
+        const item = document.createElement("div");
+        item.className =
+          "servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all";
+        item.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">${iconoServicioSeleccionado}</span>
+          </div>
+          <div>
+            <h4 class="font-headline text-body-md font-semibold text-light-on-surface">${nombre}</h4>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Categoría personalizada</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="eliminarItem(this, '${nombre}')"
+          class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
+          title="Eliminar este tipo de servicio"
+        >
+          <span class="material-symbols-outlined text-[18px]">delete</span>
+        </button>
+      `;
+        lista.prepend(item);
+        input.value = "";
+        actualizarContadores();
+        alert(`¡Tipo de servicio "${nombre}" agregado con éxito!`);
+      }
+
+      // Eliminar elemento de la lista con confirmación
+      function eliminarItem(btn, nombre) {
+        if (
+          confirm(
+            `¿Estás seguro de que deseas eliminar "${nombre}"? Esta opción ya no aparecerá en el formulario de facturas.`,
+          )
+        ) {
+          const item = btn.closest(".lugar-item, .servicio-item");
+          item.style.opacity = "0";
+          item.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            item.remove();
+            actualizarContadores();
+          }, 180);
+        }
+      }
+
+      // Actualizar contadores
+      function actualizarContadores() {
+        const lugaresCount = document.querySelectorAll(".lugar-item").length;
+        const serviciosCount =
+          document.querySelectorAll(".servicio-item").length;
+
+        const badgeL = document.getElementById("contador-lugares");
+        const badgeS = document.getElementById("contador-servicios");
+
+        if (badgeL)
+          badgeL.textContent = `${lugaresCount} activo${lugaresCount === 1 ? "" : "s"}`;
+        if (badgeS)
+          badgeS.textContent = `${serviciosCount} activo${serviciosCount === 1 ? "" : "s"}`;
+      }
+    </script>
+  </body>
+</html>

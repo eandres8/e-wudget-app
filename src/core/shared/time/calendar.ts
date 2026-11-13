@@ -1,4 +1,9 @@
-import { differenceInCalendarDays as diffInCalendarDays, format, subDays } from 'date-fns';
+import {
+  differenceInCalendarDays as diffInCalendarDays,
+  format,
+  startOfMonth as startOfMonthOf,
+  subDays,
+} from 'date-fns';
 import { es } from 'date-fns/locale/es';
 
 /**
@@ -46,4 +51,9 @@ export function formatTime12h(value: Moment): string {
 export function formatDayMonth(value: Moment): string {
   const [day, month] = format(value, 'dd MMM', { locale: es }).replace('.', '').split(' ');
   return `${day} ${month.charAt(0).toUpperCase()}${month.slice(1)}`;
+}
+
+/** Midnight on the first day of the month `value` falls in. */
+export function startOfMonth(value: Moment): Moment {
+  return startOfMonthOf(value);
 }

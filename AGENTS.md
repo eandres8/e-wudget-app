@@ -88,6 +88,7 @@ with no simulator, so write one alongside a change.
 
 - La aplicación debe ser desarrollada mediante la arquitectura MVVM
   - la carpeta `src/core` almacenara la capa de dominio (services, repositories, models, etc)
+  - Los servicios deben responder utilizando el patron `Result`. Se ha creado la utilidad de Result en `@src/core/utils/types/result.type.ts`;
 - El dominio debe utilizar el skill `domain-driven-design` para el modelado de la lógica.
 - Los componentes deben ser creados basados en el skill `atomic-design-fundamentals` y se deben almacenar en la carpeta `app/shared`
 - Se debe indicar siempre al final de cada plan o ejecución de sesion de agentes que skill se uso.
