@@ -6,6 +6,7 @@ import { ProfileRepository } from '../../core/profile/domain/profile.repository.
 import { UserProfile } from '../../core/profile/domain/user-profile.ts';
 import { now } from '../../core/shared/time/calendar.ts';
 import type { MovementRow } from '../shared/organisms/recent-movements.ts';
+import { RegisterMovementViewModel } from './register-movement.view-model.ts';
 
 const HIDDEN = '••••••';
 const RECENT_LIMIT = 5;
@@ -15,6 +16,8 @@ const RECENT_LIMIT = 5;
 export class DashboardViewModel {
   private readonly movementsRepository = inject(MovementRepository);
   private readonly profileRepository = inject(ProfileRepository);
+
+  readonly registration = inject(RegisterMovementViewModel);
 
   readonly status = signal<'loading' | 'ready'>('loading');
   readonly balanceHidden = signal(false);
@@ -49,6 +52,11 @@ export class DashboardViewModel {
 
   toggleBalanceVisibility(): void {
     this.balanceHidden.update((hidden) => !hidden);
+  }
+
+  /** Registers the movement from the sheet and refreshes the balance and the list. */
+  async registerMovement(): Promise<void> {
+    if (await this.registration.submit()) await this.load();
   }
 
   private async load(): Promise<void> {

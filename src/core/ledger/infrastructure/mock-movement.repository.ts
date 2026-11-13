@@ -9,7 +9,37 @@ import { MovementRepository } from '../domain/movement.repository.ts';
 /** Mock data until the real source exists. Dates are relative to now, so "Hoy" stays today. */
 @Injectable()
 export class MockMovementRepository extends MovementRepository {
+  /** Movements registered during this session, newest first. */
+  private added: readonly Movement[] = [];
+
   async recent(limit: number): Promise<readonly Movement[]> {
+    return [...this.added, ...this.seed()].slice(0, limit);
+  }
+
+  async balance(): Promise<BalanceSummary> {
+    const sum = (isIncome: boolean) =>
+      this.added
+        .filter((movement) => movement.isIncome === isIncome)
+        .reduce((total, movement) => total.plus(movement.signedAmount), Money.zero);
+    const income = sum(true);
+    const expense = sum(false).negate();
+
+    return new BalanceSummary(
+      Money.of(4_850_200).plus(income).minus(expense),
+      Money.of(6_200_000).plus(income),
+      Money.of(1_349_800).plus(expense),
+    );
+  }
+
+  nextId(): string {
+    return `mv-new-${this.added.length + 1}`;
+  }
+
+  async add(movement: Movement): Promise<void> {
+    this.added = [movement, ...this.added];
+  }
+
+  private seed(): Movement[] {
     const at = (days: number, hours: number, minutes: number) => daysAgo(days, { hours, minutes });
     const movement = (props: Omit<MovementProps, 'amount'> & { pesos: number }) =>
       new Movement({ ...props, amount: Money.of(props.pesos) });
@@ -65,10 +95,6 @@ export class MockMovementRepository extends MovementRepository {
         icon: 'key',
         occurredAt: at(10, 14, 45),
       }),
-    ].slice(0, limit);
-  }
-
-  async balance(): Promise<BalanceSummary> {
-    return new BalanceSummary(Money.of(4_850_200), Money.of(6_200_000), Money.of(1_349_800));
+    ];
   }
 }

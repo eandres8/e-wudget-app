@@ -1,7 +1,9 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { moment } from '../../shared/time/calendar.ts';
 import { Money } from './money.ts';
+import { categoriesOf } from './movement-category.ts';
 import { Movement, type MovementProps } from './movement.ts';
+import { Place } from './place.ts';
 
 const base: MovementProps = {
   id: 'mv',
@@ -34,4 +36,26 @@ test('describes when it happened relative to today', () => {
   expect(new Movement({ ...base, occurredAt: moment({ year: 2026, month: 11, day: 8, hours: 9, minutes: 0 }) }).describeWhen(now)).toBe(
     '08 Nov',
   );
+});
+
+describe('Movement.register', () => {
+  const at = moment({ year: 2026, month: 11, day: 11, hours: 11, minutes: 30 });
+  const place = new Place('home', 'Mi Casa', 'Residencia', 'home');
+  const [housing] = categoriesOf('expense');
+  const [salary] = categoriesOf('income');
+  const registration = { kind: 'expense', concept: ' Luz ', amount: Money.of(1000), category: housing, place } as const;
+
+  test('derives place, icon and detail from the choices made', () => {
+    const movement = Movement.register(registration, 'mv-9', at);
+    expect(movement.concept).toBe('Luz');
+    expect(movement.place).toBe('Mi Casa');
+    expect(movement.icon).toBe(housing.icon);
+    expect(movement.detail).toBe(housing.label);
+    expect(Movement.register({ ...registration, detail: 'Enel' }, 'mv-9', at).detail).toBe('Enel');
+  });
+
+  test('rejects a blank concept or a category of the other kind', () => {
+    expect(() => Movement.register({ ...registration, concept: ' ' }, 'mv', at)).toThrow();
+    expect(() => Movement.register({ ...registration, category: salary }, 'mv', at)).toThrow();
+  });
 });

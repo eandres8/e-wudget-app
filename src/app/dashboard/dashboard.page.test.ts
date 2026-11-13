@@ -34,3 +34,32 @@ test('hides and reveals the balance', async () => {
   await userEvent.setup().press(toggle);
   expect(screen.getByText('$4,850,200')).toBeTruthy();
 });
+
+test('registers an expense from the bottom sheet', async () => {
+  await renderDashboard();
+  await waitFor(() => expect(screen.getByText('$4,850,200')).toBeTruthy());
+  const user = userEvent.setup();
+
+  await user.press(screen.getByRole('button', { name: 'Registrar' }));
+  await waitFor(() => expect(screen.getByText('Nuevo egreso')).toBeTruthy());
+
+  await user.press(screen.getByRole('radio', { name: 'Vivienda' }));
+  await user.type(screen.getByLabelText('Concepto'), 'Arriendo noviembre');
+  await user.type(screen.getByLabelText('Monto'), '1200000');
+  await user.press(screen.getByRole('button', { name: 'Registrar movimiento' }));
+
+  await waitFor(() => expect(screen.getByText('Arriendo noviembre')).toBeTruthy());
+  expect(screen.getByText('-$1,200,000')).toBeTruthy();
+  expect(screen.getByText('$3,650,200')).toBeTruthy();
+});
+
+test('shows why a movement cannot be registered yet', async () => {
+  await renderDashboard();
+  await waitFor(() => expect(screen.getByText('$4,850,200')).toBeTruthy());
+  const user = userEvent.setup();
+
+  await user.press(screen.getByRole('button', { name: 'Registrar' }));
+  await user.press(screen.getByRole('button', { name: 'Registrar movimiento' }));
+
+  await waitFor(() => expect(screen.getByText('Ingresa el monto')).toBeTruthy());
+});

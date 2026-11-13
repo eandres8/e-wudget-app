@@ -5,8 +5,21 @@ import {
   type Moment,
 } from '../../shared/time/calendar.ts';
 import { Money } from './money.ts';
+import type { MovementCategory } from './movement-category.ts';
+import type { Place } from './place.ts';
 
 export type MovementKind = 'income' | 'expense';
+
+/** What the user decides when registering a movement; the rest is derived. */
+export interface MovementRegistration {
+  kind: MovementKind;
+  concept: string;
+  amount: Money;
+  category: MovementCategory;
+  place: Place;
+  /** Who it was paid to, or what it was for. Falls back to the category. */
+  detail?: string;
+}
 
 export interface MovementProps {
   id: string;
@@ -26,6 +39,26 @@ export interface MovementProps {
 export class Movement {
   constructor(private readonly props: MovementProps) {
     if (!props.amount.isPositive) throw new Error('A movement amount must be positive');
+  }
+
+  /** The only way to record a new movement: enforces what a valid registration is. */
+  static register(registration: MovementRegistration, id: string, at: Moment): Movement {
+    const concept = registration.concept.trim();
+    if (!concept) throw new Error('A movement needs a concept');
+    if (registration.category.kind !== registration.kind) {
+      throw new Error('The category does not belong to this kind of movement');
+    }
+
+    return new Movement({
+      id,
+      concept,
+      amount: registration.amount,
+      kind: registration.kind,
+      place: registration.place.name,
+      detail: registration.detail?.trim() || registration.category.label,
+      occurredAt: at,
+      icon: registration.category.icon,
+    });
   }
 
   get id(): string {
