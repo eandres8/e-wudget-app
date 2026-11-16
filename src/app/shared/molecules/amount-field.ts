@@ -1,6 +1,6 @@
 import { Component, input, model } from '@angular/core';
 import { Text, View } from '@ng-native/components';
-import { TextField } from '../atoms/text-field.ts';
+import { TextField } from '@src/app/shared/atoms/text-field.ts';
 
 /**
  * AmountField - a numeric text field led by a currency sign.

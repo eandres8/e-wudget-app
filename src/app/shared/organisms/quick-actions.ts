@@ -1,6 +1,6 @@
 import { Component, output } from '@angular/core';
 import { View } from '@ng-native/components';
-import { QuickAction } from '../molecules/quick-action.ts';
+import { QuickAction } from '@src/app/shared/molecules/quick-action.ts';
 
 /**
  * QuickActions - the shortcut row under the balance.

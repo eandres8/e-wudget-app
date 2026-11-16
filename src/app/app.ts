@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { SafeAreaProvider } from '@ng-native/components';
 import { StatusBar } from '@ng-native/device';
-import { DashboardPage } from './dashboard/dashboard.page.ts';
+import { DashboardPage } from '@src/app/ui/dashboard/view/dashboard.page.ts';
 
 /**
  * Element names are lowercase, and that is load-bearing rather than style: an uppercase name such

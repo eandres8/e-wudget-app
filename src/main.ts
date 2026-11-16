@@ -14,8 +14,8 @@ import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
 import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabric';
 import tailwind from '../.angular-native/app.tailwind.js';
-import { App } from './app/app.ts';
-import { provideCore } from './core/core.providers.ts';
+import { App } from '@src/app/app.ts';
+import { provideCore } from '@src/app/core/core.providers.ts';
 
 registerPlatformComponents(Platform.OS);
 

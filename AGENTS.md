@@ -87,8 +87,48 @@ with no simulator, so write one alongside a change.
 ## Rules
 
 - La aplicación debe ser desarrollada mediante la arquitectura MVVM
-  - la carpeta `src/core` almacenara la capa de dominio (services, repositories, models, etc)
-  - Los servicios deben responder utilizando el patron `Result`. Se ha creado la utilidad de Result en `@src/core/utils/types/result.type.ts`;
+  - la carpeta `src/app/core` almacenara la capa de dominio (services, repositories, models, etc)
+    - Se ha creado la utilidad de `Result` en `@src/app/core/utils/types/result.type.ts`
+    - Las reglas de uso de los repositorios son:
+      - Siempre responderán `Result`
+      - Aqui se maneja el cache de la aplicación
+      - En caso de que obtengamos los datos en JSON o como objeto plano, aqui se mapea a una entidad DDD
+    - Los servicios deben:
+      - responder utilizando el patron `Result` y captura las excepciones;
+      - Son el punto de acceso a servicios de terceros como storage o APIs REST
 - El dominio debe utilizar el skill `domain-driven-design` para el modelado de la lógica.
 - Los componentes deben ser creados basados en el skill `atomic-design-fundamentals` y se deben almacenar en la carpeta `app/shared`
 - Se debe indicar siempre al final de cada plan o ejecución de sesion de agentes que skill se uso.
+
+## Sistema de carpetas
+
+```
+src/
+├── app/
+│   ├── app.ts               # Componente raíz y configuración de AppSafeArea / Router
+│   ├── ui/                  # Capa de presentación (agrupada por funcionalidad / feature)
+│   │   ├── dashboard/
+│   │   │   ├── view/        # Vistas (componentes / pantallas)
+│   │   │   ├── viewmodel/   # ViewModels
+│   │   │   └── components/  # Componentes visuales específicos de esta vista
+│   │   └── profile/
+│   │       ├── view/
+│   │       ├── viewmodel/
+│   │       └── components/
+│   ├── core/                # Capa de dominio (compartida globalmente)
+│   │   ├── constants/       # Constantes, colores, temas
+│   │   ├── gateways/        # Clientes HTTP, base de datos, manejo de errores
+│   │   ├── utils/           # Extensiones y funciones auxiliares (Result en utils/types)
+│   │   ├── entities/        # Entidades de negocio independientes
+│   │   ├── types/           # Tipos de datos generales
+│   │   ├── models/          # Modelos de datos (DTOs, parseo JSON) y su mapeo a entidades
+│   │   ├── repositories/    # Contratos de repositorios y sus implementaciones concretas
+│   │   └── services/        # Servicios (storage, APIs) y casos de uso
+│   └── shared/              # Capa de componentes compartidos
+│       ├── atoms/
+│       ├── molecules/
+│       ├── organisms/
+│       └── templates/
+```
+
+Los imports usan el alias `@src/*` (`src/*`), por ejemplo `@src/app/core/utils/types/result.type.ts`.

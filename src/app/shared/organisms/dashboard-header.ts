@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { Text, View } from '@ng-native/components';
-import { IconBadge } from '../molecules/icon-badge.ts';
-import { IconButton } from '../molecules/icon-button.ts';
+import { IconBadge } from '@src/app/shared/molecules/icon-badge.ts';
+import { IconButton } from '@src/app/shared/molecules/icon-button.ts';
 
 /**
  * DashboardHeader - avatar and greeting on the left, notifications on the right.

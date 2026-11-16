@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { Text, View } from '@ng-native/components';
-import { Chip } from '../atoms/chip.ts';
-import { IconBadge } from './icon-badge.ts';
+import { Chip } from '@src/app/shared/atoms/chip.ts';
+import { IconBadge } from '@src/app/shared/molecules/icon-badge.ts';
 
 /**
  * MovementItem - one row of a movements list: what, where, when, and how much.

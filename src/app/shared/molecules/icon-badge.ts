@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { View } from '@ng-native/components';
-import { Icon } from '../atoms/icon.ts';
+import { Icon } from '@src/app/shared/atoms/icon.ts';
 
 export type BadgeTone = 'success' | 'danger' | 'neutral' | 'primary';
 

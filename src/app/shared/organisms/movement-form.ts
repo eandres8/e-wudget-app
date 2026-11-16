@@ -1,11 +1,11 @@
 import { Component, input, model, output } from '@angular/core';
 import { Text, View } from '@ng-native/components';
-import { Button } from '../atoms/button.ts';
-import { TextField } from '../atoms/text-field.ts';
-import { AmountField } from '../molecules/amount-field.ts';
-import { ChoiceOption, ChoiceTile } from '../molecules/choice-tile.ts';
-import { FormField } from '../molecules/form-field.ts';
-import { SegmentedToggle, ToggleOption } from '../molecules/segmented-toggle.ts';
+import { Button } from '@src/app/shared/atoms/button.ts';
+import { TextField } from '@src/app/shared/atoms/text-field.ts';
+import { AmountField } from '@src/app/shared/molecules/amount-field.ts';
+import { ChoiceOption, ChoiceTile } from '@src/app/shared/molecules/choice-tile.ts';
+import { FormField } from '@src/app/shared/molecules/form-field.ts';
+import { SegmentedToggle, ToggleOption } from '@src/app/shared/molecules/segmented-toggle.ts';
 
 /**
  * MovementForm - the fields to register an income or an expense. State lives in the view model.

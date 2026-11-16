@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { Pressable, Text } from '@ng-native/components';
-import { IconBadge } from './icon-badge.ts';
+import { IconBadge } from '@src/app/shared/molecules/icon-badge.ts';
 
 /**
  * QuickAction - a round icon over a short label, for a shortcut grid.

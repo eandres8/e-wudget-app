@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { Text, View } from '@ng-native/components';
-import { BadgeTone, IconBadge } from './icon-badge.ts';
+import { BadgeTone, IconBadge } from '@src/app/shared/molecules/icon-badge.ts';
 
 /**
  * StatItem - a small icon badge beside a label and a figure.

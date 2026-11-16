@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { Pressable, Text, View } from '@ng-native/components';
-import { Icon } from '../atoms/icon.ts';
-import { StatItem } from '../molecules/stat-item.ts';
+import { Icon } from '@src/app/shared/atoms/icon.ts';
+import { StatItem } from '@src/app/shared/molecules/stat-item.ts';
 
 /**
  * BalanceCard - the consolidated balance, with this month's income and expenses beneath it.

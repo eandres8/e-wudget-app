@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Pressable, Text, View } from '@ng-native/components';
-import { Icon } from '../atoms/icon.ts';
+import { Icon } from '@src/app/shared/atoms/icon.ts';
 
 export interface ChoiceOption {
   id: string;

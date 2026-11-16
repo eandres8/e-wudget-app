@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Pressable, Text } from '@ng-native/components';
-import { Icon } from './icon.ts';
+import { Icon } from '@src/app/shared/atoms/icon.ts';
 
 /**
  * Button - a full-width pill. `primary` is the filled call to action, `ghost` the quiet one.

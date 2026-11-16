@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { Modal, Pressable, SafeAreaProvider, ScrollView, Text, View } from '@ng-native/components';
-import { Icon } from '../atoms/icon.ts';
+import { Icon } from '@src/app/shared/atoms/icon.ts';
 
 /**
  * BottomSheet - a panel that slides up from the bottom over a dimmed backdrop.

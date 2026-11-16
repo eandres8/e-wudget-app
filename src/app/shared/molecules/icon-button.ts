@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { Pressable, View } from '@ng-native/components';
-import { Icon } from '../atoms/icon.ts';
+import { Icon } from '@src/app/shared/atoms/icon.ts';
 
 /**
  * IconButton - a round button that holds only an icon, optionally with a notification dot.
