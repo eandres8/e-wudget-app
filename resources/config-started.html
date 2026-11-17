@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configuración Inicial — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-8 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Onboarding Progress Header (No App Nav Shell) -->
+      <div class="px-6 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div
+            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-body-sm font-bold"
+          >
+            1
+          </div>
+          <div>
+            <span
+              class="font-label text-label-xs uppercase tracking-wider text-light-secondary font-semibold block"
+              >Configuración inicial</span
+            >
+            <span
+              class="font-headline text-body-sm font-semibold text-light-on-surface"
+              >Paso 1 de 2</span
+            >
+          </div>
+        </div>
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="font-label text-label-md text-light-secondary hover:text-light-primary font-medium transition-colors"
+        >
+          Omitir
+        </a>
+      </div>
+
+      <!-- Stepper indicator line -->
+      <div class="px-6 mt-1">
+        <div
+          class="w-full bg-light-surface-variant h-1.5 rounded-full overflow-hidden flex"
+        >
+          <div
+            id="progress-bar"
+            class="bg-light-primary h-full rounded-full transition-all duration-300 w-1/2"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-6 pt-4 flex-1 flex flex-col gap-5 overflow-y-auto">
+        <!-- ======================================================== -->
+        <!-- PASO 1: TUS LUGARES / INMUEBLES -->
+        <!-- ======================================================== -->
+        <div id="step-1" class="flex flex-col gap-4">
+          <!-- Welcome Hero Text -->
+          <div>
+            <div
+              class="w-12 h-12 rounded-full bg-light-surface border border-outline/60 flex items-center justify-center text-light-primary mb-3 shadow-xs"
+            >
+              <span class="material-symbols-outlined text-[26px]"
+                >home_work</span
+              >
+            </div>
+            <h1
+              class="font-headline text-headline-md font-bold text-light-on-surface tracking-tight"
+              data-design-text-token="headline-md"
+            >
+              ¿Qué lugares administras?
+            </h1>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+              data-design-text-token="body-md"
+            >
+              Selecciona o agrega los inmuebles de los cuales pagas cuentas,
+              facturas o arriendos mes a mes.
+            </p>
+          </div>
+
+          <!-- Predefined Quick-Select Place Cards -->
+          <div class="flex flex-col gap-2.5" id="places-container">
+            <!-- Lugar 1: Mi Casa -->
+            <label
+              class="relative flex items-center justify-between p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer shadow-xs"
+            >
+              <div class="flex items-center gap-3.5">
+                <div
+                  class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >home</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Mi Casa
+                  </h3>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Residencia personal o propia</span
+                  >
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                name="lugar_inicial"
+                value="mi-casa"
+                checked
+                class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+              />
+            </label>
+
+            <!-- Lugar 2: Casa Familiar -->
+            <label
+              class="relative flex items-center justify-between p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer shadow-xs"
+            >
+              <div class="flex items-center gap-3.5">
+                <div
+                  class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >family_restroom</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Casa Familia
+                  </h3>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Casa de padres o familiares</span
+                  >
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                name="lugar_inicial"
+                value="casa-familia"
+                checked
+                class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+              />
+            </label>
+
+            <!-- Lugar 3: Apto Arrendado -->
+            <label
+              class="relative flex items-center justify-between p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer shadow-xs"
+            >
+              <div class="flex items-center gap-3.5">
+                <div
+                  class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >apartment</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Apto Arrendado
+                  </h3>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Inmueble en arriendo o inversión</span
+                  >
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                name="lugar_inicial"
+                value="apto-arriendo"
+                checked
+                class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+              />
+            </label>
+          </div>
+
+          <!-- Inline Quick Add Input for custom place -->
+          <div
+            class="p-3 bg-light-surface-variant/70 rounded-xl border border-dashed border-outline flex flex-col gap-2"
+          >
+            <span
+              class="font-label text-label-xs font-semibold text-light-secondary uppercase tracking-wider"
+              >¿Otro lugar?</span
+            >
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <span
+                  class="absolute left-3 top-2.5 material-symbols-outlined text-[18px] text-light-on-surface-variant"
+                  >add_location_alt</span
+                >
+                <input
+                  id="input-extra-place"
+                  type="text"
+                  placeholder="Ej. Finca, Oficina..."
+                  class="w-full bg-light-surface border border-outline rounded-md pl-9 pr-3 py-2 text-body-sm font-body text-light-on-surface focus:border-light-primary outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                onclick="addCustomPlace()"
+                class="px-3 py-2 bg-light-primary text-light-on-primary rounded-md font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all"
+              >
+                Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- PASO 2: TUS SERVICIOS MENSUALES (OCULTO INICIALMENTE) -->
+        <!-- ======================================================== -->
+        <div id="step-2" class="flex flex-col gap-4 hidden">
+          <!-- Step 2 Hero Text -->
+          <div>
+            <div
+              class="w-12 h-12 rounded-full bg-light-surface border border-outline/60 flex items-center justify-center text-light-primary mb-3 shadow-xs"
+            >
+              <span class="material-symbols-outlined text-[26px]"
+                >receipt_long</span
+              >
+            </div>
+            <h1
+              class="font-headline text-headline-md font-bold text-light-on-surface tracking-tight"
+              data-design-text-token="headline-md"
+            >
+              Servicios que debes pagar
+            </h1>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+              data-design-text-token="body-md"
+            >
+              Elige los servicios que pagas cada mes para dejarlos listos en tu
+              panel.
+            </p>
+          </div>
+
+          <!-- Services Grid Checkboxes -->
+          <div class="grid grid-cols-2 gap-2.5" id="services-grid">
+            <!-- Servicio: Agua -->
+            <label
+              class="p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-9 h-9 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >water_drop</span
+                  >
+                </div>
+                <input
+                  type="checkbox"
+                  name="servicio_inicial"
+                  value="agua"
+                  checked
+                  class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-semibold text-light-on-surface"
+                >
+                  Agua
+                </h3>
+                <span
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Acueducto</span
+                >
+              </div>
+            </label>
+
+            <!-- Servicio: Luz / Energía -->
+            <label
+              class="p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-9 h-9 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >bolt</span
+                  >
+                </div>
+                <input
+                  type="checkbox"
+                  name="servicio_inicial"
+                  value="luz"
+                  checked
+                  class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-semibold text-light-on-surface"
+                >
+                  Luz / Energía
+                </h3>
+                <span
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Electricidad</span
+                >
+              </div>
+            </label>
+
+            <!-- Servicio: Gas Natural -->
+            <label
+              class="p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-9 h-9 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >local_fire_department</span
+                  >
+                </div>
+                <input
+                  type="checkbox"
+                  name="servicio_inicial"
+                  value="gas"
+                  checked
+                  class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-semibold text-light-on-surface"
+                >
+                  Gas Natural
+                </h3>
+                <span
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Gas domiciliario</span
+                >
+              </div>
+            </label>
+
+            <!-- Servicio: Internet & TV -->
+            <label
+              class="p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-9 h-9 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >wifi</span
+                  >
+                </div>
+                <input
+                  type="checkbox"
+                  name="servicio_inicial"
+                  value="internet"
+                  checked
+                  class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-semibold text-light-on-surface"
+                >
+                  Internet
+                </h3>
+                <span
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Fibra o Datos</span
+                >
+              </div>
+            </label>
+
+            <!-- Servicio: Arriendo -->
+            <label
+              class="p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >home_work</span
+                  >
+                </div>
+                <input
+                  type="checkbox"
+                  name="servicio_inicial"
+                  value="arriendo"
+                  checked
+                  class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-semibold text-light-on-surface"
+                >
+                  Arriendo
+                </h3>
+                <span
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Vivienda o canon</span
+                >
+              </div>
+            </label>
+
+            <!-- Servicio: Administración -->
+            <label
+              class="p-3.5 rounded-xl border border-outline/80 bg-light-surface has-[:checked]:border-light-primary has-[:checked]:ring-1.5 has-[:checked]:ring-light-primary transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-9 h-9 rounded-full bg-light-surface-variant text-light-secondary flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >domain</span
+                  >
+                </div>
+                <input
+                  type="checkbox"
+                  name="servicio_inicial"
+                  value="administracion"
+                  class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-semibold text-light-on-surface"
+                >
+                  Edificio
+                </h3>
+                <span
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Administración</span
+                >
+              </div>
+            </label>
+          </div>
+
+          <!-- Custom Service Quick Add -->
+          <div
+            class="p-3 bg-light-surface-variant/70 rounded-xl border border-dashed border-outline flex flex-col gap-2"
+          >
+            <span
+              class="font-label text-label-xs font-semibold text-light-secondary uppercase tracking-wider"
+              >¿Otro servicio?</span
+            >
+            <div class="flex items-center gap-2">
+              <input
+                id="input-extra-service"
+                type="text"
+                placeholder="Ej. Netflix, Gimnasio..."
+                class="flex-1 bg-light-surface border border-outline rounded-md px-3 py-2 text-body-sm font-body text-light-on-surface focus:border-light-primary outline-none"
+              />
+              <button
+                type="button"
+                onclick="addCustomService()"
+                class="px-3 py-2 bg-light-primary text-light-on-primary rounded-md font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all"
+              >
+                Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Actions Controls -->
+      <div
+        class="px-6 pt-4 border-t border-outline/40 flex flex-col gap-2.5 bg-light-background"
+      >
+        <!-- Siguiente / Finalizar Button -->
+        <!-- COMPONENT: button-primary -->
+        <button
+          id="btn-primary-action"
+          type="button"
+          onclick="goToStep2()"
+          class="w-full bg-light-primary text-light-on-primary py-3.5 rounded-full font-label text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2"
+        >
+          <span id="btn-text">Continuar a Servicios</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_forward</span
+          >
+        </button>
+
+        <!-- Back button (enabled on step 2) -->
+        <button
+          id="btn-back-action"
+          type="button"
+          onclick="goToStep1()"
+          class="w-full py-2.5 rounded-full font-label text-label-md font-medium text-light-secondary hover:text-light-on-surface text-center transition-colors hidden"
+        >
+          Volver a Lugares
+        </button>
+
+        <span
+          class="text-center font-body text-body-xs text-light-on-surface-variant/80"
+        >
+          Podrás cambiar o agregar más opciones después en Ajustes
+        </span>
+      </div>
+    </div>
+
+    <!-- Wizard JavaScript Interaction -->
+    <script>
+      let currentStep = 1;
+
+      function goToStep2() {
+        if (currentStep === 1) {
+          currentStep = 2;
+          document.getElementById("step-1").classList.add("hidden");
+          document.getElementById("step-2").classList.remove("hidden");
+          document.getElementById("progress-bar").style.width = "100%";
+          document.getElementById("btn-back-action").classList.remove("hidden");
+          document.getElementById("btn-text").textContent =
+            "Comenzar a Usar FinanzApp";
+        } else {
+          alert("¡Configuración inicial completada! Bienvenido a FinanzApp.");
+          window.location.href = "../home-movimientos/HomeMovimientos.html";
+        }
+      }
+
+      function goToStep1() {
+        currentStep = 1;
+        document.getElementById("step-2").classList.add("hidden");
+        document.getElementById("step-1").classList.remove("hidden");
+        document.getElementById("progress-bar").style.width = "50%";
+        document.getElementById("btn-back-action").classList.add("hidden");
+        document.getElementById("btn-text").textContent =
+          "Continuar a Servicios";
+      }
+
+      function addCustomPlace() {
+        const input = document.getElementById("input-extra-place");
+        const val = input.value.trim();
+        if (!val) return;
+
+        const container = document.getElementById("places-container");
+        const newLabel = document.createElement("label");
+        newLabel.className =
+          "relative flex items-center justify-between p-3.5 rounded-xl border border-light-primary ring-1.5 ring-light-primary bg-light-surface transition-all cursor-pointer shadow-xs";
+        newLabel.innerHTML = `
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-[22px]">location_on</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-body-md font-semibold text-light-on-surface">${val}</h3>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Lugar personalizado</span>
+          </div>
+        </div>
+        <input type="checkbox" name="lugar_inicial" value="${val}" checked class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary">
+      `;
+        container.appendChild(newLabel);
+        input.value = "";
+      }
+
+      function addCustomService() {
+        const input = document.getElementById("input-extra-service");
+        const val = input.value.trim();
+        if (!val) return;
+
+        const grid = document.getElementById("services-grid");
+        const newLabel = document.createElement("label");
+        newLabel.className =
+          "p-3.5 rounded-xl border border-light-primary ring-1.5 ring-light-primary bg-light-surface transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-xs";
+        newLabel.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="w-9 h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">star</span>
+          </div>
+          <input type="checkbox" name="servicio_inicial" value="${val}" checked class="w-5 h-5 rounded-md text-light-primary focus:ring-0 border-outline accent-light-primary">
+        </div>
+        <div>
+          <h3 class="font-headline text-body-md font-semibold text-light-on-surface">${val}</h3>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Personalizado</span>
+        </div>
+      `;
+        grid.appendChild(newLabel);
+        input.value = "";
+      }
+    </script>
+  </body>
+</html>

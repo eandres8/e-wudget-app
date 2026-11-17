@@ -1,6 +1,11 @@
 import type { Migration } from '@ng-native/expo/database';
 
-/** The schema, one step per version. Version 2 seeds the places a movement can belong to. */
+/**
+ * The schema, one step per version. A step already applied on a device is never edited: the
+ * database remembers its version, so a changed step only runs on installs that never saw it.
+ * Version 2 seeded the places; version 3 drops that seed, since places now come from the first-run
+ * setup, and adds the monthly services and the settings table where that setup leaves its flag.
+ */
 export const migrations: readonly Migration[] = [
   {
     to: 1,
@@ -37,6 +42,22 @@ export const migrations: readonly Migration[] = [
           ('home', 'Mi Casa', 'Residencia', 'home'),
           ('family', 'Familia', 'Casa Padres', 'family_restroom'),
           ('rental', 'Arriendo', 'Apto 302', 'apartment');
+      `),
+  },
+  {
+    to: 3,
+    up: (db) =>
+      db.execAsync(`
+        DELETE FROM place WHERE id IN ('home', 'family', 'rental');
+        CREATE TABLE monthly_service (
+          id TEXT PRIMARY KEY NOT NULL,
+          name TEXT NOT NULL,
+          icon TEXT NOT NULL
+        );
+        CREATE TABLE app_setting (
+          key TEXT PRIMARY KEY NOT NULL,
+          value TEXT NOT NULL
+        );
       `),
   },
 ];

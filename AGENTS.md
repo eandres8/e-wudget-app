@@ -99,6 +99,8 @@ with no simulator, so write one alongside a change.
 - El dominio debe utilizar el skill `domain-driven-design` para el modelado de la lógica.
 - Los componentes deben ser creados basados en el skill `atomic-design-fundamentals` y se deben almacenar en la carpeta `app/shared`
 - Se debe indicar siempre al final de cada plan o ejecución de sesion de agentes que skill se uso.
+- Si un template en un componente tiene más de 10 lineas, debe crearse un archivo .html al mismo nivel del componente .ts
+- Los componentes deben estar creados con la estructura que los crea ng para agrupar componente, tests y si existe template .html
 
 ## Sistema de carpetas
 

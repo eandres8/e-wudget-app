@@ -9,6 +9,7 @@ import {
   PlusJakartaSans_600SemiBold,
   PlusJakartaSans_700Bold,
 } from '@expo-google-fonts/plus-jakarta-sans';
+import { preventAutoHideAsync } from 'expo-splash-screen';
 import { AppRegistry, Image, Platform, processColor } from 'react-native';
 import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
@@ -16,8 +17,13 @@ import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabri
 import tailwind from '../.angular-native/app.tailwind.js';
 import { App } from '@src/app/app.ts';
 import { provideCore } from '@src/app/core/core.providers.ts';
+import { ExpoSplashService } from '@src/app/core/services/expo-splash.service.ts';
+import { SplashService } from '@src/app/core/services/splash.service.ts';
 
 registerPlatformComponents(Platform.OS);
+
+// Keeps the native splash up until `StartupViewModel` knows whether to show the setup or the app.
+preventAutoHideAsync().catch(() => undefined);
 
 // The families the theme's `font-*` tokens name. Started now and awaited before the first mount,
 // so no screen paints once in the system font and again in Inter.
@@ -33,7 +39,7 @@ const fonts = loadAsync({
 AppRegistry.registerRunnable('main', async ({ rootTag }) => {
   await fonts.catch(() => undefined);
   const app = mount(Number(rootTag), App, getFabricUIManager(), {
-    providers: [provideCore()],
+    providers: [provideCore(), { provide: SplashService, useClass: ExpoSplashService }],
     // The Tailwind sheet Metro generates from `src/styles.css`.
     globalStyles: tailwind,
     // Colours, as the integers the platform wants.

@@ -22,4 +22,14 @@ export class StorageService {
       await (await appDatabase.ready()).runAsync(sql, ...params);
     });
   }
+
+  /** Runs every statement in one transaction: all of them are kept, or none. */
+  transaction(statements: readonly { sql: string; params: readonly Param[] }[]): Promise<Result<void>> {
+    return attempt(async () => {
+      const db = await appDatabase.ready();
+      await db.withTransactionAsync(async () => {
+        for (const { sql, params } of statements) await db.runAsync(sql, ...params);
+      });
+    });
+  }
 }
