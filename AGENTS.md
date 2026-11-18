@@ -125,8 +125,8 @@ src/
 │   │   ├── entities/        # Entidades de negocio independientes
 │   │   ├── types/           # Tipos de datos generales
 │   │   ├── models/          # Modelos de datos (DTOs, parseo JSON) y su mapeo a entidades
-│   │   ├── repositories/    # Contratos de repositorios y sus implementaciones concretas
-│   │   └── services/        # Servicios (storage, APIs) y casos de uso
+│   │   ├── repositories/    # Una carpeta por repositorio: contrato + implementaciones (sqlite, mock)
+│   │   └── services/        # Servicios (storage, APIs) y casos de uso; con abstracción, una carpeta con contrato + implementaciones
 │   └── shared/              # Capa de componentes compartidos
 │       ├── atoms/
 │       ├── molecules/

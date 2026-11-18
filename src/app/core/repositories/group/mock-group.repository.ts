@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 
 import { Group } from '@src/app/core/entities/group.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
-import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 
 /** Mock data until the real source exists. */
 @Injectable()

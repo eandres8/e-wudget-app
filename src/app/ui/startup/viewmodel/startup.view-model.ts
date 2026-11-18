@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 
 import { SetupService } from '@src/app/core/services/setup.service.ts';
-import { SplashService } from '@src/app/core/services/splash.service.ts';
+import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
 export type StartupState = 'loading' | 'onboarding' | 'ready' | 'error';
 

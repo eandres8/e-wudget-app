@@ -2,10 +2,10 @@ import { Injector, runInInjectionContext } from '@angular/core';
 import { beforeEach, expect, test } from 'vitest';
 import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
 import { Group } from '@src/app/core/entities/group.ts';
-import { MockMovementRepository } from '@src/app/core/repositories/mock-movement.repository.ts';
-import { MockGroupRepository } from '@src/app/core/repositories/mock-group.repository.ts';
-import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
-import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
+import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
+import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
+import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 
 const group = new Group('home', 'Mi Casa', 'Residencia', 'home');

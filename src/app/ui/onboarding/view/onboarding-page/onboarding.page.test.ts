@@ -1,8 +1,8 @@
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { expect, test } from 'vitest';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
-import { MockSetupRepository } from '@src/app/core/repositories/mock-setup.repository.ts';
-import { SetupRepository } from '@src/app/core/repositories/setup.repository.ts';
+import { MockSetupRepository } from '@src/app/core/repositories/setup/mock-setup.repository.ts';
+import { SetupRepository } from '@src/app/core/repositories/setup/setup.repository.ts';
 import { App } from '@src/app/app.ts';
 import { OnboardingPage } from '@src/app/ui/onboarding/view/onboarding-page/onboarding.page.ts';
 

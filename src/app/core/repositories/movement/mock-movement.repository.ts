@@ -5,7 +5,7 @@ import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
 import { daysAgo } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
-import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
+import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 
 /** Mock data until the real source exists. Dates are relative to now, so "Hoy" stays today. */
 @Injectable()

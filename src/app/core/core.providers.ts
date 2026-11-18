@@ -1,22 +1,22 @@
 import type { Provider } from '@angular/core';
 
-import { MockMovementRepository } from '@src/app/core/repositories/mock-movement.repository.ts';
-import { MockGroupRepository } from '@src/app/core/repositories/mock-group.repository.ts';
-import { MockProfileRepository } from '@src/app/core/repositories/mock-profile.repository.ts';
-import { MockSetupRepository } from '@src/app/core/repositories/mock-setup.repository.ts';
-import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
-import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
-import { ProfileRepository } from '@src/app/core/repositories/profile.repository.ts';
-import { SetupRepository } from '@src/app/core/repositories/setup.repository.ts';
-import { SqliteMovementRepository } from '@src/app/core/repositories/sqlite-movement.repository.ts';
-import { SqliteGroupRepository } from '@src/app/core/repositories/sqlite-group.repository.ts';
-import { SqliteProfileRepository } from '@src/app/core/repositories/sqlite-profile.repository.ts';
-import { SqliteSetupRepository } from '@src/app/core/repositories/sqlite-setup.repository.ts';
+import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
+import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
+import { MockProfileRepository } from '@src/app/core/repositories/profile/mock-profile.repository.ts';
+import { MockSetupRepository } from '@src/app/core/repositories/setup/mock-setup.repository.ts';
+import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
+import { ProfileRepository } from '@src/app/core/repositories/profile/profile.repository.ts';
+import { SetupRepository } from '@src/app/core/repositories/setup/setup.repository.ts';
+import { SqliteMovementRepository } from '@src/app/core/repositories/movement/sqlite-movement.repository.ts';
+import { SqliteGroupRepository } from '@src/app/core/repositories/group/sqlite-group.repository.ts';
+import { SqliteProfileRepository } from '@src/app/core/repositories/profile/sqlite-profile.repository.ts';
+import { SqliteSetupRepository } from '@src/app/core/repositories/setup/sqlite-setup.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
-import { NoopSplashService } from '@src/app/core/services/noop-splash.service.ts';
+import { NoopSplashService } from '@src/app/core/services/splash/noop-splash.service.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
-import { SplashService } from '@src/app/core/services/splash.service.ts';
+import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 
 const services: Provider[] = [StorageService, LedgerService, ProfileService, SetupService];

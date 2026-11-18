@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import * as SplashScreen from 'expo-splash-screen';
 
-import { SplashService } from '@src/app/core/services/splash.service.ts';
+import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 import { attempt } from '@src/app/core/utils/attempt.ts';
 import type { Result } from '@src/app/core/utils/types/result.type.ts';
 

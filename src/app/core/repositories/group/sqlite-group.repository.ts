@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 
 import type { Group } from '@src/app/core/entities/group.ts';
 import { toGroup, type GroupModel } from '@src/app/core/models/group.model.ts';
-import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 

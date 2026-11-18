@@ -7,7 +7,7 @@ import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { InitialSetup } from '@src/app/core/entities/initial-setup.ts';
 import { Group } from '@src/app/core/entities/group.ts';
 import { appDatabase } from '@src/app/core/gateways/app.database.ts';
-import { SqliteSetupRepository } from '@src/app/core/repositories/sqlite-setup.repository.ts';
+import { SqliteSetupRepository } from '@src/app/core/repositories/setup/sqlite-setup.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 
 let restore: () => void;

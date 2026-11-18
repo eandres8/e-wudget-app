@@ -17,8 +17,8 @@ import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabri
 import tailwind from '../.angular-native/app.tailwind.js';
 import { App } from '@src/app/app.ts';
 import { provideCore } from '@src/app/core/core.providers.ts';
-import { ExpoSplashService } from '@src/app/core/services/expo-splash.service.ts';
-import { SplashService } from '@src/app/core/services/splash.service.ts';
+import { ExpoSplashService } from '@src/app/core/services/splash/expo-splash.service.ts';
+import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
 registerPlatformComponents(Platform.OS);
 

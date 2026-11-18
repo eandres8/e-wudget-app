@@ -8,7 +8,7 @@ import {
   type BalanceModel,
   type MovementModel,
 } from '@src/app/core/models/movement.model.ts';
-import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
+import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 import { now, startOfMonth } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
