@@ -9,11 +9,11 @@
   (back)="vm.back()"
 >
   @if (vm.step() === 1) {
-    <places-step
-      [places]="vm.places()"
-      [selectedIds]="vm.selectedPlaceIds()"
-      (toggled)="vm.togglePlace($event)"
-      (added)="vm.addPlace($event)"
+    <groups-step
+      [groups]="vm.groups()"
+      [selectedIds]="vm.selectedGroupIds()"
+      (toggled)="vm.toggleGroup($event)"
+      (added)="vm.addGroup($event)"
     />
   } @else {
     <services-step

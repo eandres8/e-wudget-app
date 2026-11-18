@@ -7,7 +7,7 @@ export interface MovementRow {
   concept: string;
   icon: string;
   income: boolean;
-  place: string;
+  group: string;
   when: string;
   amount: string;
   detail: string;

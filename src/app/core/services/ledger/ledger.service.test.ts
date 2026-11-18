@@ -1,14 +1,14 @@
 import { Injector, runInInjectionContext } from '@angular/core';
 import { beforeEach, expect, test } from 'vitest';
 import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
-import { Place } from '@src/app/core/entities/place.ts';
+import { Group } from '@src/app/core/entities/group.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/mock-movement.repository.ts';
-import { MockPlaceRepository } from '@src/app/core/repositories/mock-place.repository.ts';
+import { MockGroupRepository } from '@src/app/core/repositories/mock-group.repository.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
-import { PlaceRepository } from '@src/app/core/repositories/place.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 
-const place = new Place('home', 'Mi Casa', 'Residencia', 'home');
+const group = new Group('home', 'Mi Casa', 'Residencia', 'home');
 const [salary] = categoriesOf('income');
 const [housing] = categoriesOf('expense');
 
@@ -20,7 +20,7 @@ beforeEach(() => {
   const injector = Injector.create({
     providers: [
       { provide: MovementRepository, useValue: repository },
-      { provide: PlaceRepository, useClass: MockPlaceRepository },
+      { provide: GroupRepository, useClass: MockGroupRepository },
     ],
   });
   ledger = runInInjectionContext(injector, () => new LedgerService());
@@ -32,7 +32,7 @@ test('registers an expense as the newest movement and updates the balance', asyn
     concept: ' Arriendo octubre ',
     amount: '1.200.000',
     category: housing,
-    place,
+    group,
   });
   expect(result.isOk).toBe(true);
 
@@ -41,7 +41,7 @@ test('registers an expense as the newest movement and updates the balance', asyn
   const [latest] = recent.data;
   expect(latest.concept).toBe('Arriendo octubre');
   expect(latest.signedAmount.format({ signed: true })).toBe('-$1,200,000');
-  expect(latest.place).toBe('Mi Casa');
+  expect(latest.group).toBe('Mi Casa');
 
   const balance = await ledger.balance();
   if (!balance.isOk) throw balance.error;
@@ -56,7 +56,7 @@ test('registers an income', async () => {
     concept: 'Nómina',
     amount: '500000',
     category: salary,
-    place,
+    group,
   });
 
   const balance = await ledger.balance();
@@ -66,7 +66,7 @@ test('registers an income', async () => {
 });
 
 test('fails, without throwing, a registration with missing data', async () => {
-  const valid = { kind: 'expense', concept: 'Luz', amount: '1000', category: housing, place } as const;
+  const valid = { kind: 'expense', concept: 'Luz', amount: '1000', category: housing, group } as const;
   const messageOf = async (command: Parameters<LedgerService['registerMovement']>[0]) => {
     const result = await ledger.registerMovement(command);
     return result.isOk ? undefined : result.error.message;
@@ -74,14 +74,14 @@ test('fails, without throwing, a registration with missing data', async () => {
 
   expect(await messageOf({ ...valid, amount: '' })).toContain('monto');
   expect(await messageOf({ ...valid, category: undefined })).toContain('categoría');
-  expect(await messageOf({ ...valid, place: undefined })).toContain('lugar');
+  expect(await messageOf({ ...valid, group: undefined })).toContain('grupo');
   expect(await messageOf({ ...valid, concept: '  ' })).toContain('concept');
   expect(await messageOf({ ...valid, category: salary })).toContain('category');
   expect(await messageOf({ ...valid, amount: '0' })).toBeDefined();
 });
 
-test('lists the places', async () => {
-  const places = await ledger.places();
-  if (!places.isOk) throw places.error;
-  expect(places.data.map((p) => p.name)).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
+test('lists the groups', async () => {
+  const groups = await ledger.groups();
+  if (!groups.isOk) throw groups.error;
+  expect(groups.data.map((p) => p.name)).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
 });

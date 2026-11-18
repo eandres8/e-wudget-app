@@ -14,15 +14,15 @@
     </view>
   </form-field>
 
-  <form-field label="¿A qué lugar pertenece?">
+  <form-field label="¿A qué grupo pertenece?">
     <view class="flex-row gap-2">
-      @for (option of places(); track option.id) {
+      @for (option of groups(); track option.id) {
         <choice-tile
           [icon]="option.icon"
           [label]="option.label"
           [caption]="option.caption ?? ''"
-          [selected]="option.id === placeId()"
-          (press)="placeId.set(option.id)"
+          [selected]="option.id === groupId()"
+          (press)="groupId.set(option.id)"
         />
       }
     </view>

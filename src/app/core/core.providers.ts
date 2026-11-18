@@ -1,15 +1,15 @@
 import type { Provider } from '@angular/core';
 
 import { MockMovementRepository } from '@src/app/core/repositories/mock-movement.repository.ts';
-import { MockPlaceRepository } from '@src/app/core/repositories/mock-place.repository.ts';
+import { MockGroupRepository } from '@src/app/core/repositories/mock-group.repository.ts';
 import { MockProfileRepository } from '@src/app/core/repositories/mock-profile.repository.ts';
 import { MockSetupRepository } from '@src/app/core/repositories/mock-setup.repository.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
-import { PlaceRepository } from '@src/app/core/repositories/place.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
 import { ProfileRepository } from '@src/app/core/repositories/profile.repository.ts';
 import { SetupRepository } from '@src/app/core/repositories/setup.repository.ts';
 import { SqliteMovementRepository } from '@src/app/core/repositories/sqlite-movement.repository.ts';
-import { SqlitePlaceRepository } from '@src/app/core/repositories/sqlite-place.repository.ts';
+import { SqliteGroupRepository } from '@src/app/core/repositories/sqlite-group.repository.ts';
 import { SqliteProfileRepository } from '@src/app/core/repositories/sqlite-profile.repository.ts';
 import { SqliteSetupRepository } from '@src/app/core/repositories/sqlite-setup.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
@@ -28,7 +28,7 @@ const services: Provider[] = [StorageService, LedgerService, ProfileService, Set
 export function provideCore(): Provider[] {
   return [
     { provide: MovementRepository, useClass: SqliteMovementRepository },
-    { provide: PlaceRepository, useClass: SqlitePlaceRepository },
+    { provide: GroupRepository, useClass: SqliteGroupRepository },
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
     { provide: SetupRepository, useClass: SqliteSetupRepository },
     ...services,
@@ -39,7 +39,7 @@ export function provideCore(): Provider[] {
 export function provideCoreMocks(): Provider[] {
   return [
     { provide: MovementRepository, useClass: MockMovementRepository },
-    { provide: PlaceRepository, useClass: MockPlaceRepository },
+    { provide: GroupRepository, useClass: MockGroupRepository },
     { provide: ProfileRepository, useClass: MockProfileRepository },
     { provide: SetupRepository, useClass: MockSetupRepository },
     { provide: SplashService, useClass: NoopSplashService },

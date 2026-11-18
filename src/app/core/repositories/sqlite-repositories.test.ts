@@ -7,9 +7,9 @@ import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement.repository.ts';
-import { PlaceRepository } from '@src/app/core/repositories/place.repository.ts';
+import { GroupRepository } from '@src/app/core/repositories/group.repository.ts';
 import { SqliteMovementRepository } from '@src/app/core/repositories/sqlite-movement.repository.ts';
-import { SqlitePlaceRepository } from '@src/app/core/repositories/sqlite-place.repository.ts';
+import { SqliteGroupRepository } from '@src/app/core/repositories/sqlite-group.repository.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
 import { ProfileRepository } from '@src/app/core/repositories/profile.repository.ts';
 import { SqliteProfileRepository } from '@src/app/core/repositories/sqlite-profile.repository.ts';
@@ -23,7 +23,7 @@ const injector = () =>
     providers: [
       StorageService,
       { provide: MovementRepository, useClass: SqliteMovementRepository },
-      { provide: PlaceRepository, useClass: SqlitePlaceRepository },
+      { provide: GroupRepository, useClass: SqliteGroupRepository },
       { provide: ProfileRepository, useClass: SqliteProfileRepository },
       LedgerService,
       ProfileService,
@@ -45,7 +45,7 @@ const movement = (id: string, pesos: number, kind: 'income' | 'expense', occurre
     concept: `Concepto ${id}`,
     amount: Money.of(pesos),
     kind,
-    place: 'Mi Casa',
+    group: 'Mi Casa',
     detail: 'Detalle',
     icon: 'bolt',
     occurredAt,
@@ -54,7 +54,7 @@ const movement = (id: string, pesos: number, kind: 'income' | 'expense', occurre
 test('the migrations create the tables and seed nothing', async () => {
   const db = await appDatabase.ready();
   expect(await db.getAllAsync('SELECT * FROM movement')).toEqual([]);
-  expect(await db.getAllAsync('SELECT * FROM place')).toEqual([]);
+  expect(await db.getAllAsync('SELECT * FROM movement_group')).toEqual([]);
   expect(await db.getAllAsync('SELECT * FROM monthly_service')).toEqual([]);
   expect(await db.getAllAsync('SELECT * FROM app_setting')).toEqual([]);
   expect(await db.getAllAsync('SELECT * FROM profile')).toEqual([]);
@@ -109,17 +109,17 @@ test('a duplicate id comes back as a failed Result, not an exception', async () 
   expect(duplicate.isOk).toBe(false);
 });
 
-test('reads the places once and serves them from the cache afterwards', async () => {
+test('reads the groups once and serves them from the cache afterwards', async () => {
   const db = await appDatabase.ready();
-  await db.runAsync("INSERT INTO place VALUES ('home', 'Mi Casa', 'Residencia', 'home')");
-  await db.runAsync("INSERT INTO place VALUES ('family', 'Familia', 'Casa Padres', 'family_restroom')");
-  await db.runAsync("INSERT INTO place VALUES ('rental', 'Arriendo', 'Apto 302', 'apartment')");
+  await db.runAsync("INSERT INTO movement_group VALUES ('home', 'Mi Casa', 'Residencia', 'home')");
+  await db.runAsync("INSERT INTO movement_group VALUES ('family', 'Familia', 'Casa Padres', 'family_restroom')");
+  await db.runAsync("INSERT INTO movement_group VALUES ('rental', 'Arriendo', 'Apto 302', 'apartment')");
 
-  const repository = repo(SqlitePlaceRepository);
+  const repository = repo(SqliteGroupRepository);
   const first = unwrap(await repository.all());
-  expect(first.map((place) => place.name)).toEqual(['Arriendo', 'Familia', 'Mi Casa']);
+  expect(first.map((group) => group.name)).toEqual(['Arriendo', 'Familia', 'Mi Casa']);
 
-  await db.runAsync("INSERT INTO place VALUES ('new', 'Nuevo', 'Otro', 'home')");
+  await db.runAsync("INSERT INTO movement_group VALUES ('new', 'Nuevo', 'Otro', 'home')");
   expect(unwrap(await repository.all())).toBe(first);
 });
 

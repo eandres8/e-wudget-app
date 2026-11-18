@@ -1,14 +1,14 @@
 import { Injectable, computed, inject, signal, type WritableSignal } from '@angular/core';
 import {
-  customPlace,
+  customGroup,
   customService,
-  placePresets,
+  groupPresets,
   servicePresets,
   unselectedServiceIds,
 } from '@src/app/core/constants/setup-presets.ts';
 import { InitialSetup } from '@src/app/core/entities/initial-setup.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
-import type { Place } from '@src/app/core/entities/place.ts';
+import type { Group } from '@src/app/core/entities/group.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
 
 export const SETUP_STEPS = 2;
@@ -19,9 +19,9 @@ export class OnboardingViewModel {
   private readonly setup = inject(SetupService);
 
   readonly step = signal(1);
-  readonly places = signal<readonly Place[]>(placePresets);
+  readonly groups = signal<readonly Group[]>(groupPresets);
   readonly services = signal<readonly MonthlyService[]>(servicePresets);
-  readonly selectedPlaceIds = signal<ReadonlySet<string>>(new Set(placePresets.map((p) => p.id)));
+  readonly selectedGroupIds = signal<ReadonlySet<string>>(new Set(groupPresets.map((p) => p.id)));
   readonly selectedServiceIds = signal<ReadonlySet<string>>(
     new Set(servicePresets.map((s) => s.id).filter((id) => !unselectedServiceIds.includes(id))),
   );
@@ -32,21 +32,21 @@ export class OnboardingViewModel {
   readonly primaryLabel = computed(() =>
     this.step() < SETUP_STEPS ? 'Continuar a Servicios' : 'Comenzar a Usar FinanzApp',
   );
-  readonly backLabel = computed(() => (this.step() > 1 ? 'Volver a Lugares' : ''));
+  readonly backLabel = computed(() => (this.step() > 1 ? 'Volver a Grupos' : ''));
 
   /** Runs after the setup is stored. Set by the page. */
   onCompleted: () => void = () => undefined;
 
-  togglePlace(id: string): void {
-    this.selectedPlaceIds.update((ids) => toggled(ids, id));
+  toggleGroup(id: string): void {
+    this.selectedGroupIds.update((ids) => toggled(ids, id));
   }
 
   toggleService(id: string): void {
     this.selectedServiceIds.update((ids) => toggled(ids, id));
   }
 
-  addPlace(name: string): void {
-    this.addTo(this.places, this.selectedPlaceIds, name, customPlace);
+  addGroup(name: string): void {
+    this.addTo(this.groups, this.selectedGroupIds, name, customGroup);
   }
 
   addService(name: string): void {
@@ -61,8 +61,8 @@ export class OnboardingViewModel {
   /** Moves to the services, or, on the last step, stores the setup. */
   async next(): Promise<void> {
     if (this.step() < SETUP_STEPS) {
-      if (this.selectedPlaceIds().size === 0) {
-        this.error.set('Elige al menos un lugar');
+      if (this.selectedGroupIds().size === 0) {
+        this.error.set('Elige al menos un grupo');
         return;
       }
       this.error.set('');
@@ -74,7 +74,7 @@ export class OnboardingViewModel {
 
   private async finish(): Promise<void> {
     const setup = InitialSetup.create(
-      this.places().filter((place) => this.selectedPlaceIds().has(place.id)),
+      this.groups().filter((group) => this.selectedGroupIds().has(group.id)),
       this.services().filter((service) => this.selectedServiceIds().has(service.id)),
     );
     if (!setup.isOk) {

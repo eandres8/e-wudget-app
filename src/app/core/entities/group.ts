@@ -1,15 +1,15 @@
 /** Value object: a property the money belongs to ("Mi Casa", "Apto 302"). */
-export class Place {
+export class Group {
   constructor(
     readonly id: string,
     readonly name: string,
-    /** What kind of place it is: "Residencia", "Casa Padres". */
+    /** What kind of group it is: "Residencia", "Casa Padres". */
     readonly description: string,
-    /** Material Symbols name that illustrates the place. */
+    /** Material Symbols name that illustrates the group. */
     readonly icon: string,
   ) {}
 
-  equals(other: Place): boolean {
+  equals(other: Group): boolean {
     return this.id === other.id;
   }
 }

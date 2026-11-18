@@ -39,7 +39,7 @@ export class DashboardViewModel {
       concept: movement.concept,
       icon: movement.icon,
       income: movement.isIncome,
-      place: movement.place,
+      group: movement.group,
       when: movement.describeWhen(current),
       amount: movement.signedAmount.format({ signed: true }),
       detail: movement.detail,

@@ -3,14 +3,14 @@ import { moment } from '@src/app/core/utils/calendar.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
-import { Place } from '@src/app/core/entities/place.ts';
+import { Group } from '@src/app/core/entities/group.ts';
 
 const base: MovementProps = {
   id: 'mv',
   concept: 'Pago Arriendo',
   amount: Money.of(850_000),
   kind: 'expense',
-  place: 'Casa Familia',
+  group: 'Casa Familia',
   detail: 'Servicios fijos',
   icon: 'arrow_outward',
   occurredAt: moment({ year: 2026, month: 11, day: 11, hours: 11, minutes: 30 }),
@@ -40,15 +40,15 @@ test('describes when it happened relative to today', () => {
 
 describe('Movement.register', () => {
   const at = moment({ year: 2026, month: 11, day: 11, hours: 11, minutes: 30 });
-  const place = new Place('home', 'Mi Casa', 'Residencia', 'home');
+  const group = new Group('home', 'Mi Casa', 'Residencia', 'home');
   const [housing] = categoriesOf('expense');
   const [salary] = categoriesOf('income');
-  const registration = { kind: 'expense', concept: ' Luz ', amount: Money.of(1000), category: housing, place } as const;
+  const registration = { kind: 'expense', concept: ' Luz ', amount: Money.of(1000), category: housing, group } as const;
 
-  test('derives place, icon and detail from the choices made', () => {
+  test('derives group, icon and detail from the choices made', () => {
     const movement = Movement.register(registration, 'mv-9', at);
     expect(movement.concept).toBe('Luz');
-    expect(movement.place).toBe('Mi Casa');
+    expect(movement.group).toBe('Mi Casa');
     expect(movement.icon).toBe(housing.icon);
     expect(movement.detail).toBe(housing.label);
     expect(Movement.register({ ...registration, detail: 'Enel' }, 'mv-9', at).detail).toBe('Enel');

@@ -7,7 +7,7 @@ import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
  *
  * @level Molecule
  * @composition Icon
- * @example <step-hero icon="home_work" title="¿Qué lugares administras?" description="Selecciona..." />
+ * @example <step-hero icon="home_work" title="¿Qué grupos administras?" description="Selecciona..." />
  */
 @Component({
   selector: 'step-hero',

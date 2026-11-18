@@ -22,9 +22,9 @@ export class SqliteSetupRepository extends SetupRepository {
 
   complete(setup: InitialSetup): Promise<Result<void>> {
     return this.storage.transaction([
-      ...setup.places.map((place) => ({
-        sql: 'INSERT INTO place (id, name, description, icon) VALUES (?, ?, ?, ?)',
-        params: [place.id, place.name, place.description, place.icon],
+      ...setup.groups.map((group) => ({
+        sql: 'INSERT INTO movement_group (id, name, description, icon) VALUES (?, ?, ?, ?)',
+        params: [group.id, group.name, group.description, group.icon],
       })),
       ...setup.services.map((service) => ({
         sql: 'INSERT INTO monthly_service (id, name, icon) VALUES (?, ?, ?)',

@@ -18,7 +18,7 @@ export class MovementItem {
   readonly concept = input.required<string>();
   readonly icon = input.required<string>();
   readonly income = input(false);
-  readonly place = input.required<string>();
+  readonly group = input.required<string>();
   readonly when = input.required<string>();
   readonly amount = input.required<string>();
   readonly detail = input.required<string>();

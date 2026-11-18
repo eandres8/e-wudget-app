@@ -1,0 +1,19 @@
+<view class="gap-4">
+  <step-hero
+    icon="home_work"
+    title="¿Qué grupos administras?"
+    description="Selecciona o agrega los inmuebles de los cuales pagas cuentas, facturas o arriendos mes a mes."
+  />
+  <view class="gap-2.5">
+    @for (group of groups(); track group.id) {
+      <selectable-row
+        [icon]="group.icon"
+        [title]="group.name"
+        [subtitle]="group.description"
+        [selected]="selectedIds().has(group.id)"
+        (toggle)="toggled.emit(group.id)"
+      />
+    }
+  </view>
+  <custom-entry-field title="¿Otro grupo?" placeholder="Ej. Finca, Oficina..." (added)="added.emit($event)" />
+</view>

@@ -5,6 +5,8 @@ import type { Migration } from '@ng-native/expo/database';
  * database remembers its version, so a changed step only runs on installs that never saw it.
  * Version 2 seeded the places; version 3 drops that seed, since places now come from the first-run
  * setup, and adds the monthly services and the settings table where that setup leaves its flag.
+ * Version 4 renames places to groups: the table becomes movement_group (group is reserved in SQL)
+ * and the movement column becomes group_name.
  */
 export const migrations: readonly Migration[] = [
   {
@@ -58,6 +60,16 @@ export const migrations: readonly Migration[] = [
           key TEXT PRIMARY KEY NOT NULL,
           value TEXT NOT NULL
         );
+      `),
+  },
+  {
+    to: 4,
+    up: (db) =>
+      db.execAsync(`
+        ALTER TABLE place RENAME TO movement_group;
+        ALTER TABLE movement RENAME COLUMN place TO group_name;
+        UPDATE movement_group SET description = 'Grupo personalizado'
+          WHERE description = 'Lugar personalizado';
       `),
   },
 ];

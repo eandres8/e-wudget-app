@@ -6,7 +6,7 @@ import {
 } from '@src/app/core/utils/calendar.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import type { MovementCategory } from '@src/app/core/entities/movement-category.ts';
-import type { Place } from '@src/app/core/entities/place.ts';
+import type { Group } from '@src/app/core/entities/group.ts';
 
 export type MovementKind = 'income' | 'expense';
 
@@ -16,7 +16,7 @@ export interface MovementRegistration {
   concept: string;
   amount: Money;
   category: MovementCategory;
-  place: Place;
+  group: Group;
   /** Who it was paid to, or what it was for. Falls back to the category. */
   detail?: string;
 }
@@ -27,7 +27,7 @@ export interface MovementProps {
   amount: Money;
   kind: MovementKind;
   /** The property the money belongs to: "Mi Casa", "Apto Arrendado". */
-  place: string;
+  group: string;
   /** Who it was paid to, or what it was for: "Enel Codensa", "Ingreso laboral". */
   detail: string;
   occurredAt: Moment;
@@ -35,7 +35,7 @@ export interface MovementProps {
   icon: string;
 }
 
-/** Entity: one income or expense recorded against a place. */
+/** Entity: one income or expense recorded against a group. */
 export class Movement {
   constructor(private readonly props: MovementProps) {
     if (!props.amount.isPositive) throw new Error('A movement amount must be positive');
@@ -54,7 +54,7 @@ export class Movement {
       concept,
       amount: registration.amount,
       kind: registration.kind,
-      place: registration.place.name,
+      group: registration.group.name,
       detail: registration.detail?.trim() || registration.category.label,
       occurredAt: at,
       icon: registration.category.icon,
@@ -73,8 +73,8 @@ export class Movement {
   get kind(): MovementKind {
     return this.props.kind;
   }
-  get place(): string {
-    return this.props.place;
+  get group(): string {
+    return this.props.group;
   }
   get detail(): string {
     return this.props.detail;

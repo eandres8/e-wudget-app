@@ -47,13 +47,13 @@ export class SqliteMovementRepository extends MovementRepository {
 
   add(movement: Movement): Promise<Result<void>> {
     return this.storage.run(
-      `INSERT INTO movement (id, concept, amount, kind, place, detail, icon, occurred_at)
+      `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       movement.id,
       movement.concept,
       movement.amount.pesos,
       movement.kind,
-      movement.place,
+      movement.group,
       movement.detail,
       movement.icon,
       movement.occurredAt.getTime(),

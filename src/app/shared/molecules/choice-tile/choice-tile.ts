@@ -10,7 +10,7 @@ export interface ChoiceOption {
 }
 
 /**
- * ChoiceTile - a selectable icon + label (+ caption), used for categories and places.
+ * ChoiceTile - a selectable icon + label (+ caption), used for categories and groups.
  *
  * @level Molecule
  * @composition Icon

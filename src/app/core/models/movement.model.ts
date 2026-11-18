@@ -8,7 +8,7 @@ export interface MovementModel {
   concept: string;
   amount: number;
   kind: MovementKind;
-  place: string;
+  group_name: string;
   detail: string;
   icon: string;
   occurred_at: number;
@@ -27,7 +27,7 @@ export function toMovement(model: MovementModel): Movement {
     concept: model.concept,
     amount: Money.of(model.amount),
     kind: model.kind,
-    place: model.place,
+    group: model.group_name,
     detail: model.detail,
     icon: model.icon,
     occurredAt: new Date(model.occurred_at),

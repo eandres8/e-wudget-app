@@ -22,13 +22,13 @@ import { SegmentedToggle, ToggleOption } from '@src/app/shared/molecules/segment
 export class MovementForm {
   readonly kinds = input.required<readonly ToggleOption[]>();
   readonly categories = input.required<readonly ChoiceOption[]>();
-  readonly places = input.required<readonly ChoiceOption[]>();
+  readonly groups = input.required<readonly ChoiceOption[]>();
   readonly submitting = input(false);
   readonly error = input('');
 
   readonly kind = model.required<string>();
   readonly categoryId = model<string | undefined>(undefined);
-  readonly placeId = model<string | undefined>(undefined);
+  readonly groupId = model<string | undefined>(undefined);
   readonly concept = model('');
   readonly amount = model('');
   readonly detail = model('');
