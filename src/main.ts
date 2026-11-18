@@ -11,11 +11,14 @@ import {
 } from '@expo-google-fonts/plus-jakarta-sans';
 import { preventAutoHideAsync } from 'expo-splash-screen';
 import { AppRegistry, Image, Platform, processColor } from 'react-native';
+import { withComponentInputBinding } from '@angular/router';
 import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
 import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabric';
+import { provideNativeRouter } from '@ng-native/router';
 import tailwind from '../.angular-native/app.tailwind.js';
 import { App } from '@src/app/app.ts';
+import { routes } from '@src/app/app.routes.ts';
 import { provideCore } from '@src/app/core/core.providers.ts';
 import { ExpoSplashService } from '@src/app/core/services/splash/expo-splash.service.ts';
 import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
@@ -39,7 +42,11 @@ const fonts = loadAsync({
 AppRegistry.registerRunnable('main', async ({ rootTag }) => {
   await fonts.catch(() => undefined);
   const app = mount(Number(rootTag), App, getFabricUIManager(), {
-    providers: [provideCore(), { provide: SplashService, useClass: ExpoSplashService }],
+    providers: [
+      provideCore(),
+      provideNativeRouter(routes, withComponentInputBinding()),
+      { provide: SplashService, useClass: ExpoSplashService },
+    ],
     // The Tailwind sheet Metro generates from `src/styles.css`.
     globalStyles: tailwind,
     // Colours, as the integers the platform wants.

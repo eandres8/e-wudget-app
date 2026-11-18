@@ -12,7 +12,7 @@ import { SafeAreaView, ScrollView } from '@ng-native/components';
   imports: [SafeAreaView, ScrollView],
   host: { style: 'flex: 1' },
   template: `
-    <safe-area-view class="flex-1 bg-background">
+    <safe-area-view [edges]="['top', 'left', 'right']" class="flex-1 bg-background">
       <scroll-view class="flex-1" contentContainerClass="gap-5 px-5 pb-section pt-gutter-md">
         <ng-content />
       </scroll-view>

@@ -1,7 +1,7 @@
 <safe-area-provider>
   @switch (startup.state()) {
     @case ('ready') {
-      <dashboard-page />
+      <native-stack-outlet />
     }
     @case ('onboarding') {
       <onboarding-page (completed)="startup.setupCompleted()" />

@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { SafeAreaProvider, SafeAreaView, Text } from '@ng-native/components';
 import { StatusBar } from '@ng-native/device';
+import { NativeStackOutlet } from '@ng-native/router';
 import { Button } from '@src/app/shared/atoms/button/button.ts';
-import { DashboardPage } from '@src/app/ui/dashboard/view/dashboard-page/dashboard.page.ts';
 import { OnboardingPage } from '@src/app/ui/onboarding/view/onboarding-page/onboarding.page.ts';
 import { StartupViewModel } from '@src/app/ui/startup/viewmodel/startup.view-model.ts';
 
@@ -11,7 +11,7 @@ import { StartupViewModel } from '@src/app/ui/startup/viewmodel/startup.view-mod
  * as <View> matches no component's selector, and the Metro transform fails the build on it.
  */
 @Component({
-  imports: [Button, DashboardPage, OnboardingPage, SafeAreaProvider, SafeAreaView, Text],
+  imports: [Button, NativeStackOutlet, OnboardingPage, SafeAreaProvider, SafeAreaView, Text],
   selector: 'root',
   providers: [StartupViewModel],
   host: { style: 'flex: 1' },

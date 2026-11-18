@@ -1,10 +1,15 @@
+import { withComponentInputBinding } from '@angular/router';
+import { provideNativeRouter } from '@ng-native/router';
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { expect, test } from 'vitest';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { MockSetupRepository } from '@src/app/core/repositories/setup/mock-setup.repository.ts';
 import { SetupRepository } from '@src/app/core/repositories/setup/setup.repository.ts';
 import { App } from '@src/app/app.ts';
+import { routes } from '@src/app/app.routes.ts';
 import { OnboardingPage } from '@src/app/ui/onboarding/view/onboarding-page/onboarding.page.ts';
+
+const router = () => provideNativeRouter(routes, withComponentInputBinding());
 
 const renderOnboarding = (providers: unknown[] = []) =>
   render(OnboardingPage, { providers: [provideCoreMocks(), ...providers] as never });
@@ -76,7 +81,7 @@ test('finishing stores the chosen groups and services', async () => {
 });
 
 test('the app shows the setup first, then the dashboard once it is done', async () => {
-  await render(App, { providers: [provideCoreMocks()] });
+  await render(App, { providers: [provideCoreMocks(), router()] });
   const user = userEvent.setup();
 
   await waitFor(() => expect(screen.getByText('¿Qué grupos administras?')).toBeTruthy());
@@ -90,9 +95,26 @@ test('the app skips the setup when it was already done', async () => {
   const done = new MockSetupRepository();
   await done.complete({ groups: [], services: [] } as never);
   await render(App, {
-    providers: [provideCoreMocks(), { provide: SetupRepository, useValue: done }],
+    providers: [provideCoreMocks(), router(), { provide: SetupRepository, useValue: done }],
   });
 
   await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
   expect(screen.queryByText('¿Qué grupos administras?')).toBeNull();
+});
+
+test('the bottom bar moves between the dashboard and settings', async () => {
+  const done = new MockSetupRepository();
+  await done.complete({ groups: [], services: [] } as never);
+  await render(App, {
+    providers: [provideCoreMocks(), router(), { provide: SetupRepository, useValue: done }],
+  });
+  await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
+  const user = userEvent.setup();
+
+  await user.press(screen.getByRole('tab', { name: 'Ajustes' }));
+  await waitFor(() => expect(screen.queryByText('Andrés Gómez')).toBeNull());
+  expect(screen.getByRole('tab', { name: 'Ajustes', selected: true })).toBeTruthy();
+
+  await user.press(screen.getByRole('tab', { name: 'Inicio' }));
+  await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
 });
