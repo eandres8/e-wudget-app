@@ -1,0 +1,12 @@
+<pressable
+  accessibilityRole="button"
+  [accessibilityLabel]="label()"
+  [accessibilityState]="{ disabled: disabled() }"
+  [class]="containerClass()"
+  (press)="onPress()"
+>
+  @if (icon(); as name) {
+    <icon [name]="name" [size]="20" [colorClass]="textClass()" />
+  }
+  <text [class]="labelClass()">{{ label() }}</text>
+</pressable>

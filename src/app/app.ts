@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { SafeAreaProvider, SafeAreaView, Text } from '@ng-native/components';
 import { StatusBar } from '@ng-native/device';
-import { Button } from '@src/app/shared/atoms/button.ts';
-import { DashboardPage } from '@src/app/ui/dashboard/view/dashboard.page.ts';
-import { OnboardingPage } from '@src/app/ui/onboarding/view/onboarding.page.ts';
+import { Button } from '@src/app/shared/atoms/button/button.ts';
+import { DashboardPage } from '@src/app/ui/dashboard/view/dashboard-page/dashboard.page.ts';
+import { OnboardingPage } from '@src/app/ui/onboarding/view/onboarding-page/onboarding.page.ts';
 import { StartupViewModel } from '@src/app/ui/startup/viewmodel/startup.view-model.ts';
 
 /**
@@ -12,29 +12,10 @@ import { StartupViewModel } from '@src/app/ui/startup/viewmodel/startup.view-mod
  */
 @Component({
   imports: [Button, DashboardPage, OnboardingPage, SafeAreaProvider, SafeAreaView, Text],
-  selector: 'app-root',
+  selector: 'root',
   providers: [StartupViewModel],
   host: { style: 'flex: 1' },
-  template: `
-    <safe-area-provider>
-      @switch (startup.state()) {
-        @case ('ready') {
-          <app-dashboard-page />
-        }
-        @case ('onboarding') {
-          <app-onboarding-page (completed)="startup.setupCompleted()" />
-        }
-        @case ('error') {
-          <safe-area-view class="flex-1 justify-center gap-4 bg-background px-6">
-            <text class="text-center text-body-md text-on-surface">
-              No se pudo abrir tu información. Intenta de nuevo.
-            </text>
-            <app-button label="Reintentar" (press)="startup.retry()" />
-          </safe-area-view>
-        }
-      }
-    </safe-area-provider>
-  `,
+  templateUrl: './app.html',
 })
 export class App {
   protected readonly startup = inject(StartupViewModel);

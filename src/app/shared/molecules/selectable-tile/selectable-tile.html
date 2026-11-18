@@ -1,0 +1,15 @@
+<pressable
+  accessibilityRole="checkbox"
+  [accessibilityLabel]="title()"
+  [accessibilityState]="{ checked: selected() }"
+  [class]="tileClass()"
+  (press)="toggle.emit()"
+>
+  <view class="flex-row items-center justify-between">
+    <view class="h-9 w-9 items-center justify-center rounded-full bg-surface-variant">
+      <icon [name]="icon()" [size]="20" colorClass="text-primary" />
+    </view>
+    <checkbox [checked]="selected()" />
+  </view>
+  <text class="font-display-semibold text-body-md text-on-surface" numberOfLines="1">{{ title() }}</text>
+</pressable>

@@ -5,7 +5,7 @@ import { compileCss, render, screen } from '@ng-native/testing';
 import { expect, test } from 'vitest';
 
 @Component({
-  selector: 'app-tailwind-probe',
+  selector: 'tailwind-probe',
   imports: [View],
   template: '<view testID="probe" class="bg-blue-500" />',
 })

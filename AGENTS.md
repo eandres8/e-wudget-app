@@ -35,7 +35,7 @@ change; both are fast.
   `@angular/platform-browser`, and no `@angular/animations`. Use the native elements above. HTML's
   text elements (`p`, `span`, `h1`, `strong`) draw as text and its layout elements (`div`,
   `section`, `ul`) as plain views, with none of a browser's default styles.
-- **A component's host is a flex item.** `<app-case-list />` commits as a view of its own, with no
+- **A component's host is a flex item.** `<case-list />` commits as a view of its own, with no
   `flex`, so a `flex: 1` scroll view inside it gets a height of zero and shows nothing. A component
   that fills the space it is given sets `host: { style: 'flex: 1' }` (or `:host { flex: 1; }`).
 - **Text is drawn in a text element.** `<text>` is the one with inputs and outputs (`numberOfLines`,
@@ -101,6 +101,7 @@ with no simulator, so write one alongside a change.
 - Se debe indicar siempre al final de cada plan o ejecución de sesion de agentes que skill se uso.
 - Si un template en un componente tiene más de 10 lineas, debe crearse un archivo .html al mismo nivel del componente .ts
 - Los componentes deben estar creados con la estructura que los crea ng para agrupar componente, tests y si existe template .html
+- Los selectores de los componentes no llevan el prefijo `app-` (por ejemplo `button`, `balance-card`). Un selector que coincide con un elemento HTML (como `button`) no se autocierra: se escribe `<button></button>`
 
 ## Sistema de carpetas
 

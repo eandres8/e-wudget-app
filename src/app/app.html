@@ -1,0 +1,18 @@
+<safe-area-provider>
+  @switch (startup.state()) {
+    @case ('ready') {
+      <dashboard-page />
+    }
+    @case ('onboarding') {
+      <onboarding-page (completed)="startup.setupCompleted()" />
+    }
+    @case ('error') {
+      <safe-area-view class="flex-1 justify-center gap-4 bg-background px-6">
+        <text class="text-center text-body-md text-on-surface">
+          No se pudo abrir tu información. Intenta de nuevo.
+        </text>
+        <button label="Reintentar" (press)="startup.retry()"></button>
+      </safe-area-view>
+    }
+  }
+</safe-area-provider>

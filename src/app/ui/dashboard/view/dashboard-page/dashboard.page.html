@@ -1,0 +1,30 @@
+<dashboard-template>
+  <dashboard-header [name]="vm.userName()" [hasNotifications]="true" />
+  <balance-card
+    [total]="vm.total()"
+    [income]="vm.income()"
+    [expense]="vm.expense()"
+    [hidden]="vm.balanceHidden()"
+    (toggleVisibility)="vm.toggleBalanceVisibility()"
+  />
+  <quick-actions (register)="form.open()" />
+  <recent-movements [rows]="vm.rows()" />
+</dashboard-template>
+
+<bottom-sheet [title]="form.title()" [visible]="form.visible()" (closed)="form.close()">
+  <movement-form
+    [kinds]="form.kindOptions"
+    [categories]="form.categoryOptions()"
+    [places]="form.placeOptions()"
+    [submitting]="form.submitting()"
+    [error]="form.error()"
+    [(kind)]="form.kindValue"
+    [(categoryId)]="form.categoryId"
+    [(placeId)]="form.placeId"
+    [(concept)]="form.concept"
+    [(amount)]="form.amount"
+    [(detail)]="form.detail"
+    (submitted)="vm.registerMovement()"
+    (cancelled)="form.close()"
+  />
+</bottom-sheet>

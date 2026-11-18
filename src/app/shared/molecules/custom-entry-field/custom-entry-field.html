@@ -1,0 +1,16 @@
+<view class="gap-2 rounded-xl border border-dashed border-outline bg-surface-variant/70 p-3">
+  <text class="font-body-semibold text-label-sm uppercase text-secondary">{{ title() }}</text>
+  <view class="flex-row items-center gap-2">
+    <view class="flex-1">
+      <text-field [label]="title()" [placeholder]="placeholder()" [(value)]="draft" />
+    </view>
+    <pressable
+      accessibilityRole="button"
+      accessibilityLabel="Agregar"
+      class="rounded-md bg-primary px-4 py-3 active:opacity-90"
+      (press)="submit()"
+    >
+      <text class="font-body-semibold text-label-md text-on-primary">Agregar</text>
+    </pressable>
+  </view>
+</view>

@@ -3,8 +3,8 @@ import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
 import type { MovementKind } from '@src/app/core/entities/movement.ts';
 import type { Place } from '@src/app/core/entities/place.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
-import type { ChoiceOption } from '@src/app/shared/molecules/choice-tile.ts';
-import type { ToggleOption } from '@src/app/shared/molecules/segmented-toggle.ts';
+import type { ChoiceOption } from '@src/app/shared/molecules/choice-tile/choice-tile.ts';
+import type { ToggleOption } from '@src/app/shared/molecules/segmented-toggle/segmented-toggle.ts';
 
 /** The state and actions of the "Nuevo movimiento" sheet. The form only binds to it. */
 @Injectable()

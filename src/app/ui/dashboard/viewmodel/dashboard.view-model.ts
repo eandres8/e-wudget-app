@@ -5,7 +5,7 @@ import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
 import { UserProfile } from '@src/app/core/entities/user-profile.ts';
 import { now } from '@src/app/core/utils/calendar.ts';
-import type { MovementRow } from '@src/app/shared/organisms/recent-movements.ts';
+import type { MovementRow } from '@src/app/shared/organisms/recent-movements/recent-movements.ts';
 import { RegisterMovementViewModel } from '@src/app/ui/dashboard/viewmodel/register-movement.view-model.ts';
 
 const HIDDEN = '••••••';

@@ -1,0 +1,26 @@
+<onboarding-template
+  [step]="vm.step()"
+  [total]="vm.total"
+  [primaryLabel]="vm.primaryLabel()"
+  [backLabel]="vm.backLabel()"
+  [busy]="vm.submitting()"
+  [error]="vm.error()"
+  (next)="vm.next()"
+  (back)="vm.back()"
+>
+  @if (vm.step() === 1) {
+    <places-step
+      [places]="vm.places()"
+      [selectedIds]="vm.selectedPlaceIds()"
+      (toggled)="vm.togglePlace($event)"
+      (added)="vm.addPlace($event)"
+    />
+  } @else {
+    <services-step
+      [services]="vm.services()"
+      [selectedIds]="vm.selectedServiceIds()"
+      (toggled)="vm.toggleService($event)"
+      (added)="vm.addService($event)"
+    />
+  }
+</onboarding-template>

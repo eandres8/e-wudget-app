@@ -1,0 +1,14 @@
+<pressable
+  accessibilityRole="button"
+  [accessibilityLabel]="label()"
+  class="items-center gap-1.5 active:scale-95"
+  (press)="press.emit()"
+>
+  <icon-badge
+    [icon]="icon()"
+    [tone]="primary() ? 'primary' : 'neutral'"
+    [diameter]="52"
+    [iconSize]="primary() ? 24 : 22"
+  />
+  <text class="font-body-medium text-label-sm text-on-surface">{{ label() }}</text>
+</pressable>
