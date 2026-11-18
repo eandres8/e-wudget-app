@@ -1,0 +1,15 @@
+<view class="flex-row items-center justify-between gap-3 rounded-lg border border-outline/40 bg-surface p-3.5">
+  <view class="flex-1 flex-row items-center gap-3">
+    <icon-badge [icon]="icon()" [diameter]="40" />
+    <view class="flex-1">
+      <text class="font-display-semibold text-body-md text-on-surface" numberOfLines="1">{{ title() }}</text>
+      @if (subtitle()) {
+        <text class="text-body-sm text-on-surface-variant" numberOfLines="1">{{ subtitle() }}</text>
+      }
+    </view>
+  </view>
+  <view class="flex-row gap-2">
+    <icon-button icon="edit" [label]="'Editar ' + title()" (press)="edit.emit()" />
+    <icon-button icon="delete" [label]="'Eliminar ' + title()" (press)="remove.emit()" />
+  </view>
+</view>

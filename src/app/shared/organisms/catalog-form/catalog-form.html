@@ -1,0 +1,21 @@
+<view class="gap-3 rounded-xl border border-outline/50 bg-surface p-4">
+  <text class="font-display text-body-md text-on-surface">{{ title() }}</text>
+  <form-field [label]="nameLabel()">
+    <text-field [label]="nameLabel()" [placeholder]="placeholder()" [(value)]="name" />
+  </form-field>
+  <form-field label="Icono">
+    <icon-picker [icons]="icons()" [(selected)]="icon" />
+  </form-field>
+  @if (error()) {
+    <text class="text-body-sm text-danger" role="alert">{{ error() }}</text>
+  }
+  <button
+    [label]="editing() ? 'Guardar cambios' : 'Guardar'"
+    [icon]="editing() ? 'check' : 'add'"
+    [disabled]="busy()"
+    (press)="submitted.emit()"
+  ></button>
+  @if (editing()) {
+    <button label="Cancelar" variant="ghost" (press)="cancelled.emit()"></button>
+  }
+</view>

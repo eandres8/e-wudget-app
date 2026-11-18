@@ -1,17 +1,34 @@
-import { Component } from '@angular/core';
-import { SafeAreaView, Text } from '@ng-native/components';
+import { Component, inject } from '@angular/core';
+import { SafeAreaView, ScrollView, Text, View } from '@ng-native/components';
+import { Button } from '@src/app/shared/atoms/button/button.ts';
+import { IconBadge } from '@src/app/shared/molecules/icon-badge/icon-badge.ts';
+import { SegmentedToggle } from '@src/app/shared/molecules/segmented-toggle/segmented-toggle.ts';
+import { BottomSheet } from '@src/app/shared/organisms/bottom-sheet/bottom-sheet.ts';
+import { CatalogForm } from '@src/app/shared/organisms/catalog-form/catalog-form.ts';
+import { CatalogList } from '@src/app/shared/organisms/catalog-list/catalog-list.ts';
+import { SettingsViewModel } from '@src/app/ui/settings/viewmodel/settings.view-model.ts';
 
 /**
- * SettingsPage - the settings screen. A placeholder until its sections are designed.
+ * SettingsPage - the settings screen: create, edit and delete the groups and the monthly services.
  */
 @Component({
   selector: 'settings-page',
-  imports: [SafeAreaView, Text],
+  imports: [
+    BottomSheet,
+    Button,
+    CatalogForm,
+    CatalogList,
+    IconBadge,
+    SafeAreaView,
+    ScrollView,
+    SegmentedToggle,
+    Text,
+    View,
+  ],
+  providers: [SettingsViewModel],
   host: { style: 'flex: 1' },
-  template: `
-    <safe-area-view [edges]="['top', 'left', 'right']" class="flex-1 gap-2 bg-background px-5 pt-gutter-xl">
-      <text class="font-display text-headline-lg text-on-surface">Ajustes</text>
-    </safe-area-view>
-  `,
+  templateUrl: './settings.page.html',
 })
-export class SettingsPage {}
+export class SettingsPage {
+  protected readonly vm = inject(SettingsViewModel);
+}

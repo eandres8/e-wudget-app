@@ -21,4 +21,40 @@ export class SqliteGroupRepository extends GroupRepository {
     this.cached = rows.data.map(toGroup);
     return Result.ok(this.cached);
   }
+
+  async add(group: Group): Promise<Result<void>> {
+    const saved = await this.storage.run(
+      'INSERT INTO movement_group (id, name, description, icon) VALUES (?, ?, ?, ?)',
+      group.id,
+      group.name,
+      group.description,
+      group.icon,
+    );
+    return this.refreshed(saved);
+  }
+
+  /** Movements keep the group's name, so they are renamed in the same transaction. */
+  async update(group: Group): Promise<Result<void>> {
+    const saved = await this.storage.transaction([
+      {
+        sql: 'UPDATE movement SET group_name = ? WHERE group_name = (SELECT name FROM movement_group WHERE id = ?)',
+        params: [group.name, group.id],
+      },
+      {
+        sql: 'UPDATE movement_group SET name = ?, description = ?, icon = ? WHERE id = ?',
+        params: [group.name, group.description, group.icon, group.id],
+      },
+    ]);
+    return this.refreshed(saved);
+  }
+
+  async remove(id: string): Promise<Result<void>> {
+    return this.refreshed(await this.storage.run('DELETE FROM movement_group WHERE id = ?', id));
+  }
+
+  /** Forgets what was read, so the next `all()` sees the change. */
+  private refreshed(result: Result<void>): Result<void> {
+    this.cached = undefined;
+    return result;
+  }
 }

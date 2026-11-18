@@ -1,0 +1,17 @@
+<view class="flex-row flex-wrap gap-2">
+  @for (name of icons(); track name) {
+    <pressable
+      accessibilityRole="button"
+      [accessibilityLabel]="'Icono ' + name"
+      [accessibilityState]="{ selected: name === selected() }"
+      class="h-11 w-11 items-center justify-center rounded-md border"
+      [class.border-primary]="name === selected()"
+      [class.bg-primary/10]="name === selected()"
+      [class.border-outline]="name !== selected()"
+      [class.bg-surface]="name !== selected()"
+      (press)="selected.set(name)"
+    >
+      <icon [name]="name" [size]="20" [colorClass]="name === selected() ? 'text-primary' : 'text-secondary'" />
+    </pressable>
+  }
+</view>

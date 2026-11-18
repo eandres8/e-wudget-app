@@ -1,0 +1,19 @@
+<view class="gap-2">
+  <view class="flex-row items-center justify-between px-1">
+    <text class="font-body-semibold text-label-sm uppercase text-on-surface-variant">{{ title() }}</text>
+    <text class="font-body-medium text-label-sm text-secondary">
+      {{ items().length }} {{ items().length === 1 ? 'activo' : 'activos' }}
+    </text>
+  </view>
+  @for (item of items(); track item.id) {
+    <catalog-row
+      [icon]="item.icon"
+      [title]="item.title"
+      [subtitle]="item.subtitle ?? ''"
+      (edit)="edit.emit(item.id)"
+      (remove)="remove.emit(item.id)"
+    />
+  } @empty {
+    <text class="px-1 text-body-sm text-on-surface-variant">{{ emptyMessage() }}</text>
+  }
+</view>

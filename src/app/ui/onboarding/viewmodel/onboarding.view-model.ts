@@ -10,6 +10,7 @@ import { InitialSetup } from '@src/app/core/entities/initial-setup.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import type { Group } from '@src/app/core/entities/group.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
+import { uniqueId } from '@src/app/core/utils/unique-id.ts';
 
 export const SETUP_STEPS = 2;
 
@@ -120,19 +121,4 @@ const toggled = (ids: ReadonlySet<string>, id: string): ReadonlySet<string> => {
   const next = new Set(ids);
   if (!next.delete(id)) next.add(id);
   return next;
-};
-
-/** `custom-finca`, then `custom-finca-2` when that id is taken. */
-const uniqueId = (name: string, taken: readonly { id: string }[]): string => {
-  const slug = name
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-  const base = `custom-${slug || 'item'}`;
-  const ids = new Set(taken.map((item) => item.id));
-  let id = base;
-  for (let n = 2; ids.has(id); n++) id = `${base}-${n}`;
-  return id;
 };
