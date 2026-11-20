@@ -1,4 +1,6 @@
-<view class="items-center rounded-xl border border-card-border bg-surface p-6 shadow-card">
+<view
+  class="items-center rounded-xl border border-card-border bg-surface p-6 shadow-card"
+>
   <pressable
     accessibilityRole="button"
     accessibilityLabel="Ocultar o ver saldo"
@@ -15,13 +17,21 @@
   <text class="mb-1.5 font-body text-body-sm text-on-surface-variant">
     Balance total disponible
   </text>
-  <text class="font-display text-display-lg-mobile text-primary">{{ total() }}</text>
+  <text class="font-display text-display-lg-mobile text-primary"
+    >{{ total() }}</text
+  >
 
   <view
     class="mt-2 flex-row items-center gap-1.5 rounded-full border border-card-border bg-surface-variant px-3 py-1"
   >
-    <icon name="account_balance_wallet" [size]="14" colorClass="text-secondary" />
-    <text class="font-body-medium text-label-sm text-secondary">Total consolidado</text>
+    <icon
+      name="account_balance_wallet"
+      [size]="14"
+      colorClass="text-secondary"
+    />
+    <text class="font-body-medium text-label-sm text-secondary"
+      >Total consolidado</text
+    >
   </view>
 
   <view class="mt-5 w-full flex-row gap-3 border-t border-card-border pt-4">
@@ -31,6 +41,11 @@
       label="Ingresos mes"
       [value]="income()"
     />
-    <stat-item icon="arrow_upward" tone="danger" label="Egresos mes" [value]="expense()" />
+    <stat-item
+      icon="arrow_upward"
+      tone="danger"
+      label="Egresos mes"
+      [value]="expense()"
+    />
   </view>
 </view>

@@ -5,36 +5,42 @@
   (requestClose)="closed.emit()"
 >
   @if (visible()) {
-    <safe-area-provider style="flex: 1" [reportInsets]="false">
-      <view class="flex-1 justify-end bg-black/40">
-        <pressable
-          accessibilityLabel="Cerrar"
-          style="flex: 1"
-          (press)="closed.emit()"
-        />
-        <view class="max-h-[90%] rounded-t-xl bg-background pb-section">
-          <view class="items-center pt-2">
-            <view class="h-1 w-10 rounded-full bg-outline-variant" />
-          </view>
-          <view class="flex-row items-center justify-between px-6 py-3">
-            <pressable
-              accessibilityRole="button"
-              accessibilityLabel="Cancelar y cerrar"
-              class="h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface"
-              (press)="closed.emit()"
-            >
-              <icon name="close" />
-            </pressable>
-            <text accessibilityRole="header" class="font-display text-headline-sm text-on-surface">
-              {{ title() }}
-            </text>
-            <view class="h-10 w-10" />
-          </view>
-          <scroll-view contentContainerClass="px-5 pb-gutter-lg" keyboardShouldPersistTaps="handled">
-            <ng-content />
-          </scroll-view>
+  <safe-area-provider style="flex: 1" [reportInsets]="false">
+    <view class="flex-1 justify-end bg-black/40">
+      <pressable
+        accessibilityLabel="Cerrar"
+        style="flex: 1"
+        (press)="closed.emit()"
+      />
+      <view class="max-h-[90%] rounded-t-xl bg-background pb-section">
+        <view class="items-center pt-2">
+          <view class="h-1 w-10 rounded-full bg-outline-variant" />
         </view>
+        <view class="flex-row items-center justify-between px-6 py-3">
+          <pressable
+            accessibilityRole="button"
+            accessibilityLabel="Cancelar y cerrar"
+            class="h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface"
+            (press)="closed.emit()"
+          >
+            <icon name="close" />
+          </pressable>
+          <text
+            accessibilityRole="header"
+            class="font-display text-headline-sm text-on-surface"
+          >
+            {{ title() }}
+          </text>
+          <view class="h-10 w-10" />
+        </view>
+        <scroll-view
+          contentContainerClass="px-5 pb-gutter-lg"
+          keyboardShouldPersistTaps="handled"
+        >
+          <ng-content />
+        </scroll-view>
       </view>
-    </safe-area-provider>
+    </view>
+  </safe-area-provider>
   }
 </modal>

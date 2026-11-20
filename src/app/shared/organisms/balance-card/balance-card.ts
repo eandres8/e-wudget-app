@@ -1,7 +1,7 @@
-import { Component, input, output } from '@angular/core';
-import { Pressable, Text, View } from '@ng-native/components';
-import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
-import { StatItem } from '@src/app/shared/molecules/stat-item/stat-item.ts';
+import { Component, input, output } from "@angular/core";
+import { Pressable, Text, View } from "@ng-native/components";
+import { Icon } from "@src/app/shared/atoms/icon/icon.ts";
+import { StatItem } from "@src/app/shared/molecules/stat-item/stat-item.ts";
 
 /**
  * BalanceCard - the consolidated balance, with this month's income and expenses beneath it.
@@ -10,9 +10,9 @@ import { StatItem } from '@src/app/shared/molecules/stat-item/stat-item.ts';
  * @composition Icon, StatItem
  */
 @Component({
-  selector: 'balance-card',
+  selector: "balance-card",
   imports: [Icon, Pressable, StatItem, Text, View],
-  templateUrl: './balance-card.html',
+  templateUrl: "./balance-card.html",
 })
 export class BalanceCard {
   readonly total = input.required<string>();

@@ -1,6 +1,6 @@
-import { Component, input, output } from '@angular/core';
-import { Pressable, Text, View } from '@ng-native/components';
-import { MovementItem } from '@src/app/shared/molecules/movement-item/movement-item.ts';
+import { Component, input, output } from "@angular/core";
+import { Pressable, Text, View } from "@ng-native/components";
+import { MovementItem } from "@src/app/shared/molecules/movement-item/movement-item.ts";
 
 export interface MovementRow {
   id: string;
@@ -20,9 +20,9 @@ export interface MovementRow {
  * @composition MovementItem
  */
 @Component({
-  selector: 'recent-movements',
+  selector: "recent-movements",
   imports: [MovementItem, Pressable, Text, View],
-  templateUrl: './recent-movements.html',
+  templateUrl: "./recent-movements.html",
 })
 export class RecentMovements {
   readonly rows = input.required<readonly MovementRow[]>();

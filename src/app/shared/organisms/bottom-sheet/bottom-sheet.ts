@@ -1,6 +1,13 @@
-import { Component, input, output } from '@angular/core';
-import { Modal, Pressable, SafeAreaProvider, ScrollView, Text, View } from '@ng-native/components';
-import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
+import { Component, input, output } from "@angular/core";
+import {
+  Modal,
+  Pressable,
+  SafeAreaProvider,
+  ScrollView,
+  Text,
+  View,
+} from "@ng-native/components";
+import { Icon } from "@src/app/shared/atoms/icon/icon.ts";
 
 /**
  * BottomSheet - a panel that slides up from the bottom over a dimmed backdrop.
@@ -11,9 +18,9 @@ import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
  * @example <bottom-sheet title="Nuevo egreso" [visible]="open()" (closed)="open.set(false)">...</bottom-sheet>
  */
 @Component({
-  selector: 'bottom-sheet',
+  selector: "bottom-sheet",
   imports: [Icon, Modal, Pressable, SafeAreaProvider, ScrollView, Text, View],
-  templateUrl: './bottom-sheet.html',
+  templateUrl: "./bottom-sheet.html",
 })
 export class BottomSheet {
   readonly title = input.required<string>();

@@ -6,14 +6,18 @@
   />
   <view class="gap-2.5">
     @for (group of groups(); track group.id) {
-      <selectable-row
-        [icon]="group.icon"
-        [title]="group.name"
-        [subtitle]="group.description"
-        [selected]="selectedIds().has(group.id)"
-        (toggle)="toggled.emit(group.id)"
-      />
+    <selectable-row
+      [icon]="group.icon"
+      [title]="group.name"
+      [subtitle]="group.description"
+      [selected]="selectedIds().has(group.id)"
+      (toggle)="toggled.emit(group.id)"
+    />
     }
   </view>
-  <custom-entry-field title="¿Otro grupo?" placeholder="Ej. Finca, Oficina..." (added)="added.emit($event)" />
+  <custom-entry-field
+    title="¿Otro grupo?"
+    placeholder="Ej. Finca, Oficina..."
+    (added)="added.emit($event)"
+  />
 </view>

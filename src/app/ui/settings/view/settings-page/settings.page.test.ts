@@ -69,3 +69,65 @@ test('keeps the group when the removal is not confirmed', async () => {
 
   expect(screen.getByText('Familia')).toBeTruthy();
 });
+
+const openDatabase = async () => {
+  const user = await renderSettings();
+  await user.press(screen.getByRole('button', { name: 'Datos' }));
+  await waitFor(() => expect(screen.getByText('ewudget.db')).toBeTruthy());
+  return user;
+};
+
+test('shows the database in place of the catalog', async () => {
+  await openDatabase();
+  expect(screen.getByText('Almacenamiento local · 148 KB')).toBeTruthy();
+  expect(screen.getByText('24')).toBeTruthy();
+  expect(screen.queryByText('Crear nuevo grupo')).toBeNull();
+  expect(screen.getByText('Sin contraseña')).toBeTruthy();
+  expect(screen.getByText('Sin clave')).toBeTruthy();
+});
+
+test('goes back to the catalog', async () => {
+  const user = await openDatabase();
+  await user.press(screen.getByRole('button', { name: 'Grupos' }));
+  await waitFor(() => expect(screen.getByText('Crear nuevo grupo')).toBeTruthy());
+});
+
+test('adds and removes a mock password', async () => {
+  const user = await openDatabase();
+  await user.press(screen.getByRole('button', { name: 'Agregar contraseña de cifrado' }));
+  await user.type(screen.getByLabelText('Contraseña nueva'), 'secreto');
+  await user.press(screen.getByRole('button', { name: 'Activar cifrado' }));
+
+  await waitFor(() => expect(screen.getByText('Protegida')).toBeTruthy());
+  await user.press(screen.getByRole('button', { name: 'Quitar' }));
+  await user.type(screen.getByLabelText('Contraseña actual'), 'secreto');
+  await user.press(screen.getByRole('button', { name: 'Quitar clave' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Agregar contraseña de cifrado' })).toBeTruthy());
+});
+
+test('asks for a password before adding it', async () => {
+  const user = await openDatabase();
+  await user.press(screen.getByRole('button', { name: 'Agregar contraseña de cifrado' }));
+  await user.type(screen.getByLabelText('Contraseña nueva'), '123');
+  await user.press(screen.getByRole('button', { name: 'Activar cifrado' }));
+
+  await waitFor(() => expect(screen.getByText('Ingresa una contraseña de al menos 6 caracteres')).toBeTruthy());
+  expect(screen.queryByText('Protegida')).toBeNull();
+});
+
+test('confirming the database deletion keeps every record', async () => {
+  const user = await openDatabase();
+  await user.press(screen.getByRole('button', { name: 'Eliminar archivo SQLite' }));
+  await user.press(screen.getByRole('button', { name: 'Sí, eliminar' }));
+
+  expect(screen.getByText('24')).toBeTruthy();
+  await user.press(screen.getByRole('button', { name: 'Grupos' }));
+  await waitFor(() => expect(screen.getByText('Mi Casa')).toBeTruthy());
+});
+
+test('keeping the database closes the confirmation', async () => {
+  const user = await openDatabase();
+  await user.press(screen.getByRole('button', { name: 'Eliminar archivo SQLite' }));
+  await user.press(screen.getByRole('button', { name: 'No, conservar' }));
+  expect(screen.getByText('ewudget.db')).toBeTruthy();
+});

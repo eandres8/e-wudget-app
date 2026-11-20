@@ -6,15 +6,19 @@
   />
   <view class="flex-row flex-wrap gap-2.5">
     @for (service of services(); track service.id) {
-      <view class="w-[48%]">
-        <selectable-tile
-          [icon]="service.icon"
-          [title]="service.name"
-          [selected]="selectedIds().has(service.id)"
-          (toggle)="toggled.emit(service.id)"
-        />
-      </view>
+    <view class="w-[48%]">
+      <selectable-tile
+        [icon]="service.icon"
+        [title]="service.name"
+        [selected]="selectedIds().has(service.id)"
+        (toggle)="toggled.emit(service.id)"
+      />
+    </view>
     }
   </view>
-  <custom-entry-field title="¿Otro servicio?" placeholder="Ej. Netflix, Gimnasio..." (added)="added.emit($event)" />
+  <custom-entry-field
+    title="¿Otro servicio?"
+    placeholder="Ej. Netflix, Gimnasio..."
+    (added)="added.emit($event)"
+  />
 </view>

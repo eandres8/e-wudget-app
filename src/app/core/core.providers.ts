@@ -1,5 +1,9 @@
 import type { Provider } from '@angular/core';
 
+import { DatabaseInfoRepository } from '@src/app/core/repositories/database-info/database-info.repository.ts';
+import { MockDatabaseInfoRepository } from '@src/app/core/repositories/database-info/mock-database-info.repository.ts';
+import { SqliteDatabaseInfoRepository } from '@src/app/core/repositories/database-info/sqlite-database-info.repository.ts';
+import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
 import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
 import { MockProfileRepository } from '@src/app/core/repositories/profile/mock-profile.repository.ts';
@@ -27,6 +31,7 @@ const services: Provider[] = [
   StorageService,
   LedgerService,
   CatalogService,
+  DatabaseInfoService,
   ProfileService,
   SetupService,
 ];
@@ -42,6 +47,7 @@ export function provideCore(): Provider[] {
     { provide: ServiceRepository, useClass: SqliteServiceRepository },
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
     { provide: SetupRepository, useClass: SqliteSetupRepository },
+    { provide: DatabaseInfoRepository, useClass: SqliteDatabaseInfoRepository },
     ...services,
   ];
 }
@@ -54,6 +60,7 @@ export function provideCoreMocks(): Provider[] {
     { provide: ServiceRepository, useClass: MockServiceRepository },
     { provide: ProfileRepository, useClass: MockProfileRepository },
     { provide: SetupRepository, useClass: MockSetupRepository },
+    { provide: DatabaseInfoRepository, useClass: MockDatabaseInfoRepository },
     { provide: SplashService, useClass: NoopSplashService },
     ...services,
   ];

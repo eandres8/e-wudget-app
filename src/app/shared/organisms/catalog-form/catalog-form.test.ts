@@ -1,28 +1,42 @@
-import { expect, test, vi } from 'vitest';
-import { render, screen, userEvent } from '@ng-native/testing';
-import { CatalogForm } from '@src/app/shared/organisms/catalog-form/catalog-form.ts';
+import { expect, test, vi } from "vitest";
+import { render, screen, userEvent } from "@ng-native/testing";
+import { CatalogForm } from "@src/app/shared/organisms/catalog-form/catalog-form.ts";
 
-const inputs = { title: 'Crear lugar', icons: ['home', 'store'], icon: 'home', nameLabel: 'Nombre del lugar' };
+const inputs = {
+  title: "Crear lugar",
+  icons: ["home", "store"],
+  icon: "home",
+  nameLabel: "Nombre del lugar",
+};
 
-test('offers to save a new item', async () => {
+test("offers to save a new item", async () => {
   const submitted = vi.fn();
   await render(CatalogForm, { inputs, on: { submitted } });
-  expect(screen.getByText('Crear lugar')).toBeTruthy();
+  expect(screen.getByText("Crear lugar")).toBeTruthy();
 
-  await userEvent.setup().press(screen.getByRole('button', { name: 'Guardar' }));
+  await userEvent
+    .setup()
+    .press(screen.getByRole("button", { name: "Guardar" }));
   expect(submitted).toHaveBeenCalledOnce();
 });
 
-test('offers to save changes or cancel while editing', async () => {
+test("offers to save changes or cancel while editing", async () => {
   const cancelled = vi.fn();
-  await render(CatalogForm, { inputs: { ...inputs, editing: true }, on: { cancelled } });
-  expect(screen.getByRole('button', { name: 'Guardar cambios' })).toBeTruthy();
+  await render(CatalogForm, {
+    inputs: { ...inputs, editing: true },
+    on: { cancelled },
+  });
+  expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeTruthy();
 
-  await userEvent.setup().press(screen.getByRole('button', { name: 'Cancelar' }));
+  await userEvent
+    .setup()
+    .press(screen.getByRole("button", { name: "Cancelar" }));
   expect(cancelled).toHaveBeenCalledOnce();
 });
 
-test('shows the error it is given', async () => {
-  await render(CatalogForm, { inputs: { ...inputs, error: 'Ingresa un nombre' } });
-  expect(screen.getByText('Ingresa un nombre')).toBeTruthy();
+test("shows the error it is given", async () => {
+  await render(CatalogForm, {
+    inputs: { ...inputs, error: "Ingresa un nombre" },
+  });
+  expect(screen.getByText("Ingresa un nombre")).toBeTruthy();
 });

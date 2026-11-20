@@ -12,10 +12,11 @@ import { TextInput } from '@ng-native/components';
   imports: [TextInput],
   template: `
     <text-input
-      class="rounded-md border border-outline bg-surface px-4 py-3 font-body text-body-md text-on-surface"
+      class="rounded-md border border-outline bg-surface-variant/70 px-3.5 py-2.5 font-body text-body-md text-on-surface"
       placeholderTextColor="#667085"
       [placeholder]="placeholder()"
       [keyboardType]="keyboardType()"
+      [secureTextEntry]="secure()"
       [accessibilityLabel]="label()"
       [(value)]="value"
     />
@@ -25,5 +26,6 @@ export class TextField {
   readonly value = model('');
   readonly placeholder = input('');
   readonly label = input('');
+  readonly secure = input(false);
   readonly keyboardType = input<'default' | 'number-pad' | 'numeric'>('default');
 }

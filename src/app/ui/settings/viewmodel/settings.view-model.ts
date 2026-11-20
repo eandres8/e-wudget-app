@@ -1,11 +1,15 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { groupIcons, serviceIcons } from '@src/app/core/constants/catalog-icons.ts';
+import type { DatabaseInfo } from '@src/app/core/entities/database-info.ts';
 import type { Group } from '@src/app/core/entities/group.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
+import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
+import type { PasswordMode } from '@src/app/shared/organisms/password-panel/password-panel.ts';
 import type { CatalogItem } from '@src/app/shared/organisms/catalog-list/catalog-list.ts';
 
 export type CatalogSectionId = 'groups' | 'services';
+export type SettingsSectionId = CatalogSectionId | 'database';
 
 /** How a section of the settings reads on screen. A new catalog adds one entry here. */
 export interface CatalogSection {
@@ -19,6 +23,9 @@ export interface CatalogSection {
   emptyMessage: string;
   icons: readonly string[];
 }
+
+const SECTION_ICONS: Record<string, string> = { groups: 'home_work', services: 'electric_bolt' };
+const MIN_PASSWORD_LENGTH = 6;
 
 export const SECTIONS: readonly CatalogSection[] = [
   {
@@ -49,11 +56,15 @@ export const SECTIONS: readonly CatalogSection[] = [
 @Injectable()
 export class SettingsViewModel {
   private readonly catalog = inject(CatalogService);
+  private readonly databaseInfoService = inject(DatabaseInfoService);
 
   readonly sections = SECTIONS;
-  readonly toggleOptions = SECTIONS.map(({ id, label }) => ({ value: id, label }));
+  readonly toggleOptions = [
+    ...SECTIONS.map(({ id, label }) => ({ value: id, label, icon: SECTION_ICONS[id] })),
+    { value: 'database', label: 'Datos', icon: 'database' },
+  ];
 
-  readonly sectionId = signal<CatalogSectionId>('groups');
+  readonly sectionId = signal<SettingsSectionId>('groups');
   readonly groups = signal<readonly Group[]>([]);
   readonly services = signal<readonly MonthlyService[]>([]);
 
@@ -63,6 +74,16 @@ export class SettingsViewModel {
   readonly pendingRemoval = signal<CatalogItem | undefined>(undefined);
   readonly busy = signal(false);
   readonly error = signal('');
+
+  readonly databaseInfo = signal<DatabaseInfo | undefined>(undefined);
+  readonly databaseError = signal('');
+  /** The password is a mock for now: it lives in memory only and protects nothing. */
+  readonly passwordEnabled = signal(false);
+  readonly passwordMode = signal<PasswordMode | undefined>(undefined);
+  readonly currentPassword = signal('');
+  readonly newPassword = signal('');
+  readonly passwordError = signal('');
+  readonly databaseRemovalPending = signal(false);
 
   readonly section = computed(() => SECTIONS.find((s) => s.id === this.sectionId()) ?? SECTIONS[0]);
   readonly items = computed<readonly CatalogItem[]>(() =>
@@ -79,8 +100,48 @@ export class SettingsViewModel {
   }
 
   select(id: string): void {
-    this.sectionId.set(id === 'services' ? 'services' : 'groups');
+    this.sectionId.set(id === 'services' || id === 'database' ? id : 'groups');
     this.resetForm();
+    if (id === 'database') void this.loadDatabaseInfo();
+  }
+
+  startPassword(mode: PasswordMode): void {
+    this.passwordMode.set(mode);
+    this.resetPasswordForm();
+  }
+
+  /** Mock: the form is validated (current password given, new one long enough); nothing is stored or encrypted. */
+  submitPassword(): void {
+    const mode = this.passwordMode();
+    if (!mode) return;
+    if (mode !== 'add' && this.currentPassword().trim() === '') {
+      this.passwordError.set('Ingresa tu contraseña actual');
+      return;
+    }
+    if (mode !== 'remove' && this.newPassword().trim().length < MIN_PASSWORD_LENGTH) {
+      this.passwordError.set(`Ingresa una contraseña de al menos ${MIN_PASSWORD_LENGTH} caracteres`);
+      return;
+    }
+    this.passwordEnabled.set(mode !== 'remove');
+    this.cancelPassword();
+  }
+
+  cancelPassword(): void {
+    this.passwordMode.set(undefined);
+    this.resetPasswordForm();
+  }
+
+  askToDeleteDatabase(): void {
+    this.databaseRemovalPending.set(true);
+  }
+
+  /** Mock: closes the confirmation and leaves every record where it was. */
+  confirmDatabaseDeletion(): void {
+    this.databaseRemovalPending.set(false);
+  }
+
+  dismissDatabaseDeletion(): void {
+    this.databaseRemovalPending.set(false);
   }
 
   startEdit(id: string): void {
@@ -145,6 +206,22 @@ export class SettingsViewModel {
     this.name.set('');
     this.icon.set(this.section().icons[0]);
     this.error.set('');
+  }
+
+  private resetPasswordForm(): void {
+    this.currentPassword.set('');
+    this.newPassword.set('');
+    this.passwordError.set('');
+  }
+
+  private async loadDatabaseInfo(): Promise<void> {
+    const info = await this.databaseInfoService.info();
+    if (info.isOk) {
+      this.databaseInfo.set(info.data);
+      this.databaseError.set('');
+    } else {
+      this.databaseError.set('No se pudo leer la base de datos.');
+    }
   }
 
   private async load(): Promise<void> {

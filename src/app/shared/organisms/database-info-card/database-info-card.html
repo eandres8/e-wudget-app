@@ -1,0 +1,29 @@
+<view class="gap-3.5 rounded-xl border border-outline/50 bg-surface p-4 shadow-sm">
+  <view class="flex-row items-start justify-between gap-3">
+    <view class="flex-1 flex-row items-center gap-3">
+      <icon-tile
+        icon="database"
+        [badgeIcon]="protected() ? 'lock' : 'lock_open'"
+        [badgeTone]="protected() ? 'success' : 'warning'"
+      />
+      <view class="flex-1">
+        <text numberOfLines="1" class="font-display text-body-md text-on-surface">{{ info().fileName }}</text>
+        <text class="text-body-sm text-on-surface-variant">Almacenamiento local · {{ info().sizeLabel }}</text>
+      </view>
+    </view>
+    <view [class]="pillClass()">
+      <text [class]="pillTextClass()">{{ statusLabel() }}</text>
+    </view>
+  </view>
+  <view class="flex-row justify-around rounded-lg border border-outline/40 bg-surface-variant/80 p-3">
+    <stat-cell label="Grupos" [value]="'' + info().groups" />
+    <view class="w-px bg-outline/50"></view>
+    <stat-cell label="Servicios" [value]="'' + info().services" />
+    <view class="w-px bg-outline/50"></view>
+    <stat-cell label="Movimientos" [value]="'' + info().movements" />
+  </view>
+  <text class="text-body-sm text-on-surface-variant">
+    Toda tu información se guarda localmente en este archivo. Mantén una contraseña activa para proteger tus datos si lo
+    compartes o respaldas en otro dispositivo. Esquema versión {{ info().schemaVersion }}.
+  </text>
+</view>
