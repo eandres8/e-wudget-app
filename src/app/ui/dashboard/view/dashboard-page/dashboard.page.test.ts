@@ -146,8 +146,8 @@ test('combines a kind and a place, and clears them from the list', async () => {
   await press('Filtros');
   await waitFor(() => expect(screen.getByText('Tipo de movimiento')).toBeTruthy());
   await press('Ingresos');
-  await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Mi Casa' })).toBeTruthy());
-  await press('Mi Casa', 'checkbox');
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Mi Casa' })).toBeTruthy());
+  await press('Mi Casa');
   await press('Aplicar filtros');
 
   await waitFor(() => expect(screen.getByText('Sin movimientos en este período')).toBeTruthy());
@@ -182,11 +182,11 @@ test('registers an expense, returns to the current month and keeps the filters',
   await waitFor(() => expect(screen.getByText('Compra de Mercado')).toBeTruthy());
 
   await user.press(screen.getByRole('button', { name: 'Registrar' }));
-  await waitFor(() => expect(screen.getByText('Nuevo egreso')).toBeTruthy());
-  await user.press(screen.getByRole('radio', { name: 'Vivienda' }));
+  await waitFor(() => expect(screen.getByText('Nuevo Movimiento')).toBeTruthy());
+  await user.press(screen.getByRole('button', { name: 'Vivienda' }));
   await user.type(screen.getByLabelText('Concepto'), 'Arriendo noviembre');
   await user.type(screen.getByLabelText('Monto'), '1200000');
-  await user.press(screen.getByRole('button', { name: 'Registrar movimiento' }));
+  await user.press(screen.getByRole('button', { name: 'Guardar Movimiento' }));
 
   await waitFor(() => expect(screen.getByText('Arriendo noviembre')).toBeTruthy());
   expect(screen.getByText('Balance de Noviembre')).toBeTruthy();
@@ -199,7 +199,7 @@ test('shows why a movement cannot be registered yet', async () => {
   const user = userEvent.setup();
 
   await user.press(screen.getByRole('button', { name: 'Registrar' }));
-  await user.press(screen.getByRole('button', { name: 'Registrar movimiento' }));
+  await user.press(screen.getByRole('button', { name: 'Guardar Movimiento' }));
 
   await waitFor(() => expect(screen.getByText('Ingresa el monto')).toBeTruthy());
 });

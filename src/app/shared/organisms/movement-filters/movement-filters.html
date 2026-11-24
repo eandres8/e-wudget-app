@@ -1,37 +1,47 @@
-<view class="gap-6 pt-2">
-  <view class="gap-2.5">
-    <text class="font-display-semibold text-body-md text-on-surface">Tipo de movimiento</text>
-    <segmented-toggle
-      [options]="kinds()"
-      [selected]="kind()"
-      (selectedChange)="kindChosen.emit($event)"
-    />
+<view class="gap-5">
+  <view class="gap-2">
+    <text class="font-body-semibold text-label-md text-on-surface">Tipo de movimiento</text>
+    <view class="flex-row gap-2">
+      @for (option of kinds(); track option.value) {
+        <view class="flex-1">
+          <choice-chip
+            fill
+            [label]="option.label"
+            [dot]="option.dot"
+            [selected]="option.value === kind()"
+            (press)="kindChosen.emit(option.value)"
+          />
+        </view>
+      }
+    </view>
   </view>
 
-  <view class="gap-2.5">
-    <text class="font-display-semibold text-body-md text-on-surface">Lugar</text>
-    <selectable-row
-      icon="apps"
-      title="Todos los lugares"
-      [selected]="group() === undefined"
-      (toggle)="groupChosen.emit(undefined)"
-    />
-    @for (name of groups(); track name) {
-      <selectable-row
-        icon="location_on"
-        [title]="name"
-        [selected]="group() === name"
-        (toggle)="groupChosen.emit(name)"
-      />
-    }
+  <view class="gap-2">
+    <text class="font-body-semibold text-label-md text-on-surface">Lugar o Inmueble</text>
+    <view class="flex-row flex-wrap gap-2">
+      <view class="w-[48.5%]">
+        <choice-chip
+          fill
+          shape="box"
+          label="Todos los lugares"
+          [selected]="group() === undefined"
+          (press)="groupChosen.emit(undefined)"
+        />
+      </view>
+      @for (name of groups(); track name) {
+        <view class="w-[48.5%]">
+          <choice-chip fill shape="box" [label]="name" [selected]="group() === name" (press)="groupChosen.emit(name)" />
+        </view>
+      }
+    </view>
   </view>
 
-  <view class="flex-row gap-3">
+  <view class="flex-row items-center gap-2.5">
     <view class="flex-1">
       <button label="Limpiar" variant="outline" (press)="cleared.emit()"></button>
     </view>
-    <view class="flex-1">
-      <button label="Aplicar filtros" (press)="applied.emit()"></button>
+    <view class="flex-[2]">
+      <button label="Aplicar filtros" elevated (press)="applied.emit()"></button>
     </view>
   </view>
 </view>

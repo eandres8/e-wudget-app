@@ -1,4 +1,4 @@
-import { Component, input, model } from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
 import { TextInput } from '@ng-native/components';
 
 /**
@@ -12,7 +12,7 @@ import { TextInput } from '@ng-native/components';
   imports: [TextInput],
   template: `
     <text-input
-      class="rounded-md border border-outline bg-surface-variant/70 px-3.5 py-2.5 font-body text-body-md text-on-surface"
+      [class]="fieldClass()"
       placeholderTextColor="#667085"
       [placeholder]="placeholder()"
       [keyboardType]="keyboardType()"
@@ -28,4 +28,18 @@ export class TextField {
   readonly label = input('');
   readonly secure = input(false);
   readonly keyboardType = input<'default' | 'number-pad' | 'numeric'>('default');
+  /** `background` sits on the page colour, for a sheet; `amount` is the large one, with room for a currency sign. */
+  readonly variant = input<'default' | 'background' | 'amount'>('default');
+
+  protected readonly fieldClass = computed(() => {
+    const base = 'rounded-md border border-outline';
+    switch (this.variant()) {
+      case 'background':
+        return `${base} bg-background px-4 py-3 font-body text-body-md text-on-surface`;
+      case 'amount':
+        return `${base} bg-background py-3 pl-10 pr-4 font-display text-headline-md text-primary`;
+      default:
+        return `${base} bg-surface-variant/70 px-3.5 py-2.5 font-body text-body-md text-on-surface`;
+    }
+  });
 }

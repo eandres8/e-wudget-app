@@ -23,9 +23,9 @@ test('marks the chosen kind and place', async () => {
   await render(MovementFilters, { inputs: { ...inputs, kind: 'expense', group: 'Mi Casa' } });
 
   expect(screen.getByRole('button', { name: 'Egresos' }).props.accessibilityState).toMatchObject({ selected: true });
-  expect(screen.getByRole('checkbox', { name: 'Mi Casa' }).props.accessibilityState).toMatchObject({ checked: true });
-  expect(screen.getByRole('checkbox', { name: 'Todos los lugares' }).props.accessibilityState).toMatchObject({
-    checked: false,
+  expect(screen.getByRole('button', { name: 'Mi Casa' }).props.accessibilityState).toMatchObject({ selected: true });
+  expect(screen.getByRole('button', { name: 'Todos los lugares' }).props.accessibilityState).toMatchObject({
+    selected: false,
   });
 });
 
@@ -36,8 +36,8 @@ test('reports the kind and the place that were chosen', async () => {
   const user = userEvent.setup();
 
   await user.press(screen.getByRole('button', { name: 'Ingresos' }));
-  await user.press(screen.getByRole('checkbox', { name: 'Apto 302' }));
-  await user.press(screen.getByRole('checkbox', { name: 'Todos los lugares' }));
+  await user.press(screen.getByRole('button', { name: 'Apto 302' }));
+  await user.press(screen.getByRole('button', { name: 'Todos los lugares' }));
 
   expect(kindChosen).toHaveBeenCalledWith('income');
   expect(groupChosen).toHaveBeenNthCalledWith(1, 'Apto 302');

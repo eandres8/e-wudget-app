@@ -1,51 +1,45 @@
 <view class="gap-4">
   <segmented-toggle [options]="kinds()" [(selected)]="kind" />
 
-  <form-field label="Categoría">
-    <view class="flex-row gap-2">
+  <form-field label="Monto del movimiento">
+    <amount-field [(value)]="amount" />
+  </form-field>
+
+  <form-field label="Concepto o Descripción">
+    <text-field
+      label="Concepto"
+      variant="background"
+      placeholder="Ej. Recibo de agua, nómina, mercado..."
+      [(value)]="concept"
+    />
+  </form-field>
+
+  <form-field label="Lugar o Inmueble asociado">
+    <view class="flex-row flex-wrap gap-2">
+      @for (option of groups(); track option.id) {
+      <view class="w-[31.5%]">
+        <choice-tile
+          compact
+          [icon]="option.icon"
+          [label]="option.label"
+          [selected]="option.id === groupId()"
+          (press)="groupId.set(option.id)"
+        />
+      </view>
+      }
+    </view>
+  </form-field>
+
+  <form-field label="Categoría de servicio">
+    <scroll-view horizontal contentContainerClass="gap-2 pb-1" keyboardShouldPersistTaps="handled">
       @for (option of categories(); track option.id) {
-      <choice-tile
-        [icon]="option.icon"
+      <choice-chip
         [label]="option.label"
         [selected]="option.id === categoryId()"
         (press)="categoryId.set(option.id)"
       />
       }
-    </view>
-  </form-field>
-
-  <form-field label="¿A qué grupo pertenece?">
-    <view class="flex-row gap-2">
-      @for (option of groups(); track option.id) {
-      <choice-tile
-        [icon]="option.icon"
-        [label]="option.label"
-        [caption]="option.caption ?? ''"
-        [selected]="option.id === groupId()"
-        (press)="groupId.set(option.id)"
-      />
-      }
-    </view>
-  </form-field>
-
-  <form-field label="Concepto">
-    <text-field
-      label="Concepto"
-      placeholder="Ej. Pago de arriendo"
-      [(value)]="concept"
-    />
-  </form-field>
-
-  <form-field label="Monto">
-    <amount-field [(value)]="amount" />
-  </form-field>
-
-  <form-field label="Detalle (opcional)">
-    <text-field
-      label="Detalle"
-      placeholder="A quién o para qué"
-      [(value)]="detail"
-    />
+    </scroll-view>
   </form-field>
 
   @if (error()) {
@@ -54,10 +48,11 @@
   >
   }
 
-  <view class="gap-1 pt-2">
+  <view class="gap-1 pt-1">
     <button
-      label="Registrar movimiento"
-      icon="check"
+      label="Guardar Movimiento"
+      icon="check_circle"
+      elevated
       [disabled]="submitting()"
       (press)="submitted.emit()"
     ></button>

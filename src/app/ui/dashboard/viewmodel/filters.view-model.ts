@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { MovementFilter, type KindFilter } from '@src/app/core/entities/movement-filter.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
-import type { ToggleOption } from '@src/app/shared/molecules/segmented-toggle/segmented-toggle.ts';
+import type { KindOption } from '@src/app/shared/organisms/movement-filters/movement-filters.ts';
 import { DashboardSessionViewModel } from '@src/app/ui/dashboard/viewmodel/dashboard-session.view-model.ts';
 
 /**
@@ -18,10 +18,10 @@ export class FiltersViewModel {
   private readonly draft = signal(MovementFilter.none);
   private readonly places = signal<readonly string[]>([]);
 
-  readonly kindOptions: readonly ToggleOption[] = [
+  readonly kindOptions: readonly KindOption[] = [
     { value: 'all', label: 'Todos' },
-    { value: 'income', label: 'Ingresos', icon: 'arrow_downward' },
-    { value: 'expense', label: 'Egresos', icon: 'arrow_upward' },
+    { value: 'income', label: 'Ingresos', dot: 'success' },
+    { value: 'expense', label: 'Egresos', dot: 'danger' },
   ];
 
   readonly kind = computed<string>(() => this.draft().kind);

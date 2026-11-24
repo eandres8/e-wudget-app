@@ -1,23 +1,29 @@
 import { Component, input, output } from '@angular/core';
 import { Text, View } from '@ng-native/components';
 import { Button } from '@src/app/shared/atoms/button/button.ts';
-import { SegmentedToggle, type ToggleOption } from '@src/app/shared/molecules/segmented-toggle/segmented-toggle.ts';
-import { SelectableRow } from '@src/app/shared/molecules/selectable-row/selectable-row.ts';
+import { ChoiceChip } from '@src/app/shared/molecules/choice-chip/choice-chip.ts';
+
+export interface KindOption {
+  value: string;
+  label: string;
+  /** The colour of the dot beside the label. */
+  dot?: 'success' | 'danger';
+}
 
 /**
  * MovementFilters - the body of the filters sheet: the kind of movement, the place, and the
  * buttons that clear or apply the draft. It only reports choices; the view model keeps the draft.
  *
  * @level Organism
- * @composition SegmentedToggle, SelectableRow, Button
+ * @composition ChoiceChip, Button
  */
 @Component({
   selector: 'movement-filters',
-  imports: [Button, SegmentedToggle, SelectableRow, Text, View],
+  imports: [Button, ChoiceChip, Text, View],
   templateUrl: './movement-filters.html',
 })
 export class MovementFilters {
-  readonly kinds = input.required<readonly ToggleOption[]>();
+  readonly kinds = input.required<readonly KindOption[]>();
   readonly kind = input.required<string>();
   /** The names of the places to offer, besides "Todos los lugares". */
   readonly groups = input.required<readonly string[]>();

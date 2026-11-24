@@ -4,24 +4,17 @@
       accessibilityRole="button"
       [accessibilityLabel]="option.label"
       [accessibilityState]="{ selected: option.value === selected() }"
-      class="flex-1 flex-row items-center justify-center gap-1 rounded-full px-2 py-2"
-      [class.bg-primary]="option.value === selected()"
+      class="flex-1 flex-row items-center justify-center gap-1.5 rounded-full px-2 py-2"
+      [class.bg-primary]="option.value === selected() && !option.tone"
+      [class.bg-surface]="option.value === selected() && !!option.tone"
       [class.shadow-sm]="option.value === selected()"
       (press)="selected.set(option.value)"
     >
       @if (option.icon) {
-        <icon
-          [name]="option.icon"
-          [size]="16"
-          [colorClass]="option.value === selected() ? 'text-on-primary' : 'text-on-surface-variant'"
-        />
+        <icon [name]="option.icon" [size]="option.tone ? 18 : 16" [colorClass]="toneClass(option)" />
       }
       <text
-        class="text-label-sm"
-        [class.font-body-semibold]="option.value === selected()"
-        [class.font-body-medium]="option.value !== selected()"
-        [class.text-on-primary]="option.value === selected()"
-        [class.text-on-surface-variant]="option.value !== selected()"
+        [class]="labelClass(option)"
       >
         {{ option.label }}
       </text>

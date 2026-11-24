@@ -30,7 +30,7 @@
   />
 </dashboard-template>
 
-<bottom-sheet [title]="form.title()" [visible]="form.visible()" (closed)="form.close()">
+<bottom-sheet [eyebrow]="form.eyebrow" [title]="form.title" [visible]="form.visible()" (closed)="form.close()">
   <movement-form
     [kinds]="form.kindOptions"
     [categories]="form.categoryOptions()"
@@ -42,13 +42,12 @@
     [(groupId)]="form.groupId"
     [(concept)]="form.concept"
     [(amount)]="form.amount"
-    [(detail)]="form.detail"
     (submitted)="vm.registerMovement()"
     (cancelled)="form.close()"
   />
 </bottom-sheet>
 
-<bottom-sheet title="Filtros" [visible]="filters.visible()" (closed)="filters.close()">
+<bottom-sheet eyebrow="Refinar listado" title="Filtrar Movimientos" [visible]="filters.visible()" (closed)="filters.close()">
   <movement-filters
     [kinds]="filters.kindOptions"
     [kind]="filters.kind()"

@@ -1,6 +1,7 @@
 import { Component, input, model, output } from "@angular/core";
-import { Text, View } from "@ng-native/components";
+import { ScrollView, Text, View } from "@ng-native/components";
 import { Button } from "@src/app/shared/atoms/button/button.ts";
+import { ChoiceChip } from "@src/app/shared/molecules/choice-chip/choice-chip.ts";
 import { TextField } from "@src/app/shared/atoms/text-field/text-field.ts";
 import { AmountField } from "@src/app/shared/molecules/amount-field/amount-field.ts";
 import {
@@ -17,7 +18,7 @@ import {
  * MovementForm - the fields to register an income or an expense. State lives in the view model.
  *
  * @level Organism
- * @composition SegmentedToggle, ChoiceTile, FormField, AmountField, TextField, Button
+ * @composition SegmentedToggle, AmountField, TextField, ChoiceTile, ChoiceChip, FormField, Button
  * @example <movement-form [kinds]="kinds" [(kind)]="kind" ... (submitted)="save()" />
  */
 @Component({
@@ -25,8 +26,10 @@ import {
   imports: [
     AmountField,
     Button,
+    ChoiceChip,
     ChoiceTile,
     FormField,
+    ScrollView,
     SegmentedToggle,
     Text,
     TextField,
@@ -46,7 +49,6 @@ export class MovementForm {
   readonly groupId = model<string | undefined>(undefined);
   readonly concept = model("");
   readonly amount = model("");
-  readonly detail = model("");
 
   readonly submitted = output<void>();
   readonly cancelled = output<void>();

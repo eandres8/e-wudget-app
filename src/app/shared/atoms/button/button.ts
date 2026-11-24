@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, booleanAttribute, computed, input, output } from '@angular/core';
 import { Pressable, Text } from '@ng-native/components';
 
 import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
@@ -30,14 +30,17 @@ export class Button {
   readonly icon = input<string>();
   readonly variant = input<ButtonVariant>('primary');
   readonly compact = input(false);
+  /** Adds the shadow and the slimmer padding the sheets' main action has. */
+  readonly elevated = input(false, { transform: booleanAttribute });
   readonly disabled = input(false);
   readonly press = output<void>();
 
   protected readonly containerClass = computed(() => {
     const base = 'flex-row items-center justify-center gap-2 rounded-full active:opacity-90';
     const { box, ghostPadding } = LOOKS[this.variant()];
-    const padding = this.compact() ? 'py-2.5 px-3' : ghostPadding;
-    return `${base} ${box} ${padding} ${this.disabled() ? 'opacity-50' : ''}`;
+    const padding = this.compact() ? 'py-2.5 px-3' : this.elevated() ? 'py-3.5' : ghostPadding;
+    const shadow = this.elevated() ? 'shadow-md' : '';
+    return `${base} ${box} ${padding} ${shadow} ${this.disabled() ? 'opacity-50' : ''}`;
   });
   protected readonly textClass = computed(() => LOOKS[this.variant()].text);
   protected readonly labelClass = computed(() => {

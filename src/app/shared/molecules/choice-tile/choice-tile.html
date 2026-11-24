@@ -5,7 +5,7 @@
   [class]="tileClass()"
   (press)="press.emit()"
 >
-  <icon [name]="icon()" [size]="22" [colorClass]="tone()" />
+  <icon [name]="icon()" [size]="compact() ? 20 : 22" [colorClass]="tone()" />
   <view class="items-center">
     <text [class]="labelClass()" numberOfLines="1">{{ label() }}</text>
     @if (caption()) {

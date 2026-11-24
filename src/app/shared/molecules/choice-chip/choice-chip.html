@@ -1,0 +1,12 @@
+<pressable
+  accessibilityRole="button"
+  [accessibilityLabel]="label()"
+  [accessibilityState]="{ selected: selected() }"
+  [class]="chipClass()"
+  (press)="press.emit()"
+>
+  @if (dot()) {
+    <view [class]="dotClass()" />
+  }
+  <text [class]="labelClass()" numberOfLines="1">{{ label() }}</text>
+</pressable>

@@ -13,15 +13,19 @@ import { TextField } from '@src/app/shared/atoms/text-field/text-field.ts';
   selector: 'amount-field',
   imports: [Text, TextField, View],
   template: `
-    <view class="flex-row items-center gap-2">
-      <text class="font-display text-headline-sm text-on-surface-variant">$</text>
+    <view class="justify-center">
       <text-field
-        class="flex-1"
         placeholder="0"
         keyboardType="numeric"
+        variant="amount"
         [label]="label()"
         [(value)]="value"
       />
+      <text
+        class="absolute left-4 font-display text-headline-md text-on-surface-variant"
+        pointerEvents="none"
+        >$</text
+      >
     </view>
   `,
 })

@@ -6,15 +6,15 @@ test("renders movement-form", async () => {
   const view = await render(MovementForm, {
     inputs: {
       kinds: [
-        { id: "expense", label: "Egreso" },
-        { id: "income", label: "Ingreso" },
+        { value: "expense", label: "Egreso / Gasto" },
+        { value: "income", label: "Ingreso" },
       ],
       categories: [],
       groups: [],
       kind: "expense",
     },
   });
-  expect(screen.getByText("Egreso")).toBeTruthy();
+  expect(screen.getByText("Egreso / Gasto")).toBeTruthy();
   expect(screen.getByText("Ingreso")).toBeTruthy();
-  expect(screen.getByText("Registrar movimiento")).toBeTruthy();
+  expect(screen.getByText("Guardar Movimiento")).toBeTruthy();
 });

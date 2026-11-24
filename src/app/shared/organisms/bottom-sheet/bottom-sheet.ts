@@ -15,7 +15,7 @@ import { Icon } from "@src/app/shared/atoms/icon/icon.ts";
  *
  * @level Organism
  * @composition Icon
- * @example <bottom-sheet title="Nuevo egreso" [visible]="open()" (closed)="open.set(false)">...</bottom-sheet>
+ * @example <bottom-sheet eyebrow="Movimiento financiero" title="Nuevo Movimiento" [visible]="open()" (closed)="open.set(false)">...</bottom-sheet>
  */
 @Component({
   selector: "bottom-sheet",
@@ -24,6 +24,8 @@ import { Icon } from "@src/app/shared/atoms/icon/icon.ts";
 })
 export class BottomSheet {
   readonly title = input.required<string>();
+  /** A small line over the title, such as "Refinar listado". */
+  readonly eyebrow = input('');
   readonly visible = input(false);
   readonly closed = output<void>();
 }

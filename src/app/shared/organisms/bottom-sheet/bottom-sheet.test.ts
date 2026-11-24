@@ -4,7 +4,8 @@ import { BottomSheet } from "@src/app/shared/organisms/bottom-sheet/bottom-sheet
 
 test("renders bottom-sheet", async () => {
   const view = await render(BottomSheet, {
-    inputs: { title: "Nuevo egreso", visible: true },
+    inputs: { title: "Nuevo Movimiento", eyebrow: "Movimiento financiero", visible: true },
   });
-  expect(screen.getByText("Nuevo egreso")).toBeTruthy();
+  expect(screen.getByText("Nuevo Movimiento")).toBeTruthy();
+  expect(screen.getByText("Movimiento financiero")).toBeTruthy();
 });

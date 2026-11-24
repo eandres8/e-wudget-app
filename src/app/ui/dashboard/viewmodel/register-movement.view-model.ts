@@ -20,11 +20,10 @@ export class RegisterMovementViewModel {
   readonly groupId = signal<string | undefined>(undefined);
   readonly concept = signal('');
   readonly amount = signal('');
-  readonly detail = signal('');
 
   readonly kindOptions: readonly ToggleOption[] = [
-    { value: 'expense', label: 'Egreso' },
-    { value: 'income', label: 'Ingreso' },
+    { value: 'expense', label: 'Egreso / Gasto', icon: 'arrow_outward', tone: 'danger' },
+    { value: 'income', label: 'Ingreso', icon: 'arrow_downward', tone: 'success' },
   ];
 
   private readonly kind = computed<MovementKind>(() =>
@@ -32,7 +31,8 @@ export class RegisterMovementViewModel {
   );
   private readonly groups = signal<readonly Group[]>([]);
 
-  readonly title = computed(() => (this.kind() === 'income' ? 'Nuevo ingreso' : 'Nuevo egreso'));
+  readonly eyebrow = 'Movimiento financiero';
+  readonly title = 'Nuevo Movimiento';
   readonly categoryOptions = computed<ChoiceOption[]>(() =>
     categoriesOf(this.kind()).map(({ id, label, icon }) => ({ id, label, icon })),
   );
@@ -68,7 +68,6 @@ export class RegisterMovementViewModel {
       amount: this.amount(),
       category: categoriesOf(this.kind()).find((category) => category.id === this.categoryId()),
       group: this.groups().find((group) => group.id === this.groupId()),
-      detail: this.detail(),
     });
     this.submitting.set(false);
 
@@ -85,7 +84,6 @@ export class RegisterMovementViewModel {
     this.categoryId.set(undefined);
     this.concept.set('');
     this.amount.set('');
-    this.detail.set('');
   }
 
   private async loadGroups(): Promise<void> {
