@@ -5,6 +5,8 @@ import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementKind } from '@src/app/core/entities/movement.ts';
 import type { MovementCategory } from '@src/app/core/entities/movement-category.ts';
 import type { Group } from '@src/app/core/entities/group.ts';
+import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
+import type { Period } from '@src/app/core/entities/period.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { attempt } from '@src/app/core/utils/attempt.ts';
@@ -21,18 +23,25 @@ export interface RegisterMovementCommand {
   detail?: string;
 }
 
-/** The ledger: movements, balance and groups. Answers with a `Result`, never throws. */
+/** The ledger: movements, their totals and groups. Answers with a `Result`, never throws. */
 @Injectable()
 export class LedgerService {
   private readonly movements = inject(MovementRepository);
   private readonly groupsRepository = inject(GroupRepository);
 
-  recentMovements(limit: number): Promise<Result<readonly Movement[]>> {
-    return this.movements.recent(limit);
+  /** The movements of a period that pass the filter, newest first. */
+  movementsIn(period: Period, filter: MovementFilter): Promise<Result<readonly Movement[]>> {
+    return this.movements.inPeriod(period, filter);
   }
 
-  balance(): Promise<Result<BalanceSummary>> {
-    return this.movements.balance();
+  /** What came in and went out in a period, counting only what passes the filter. */
+  summaryOf(period: Period, filter: MovementFilter): Promise<Result<BalanceSummary>> {
+    return this.movements.summary(period, filter);
+  }
+
+  /** The period of the oldest movement, or undefined while there are none. */
+  firstPeriod(): Promise<Result<Period | undefined>> {
+    return this.movements.firstPeriod();
   }
 
   groups(): Promise<Result<readonly Group[]>> {

@@ -1,0 +1,54 @@
+<view class="gap-3">
+  <period-stepper
+    [label]="period().label"
+    [expanded]="open()"
+    [previousDisabled]="!canGoPrevious()"
+    [nextDisabled]="!canGoNext()"
+    (previous)="previous.emit()"
+    (next)="next.emit()"
+    (toggle)="toggle()"
+  />
+
+  @if (open()) {
+    <view class="gap-4 rounded-xl border border-card-border bg-surface p-4">
+      <view class="flex-row items-center justify-between">
+        <pressable
+          accessibilityRole="button"
+          accessibilityLabel="Año anterior"
+          [accessibilityState]="{ disabled: !canGoPreviousYear() }"
+          class="h-9 w-9 items-center justify-center rounded-full"
+          [class.opacity-40]="!canGoPreviousYear()"
+          (press)="canGoPreviousYear() && stepYear(-1)"
+        >
+          <icon name="chevron_left" />
+        </pressable>
+        <text class="font-display-semibold text-body-md text-on-surface">{{ year() }}</text>
+        <pressable
+          accessibilityRole="button"
+          accessibilityLabel="Año siguiente"
+          [accessibilityState]="{ disabled: !canGoNextYear() }"
+          class="h-9 w-9 items-center justify-center rounded-full"
+          [class.opacity-40]="!canGoNextYear()"
+          (press)="canGoNextYear() && stepYear(1)"
+        >
+          <icon name="chevron_right" />
+        </pressable>
+      </view>
+
+      <month-grid
+        [selected]="selectedMonth()"
+        [disabledMonths]="disabledMonths()"
+        (pick)="pick($event)"
+      />
+
+      <view class="flex-row items-center justify-between">
+        <pressable accessibilityRole="button" class="px-1 py-1.5" (press)="goToCurrent()">
+          <text class="font-body-medium text-label-md text-secondary">Ir al mes actual</text>
+        </pressable>
+        <pressable accessibilityRole="button" class="px-1 py-1.5" (press)="close()">
+          <text class="font-body-medium text-label-md text-on-surface-variant">Cerrar</text>
+        </pressable>
+      </view>
+    </view>
+  }
+</view>

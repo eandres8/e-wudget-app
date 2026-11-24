@@ -1,0 +1,27 @@
+<view class="flex-row flex-wrap gap-2">
+  @for (item of months(); track item.month) {
+    <view class="w-[23%]">
+      <pressable
+        accessibilityRole="button"
+        [accessibilityLabel]="item.label"
+        [accessibilityState]="{ selected: item.selected, disabled: item.disabled }"
+        class="items-center rounded-lg border py-2.5"
+        [class.border-primary]="item.selected"
+        [class.bg-primary]="item.selected"
+        [class.border-outline/60]="!item.selected"
+        [class.bg-surface-variant]="!item.selected"
+        [class.opacity-40]="item.disabled"
+        (press)="!item.disabled && pick.emit(item.month)"
+      >
+        <text
+          class="text-label-md"
+          [class.font-body-semibold]="item.selected"
+          [class.font-body-medium]="!item.selected"
+          [class.text-on-primary]="item.selected"
+          [class.text-on-surface]="!item.selected"
+          >{{ item.label }}</text
+        >
+      </pressable>
+    </view>
+  }
+</view>

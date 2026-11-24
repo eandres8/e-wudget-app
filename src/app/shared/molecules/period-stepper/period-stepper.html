@@ -1,0 +1,34 @@
+<view class="flex-row items-center justify-between rounded-xl border border-card-border bg-surface p-2">
+  <pressable
+    accessibilityRole="button"
+    accessibilityLabel="Mes anterior"
+    [accessibilityState]="{ disabled: previousDisabled() }"
+    class="h-10 w-10 items-center justify-center rounded-full"
+    [class.opacity-40]="previousDisabled()"
+    (press)="!previousDisabled() && previous.emit()"
+  >
+    <icon name="chevron_left" />
+  </pressable>
+
+  <pressable
+    accessibilityRole="button"
+    [accessibilityLabel]="label()"
+    [accessibilityState]="{ expanded: expanded() }"
+    class="flex-row items-center gap-1 px-3 py-2"
+    (press)="toggle.emit()"
+  >
+    <text class="font-display-semibold text-body-md text-on-surface">{{ label() }}</text>
+    <icon [name]="expanded() ? 'expand_less' : 'expand_more'" [size]="20" colorClass="text-secondary" />
+  </pressable>
+
+  <pressable
+    accessibilityRole="button"
+    accessibilityLabel="Mes siguiente"
+    [accessibilityState]="{ disabled: nextDisabled() }"
+    class="h-10 w-10 items-center justify-center rounded-full"
+    [class.opacity-40]="nextDisabled()"
+    (press)="!nextDisabled() && next.emit()"
+  >
+    <icon name="chevron_right" />
+  </pressable>
+</view>

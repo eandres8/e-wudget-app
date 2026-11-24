@@ -1,14 +1,33 @@
 <dashboard-template>
   <dashboard-header [name]="vm.userName()" [hasNotifications]="true" />
   <balance-card
-    [total]="vm.total()"
+    [net]="vm.net()"
     [income]="vm.income()"
     [expense]="vm.expense()"
+    [month]="vm.monthName()"
+    [period]="vm.periodLabel()"
     [hidden]="vm.balanceHidden()"
     (toggleVisibility)="vm.toggleBalanceVisibility()"
   />
-  <quick-actions (register)="form.open()" />
-  <recent-movements [rows]="vm.rows()" />
+  <quick-actions
+    [activeFilters]="vm.activeFilters()"
+    (register)="form.open()"
+    (filters)="filters.open()"
+  />
+  <period-picker
+    [period]="vm.session.period()"
+    [earliest]="vm.session.earliest()"
+    [latest]="vm.session.latest()"
+    (previous)="vm.session.previousPeriod()"
+    (next)="vm.session.nextPeriod()"
+    (picked)="vm.session.goTo($event)"
+    (current)="vm.session.goToCurrent()"
+  />
+  <period-movements
+    [rows]="vm.rows()"
+    [filtered]="vm.activeFilters() > 0"
+    (clearFilters)="vm.session.clearFilters()"
+  />
 </dashboard-template>
 
 <bottom-sheet [title]="form.title()" [visible]="form.visible()" (closed)="form.close()">
@@ -26,5 +45,18 @@
     [(detail)]="form.detail"
     (submitted)="vm.registerMovement()"
     (cancelled)="form.close()"
+  />
+</bottom-sheet>
+
+<bottom-sheet title="Filtros" [visible]="filters.visible()" (closed)="filters.close()">
+  <movement-filters
+    [kinds]="filters.kindOptions"
+    [kind]="filters.kind()"
+    [groups]="filters.groups()"
+    [group]="filters.group()"
+    (kindChosen)="filters.chooseKind($event)"
+    (groupChosen)="filters.chooseGroup($event)"
+    (cleared)="filters.clear()"
+    (applied)="filters.apply()"
   />
 </bottom-sheet>

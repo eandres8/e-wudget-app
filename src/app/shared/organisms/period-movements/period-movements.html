@@ -1,0 +1,47 @@
+<view class="gap-3">
+  <view class="flex-row items-center justify-between px-1">
+    <view class="flex-row items-center gap-2">
+      <text class="font-display-semibold text-headline-sm text-on-surface"
+        >Movimientos</text
+      >
+      <view class="rounded-full bg-surface-variant px-2 py-0.5">
+        <text
+          accessibilityLabel="Cantidad de movimientos"
+          class="font-body-medium text-label-sm text-secondary"
+          >{{ rows().length }}</text
+        >
+      </view>
+    </view>
+    @if (filtered()) {
+    <pressable accessibilityRole="button" (press)="clearFilters.emit()">
+      <text class="font-body-medium text-label-md text-secondary"
+        >Limpiar filtros</text
+      >
+    </pressable>
+    }
+  </view>
+  <view class="gap-2.5">
+    @for (row of rows(); track row.id) {
+    <movement-item
+      [concept]="row.concept"
+      [icon]="row.icon"
+      [income]="row.income"
+      [group]="row.group"
+      [when]="row.when"
+      [amount]="row.amount"
+      [detail]="row.detail"
+    />
+    } @empty {
+    <view
+      class="items-center gap-1 rounded-lg border border-card-border bg-surface p-6"
+    >
+      <text class="font-display-semibold text-body-md text-on-surface"
+        >Sin movimientos en este período</text
+      >
+      <text class="text-center text-body-sm text-on-surface-variant"
+        >Prueba cambiando el mes o ajustando los filtros.</text
+      >
+    </view>
+    }
+  </view>
+</view>

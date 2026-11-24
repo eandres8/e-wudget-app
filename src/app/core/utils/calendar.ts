@@ -1,4 +1,5 @@
 import {
+  addMonths as addMonthsTo,
   differenceInCalendarDays as diffInCalendarDays,
   format,
   startOfMonth as startOfMonthOf,
@@ -56,4 +57,21 @@ export function formatDayMonth(value: Moment): string {
 /** Midnight on the first day of the month `value` falls in. */
 export function startOfMonth(value: Moment): Moment {
   return startOfMonthOf(value);
+}
+
+/** The moment `months` months after `value` (before it when negative), clamped to the month's end. */
+export function addMonths(value: Moment, months: number): Moment {
+  return addMonthsTo(value, months);
+}
+
+/** The Spanish month name, capitalised: `Noviembre`. `month` is 1 to 12. */
+export function monthName(month: number): string {
+  const name = format(moment({ year: 2000, month, day: 1 }), 'LLLL', { locale: es });
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+}
+
+/** The Spanish month abbreviation, capitalised and without the dot: `Nov`. `month` is 1 to 12. */
+export function monthAbbreviation(month: number): string {
+  const name = format(moment({ year: 2000, month, day: 1 }), 'LLL', { locale: es }).replace('.', '');
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 }

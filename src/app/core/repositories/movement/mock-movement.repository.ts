@@ -3,35 +3,40 @@ import { Injectable } from '@angular/core';
 import { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
-import { daysAgo } from '@src/app/core/utils/calendar.ts';
+import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
+import { Period } from '@src/app/core/entities/period.ts';
+import { moment, now } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 
-/** Mock data until the real source exists. Dates are relative to now, so "Hoy" stays today. */
+/**
+ * Mock data until the real source exists. The seed is anchored by month (the current one and the
+ * one before it, on days up to 28), so it stays valid whichever day the tests run.
+ */
 @Injectable()
 export class MockMovementRepository extends MovementRepository {
-  /** Movements registered during this session, newest first. */
+  /** Movements registered during this session. */
   private added: readonly Movement[] = [];
 
-  async recent(limit: number): Promise<Result<readonly Movement[]>> {
-    return Result.ok([...this.added, ...this.seed()].slice(0, limit));
+  async inPeriod(period: Period, filter: MovementFilter): Promise<Result<readonly Movement[]>> {
+    return Result.ok(this.matching(period, filter));
   }
 
-  async balance(): Promise<Result<BalanceSummary>> {
+  async summary(period: Period, filter: MovementFilter): Promise<Result<BalanceSummary>> {
+    const matching = this.matching(period, filter);
     const sum = (isIncome: boolean) =>
-      this.added
+      matching
         .filter((movement) => movement.isIncome === isIncome)
-        .reduce((total, movement) => total.plus(movement.signedAmount), Money.zero);
-    const income = sum(true);
-    const expense = sum(false).negate();
+        .reduce((total, movement) => total.plus(movement.amount), Money.zero);
 
-    return Result.ok(
-      new BalanceSummary(
-        Money.of(4_850_200).plus(income).minus(expense),
-        Money.of(6_200_000).plus(income),
-        Money.of(1_349_800).plus(expense),
-      ),
-    );
+    return Result.ok(new BalanceSummary(sum(true), sum(false)));
+  }
+
+  async firstPeriod(): Promise<Result<Period | undefined>> {
+    const [oldest] = this.all()
+      .map((movement) => movement.occurredAt)
+      .sort((a, b) => a.getTime() - b.getTime());
+    return Result.ok(oldest ? Period.of(oldest) : undefined);
   }
 
   nextId(): string {
@@ -43,8 +48,22 @@ export class MockMovementRepository extends MovementRepository {
     return Result.ok(undefined);
   }
 
+  /** The movements of the period that pass the filter, newest first. */
+  private matching(period: Period, filter: MovementFilter): Movement[] {
+    return this.all()
+      .filter((movement) => Period.of(movement.occurredAt).equals(period) && filter.matches(movement))
+      .sort((a, b) => b.occurredAt.getTime() - a.occurredAt.getTime());
+  }
+
+  private all(): Movement[] {
+    return [...this.added, ...this.seed()];
+  }
+
   private seed(): Movement[] {
-    const at = (days: number, hours: number, minutes: number) => daysAgo(days, { hours, minutes });
+    const current = Period.of(now());
+    const previous = current.previous();
+    const at = (period: Period, day: number, hours: number, minutes: number) =>
+      moment({ year: period.year, month: period.month, day, hours, minutes });
     const movement = (props: Omit<MovementProps, 'amount'> & { pesos: number }) =>
       new Movement({ ...props, amount: Money.of(props.pesos) });
 
@@ -57,7 +76,7 @@ export class MockMovementRepository extends MovementRepository {
         group: 'Casa Familia',
         detail: 'Servicios fijos',
         icon: 'arrow_outward',
-        occurredAt: at(0, 11, 30),
+        occurredAt: at(current, 1, 11, 30),
       }),
       movement({
         id: 'mv-2',
@@ -67,7 +86,7 @@ export class MockMovementRepository extends MovementRepository {
         group: 'Cuenta Principal',
         detail: 'Ingreso laboral',
         icon: 'arrow_downward',
-        occurredAt: at(1, 8, 15),
+        occurredAt: at(current, 5, 8, 15),
       }),
       movement({
         id: 'mv-3',
@@ -77,7 +96,7 @@ export class MockMovementRepository extends MovementRepository {
         group: 'Mi Casa',
         detail: 'Enel Codensa',
         icon: 'bolt',
-        occurredAt: at(3, 10, 0),
+        occurredAt: at(current, 12, 10, 0),
       }),
       movement({
         id: 'mv-4',
@@ -87,7 +106,7 @@ export class MockMovementRepository extends MovementRepository {
         group: 'Apto Arrendado',
         detail: 'Claro Hogar',
         icon: 'wifi',
-        occurredAt: at(7, 9, 20),
+        occurredAt: at(current, 18, 9, 20),
       }),
       movement({
         id: 'mv-5',
@@ -97,7 +116,27 @@ export class MockMovementRepository extends MovementRepository {
         group: 'Apto Arrendado',
         detail: 'Ingreso arriendo',
         icon: 'key',
-        occurredAt: at(10, 14, 45),
+        occurredAt: at(current, 20, 14, 45),
+      }),
+      movement({
+        id: 'mv-6',
+        concept: 'Compra de Mercado',
+        pesos: 320_000,
+        kind: 'expense',
+        group: 'Casa Familia',
+        detail: 'Supermercado',
+        icon: 'shopping_cart',
+        occurredAt: at(previous, 3, 17, 10),
+      }),
+      movement({
+        id: 'mv-7',
+        concept: 'Abono Nómina Mensual',
+        pesos: 2_800_000,
+        kind: 'income',
+        group: 'Cuenta Principal',
+        detail: 'Ingreso laboral',
+        icon: 'arrow_downward',
+        occurredAt: at(previous, 15, 8, 0),
       }),
     ];
   }

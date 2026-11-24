@@ -1,14 +1,17 @@
 <pressable
   accessibilityRole="button"
   [accessibilityLabel]="label()"
-  class="items-center gap-1.5 active:scale-95"
+  [class]="containerClass()"
   (press)="press.emit()"
 >
-  <icon-badge
-    [icon]="icon()"
-    [tone]="primary() ? 'primary' : 'neutral'"
-    [diameter]="52"
-    [iconSize]="primary() ? 24 : 22"
-  />
-  <text class="font-body-medium text-label-sm text-on-surface">{{ label() }}</text>
+  <icon [name]="icon()" [size]="20" [colorClass]="textClass()" />
+  <text [class]="labelClass()">{{ label() }}</text>
+  @if (badge() > 0) {
+    <view
+      accessibilityLabel="Filtros activos"
+      class="h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1"
+    >
+      <text class="font-body-semibold text-[10px] text-on-primary">{{ badge() }}</text>
+    </view>
+  }
 </pressable>

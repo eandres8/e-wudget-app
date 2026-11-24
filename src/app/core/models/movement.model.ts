@@ -14,9 +14,8 @@ export interface MovementModel {
   occurred_at: number;
 }
 
-/** The consolidated balance as it is stored. */
+/** A period's totals as they are stored. */
 export interface BalanceModel {
-  total: number | null;
   income: number | null;
   expense: number | null;
 }
@@ -36,7 +35,6 @@ export function toMovement(model: MovementModel): Movement {
 
 export function toBalanceSummary(model: BalanceModel | null): BalanceSummary {
   return new BalanceSummary(
-    Money.of(model?.total ?? 0),
     Money.of(model?.income ?? 0),
     Money.of(model?.expense ?? 0),
   );

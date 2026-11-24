@@ -1,14 +1,13 @@
 import { Money } from '@src/app/core/entities/money.ts';
 
-/** Value object: what is available now, and what came in and went out this month. */
+/** Value object: what came in and what went out in a period. */
 export class BalanceSummary {
   constructor(
-    readonly total: Money,
-    readonly monthlyIncome: Money,
-    readonly monthlyExpense: Money,
+    readonly income: Money,
+    readonly expense: Money,
   ) {}
 
-  get monthlyNet(): Money {
-    return this.monthlyIncome.minus(this.monthlyExpense);
+  get net(): Money {
+    return this.income.minus(this.expense);
   }
 }

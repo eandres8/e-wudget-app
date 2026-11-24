@@ -2,6 +2,8 @@ import { Injectable, inject } from '@angular/core';
 
 import type { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import type { Movement } from '@src/app/core/entities/movement.ts';
+import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
+import { Period } from '@src/app/core/entities/period.ts';
 import {
   toBalanceSummary,
   toMovement,
@@ -10,34 +12,56 @@ import {
 } from '@src/app/core/models/movement.model.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
-import { now, startOfMonth } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
+
+/** The WHERE clause and its parameters for a period and a filter. */
+function within(period: Period, filter: MovementFilter): { where: string; params: (string | number)[] } {
+  const conditions = ['occurred_at >= ?', 'occurred_at < ?'];
+  const params: (string | number)[] = [period.start.getTime(), period.end.getTime()];
+  if (filter.kind !== 'all') {
+    conditions.push('kind = ?');
+    params.push(filter.kind);
+  }
+  if (filter.group !== undefined) {
+    conditions.push('group_name = ?');
+    params.push(filter.group);
+  }
+  return { where: conditions.join(' AND '), params };
+}
 
 /** Movements kept in the app's SQLite database. Nothing is cached: the ledger changes on every add. */
 @Injectable()
 export class SqliteMovementRepository extends MovementRepository {
   private readonly storage = inject(StorageService);
 
-  async recent(limit: number): Promise<Result<readonly Movement[]>> {
+  async inPeriod(period: Period, filter: MovementFilter): Promise<Result<readonly Movement[]>> {
+    const { where, params } = within(period, filter);
     const rows = await this.storage.all<MovementModel>(
-      'SELECT * FROM movement ORDER BY occurred_at DESC LIMIT ?',
-      limit,
+      `SELECT * FROM movement WHERE ${where} ORDER BY occurred_at DESC`,
+      ...params,
     );
     return rows.isOk ? Result.ok(rows.data.map(toMovement)) : rows;
   }
 
-  async balance(): Promise<Result<BalanceSummary>> {
-    const monthStart = startOfMonth(now()).getTime();
+  async summary(period: Period, filter: MovementFilter): Promise<Result<BalanceSummary>> {
+    const { where, params } = within(period, filter);
     const row = await this.storage.first<BalanceModel>(
       `SELECT
-         COALESCE(SUM(CASE kind WHEN 'income' THEN amount ELSE -amount END), 0) AS total,
-         COALESCE(SUM(CASE WHEN kind = 'income' AND occurred_at >= ? THEN amount END), 0) AS income,
-         COALESCE(SUM(CASE WHEN kind = 'expense' AND occurred_at >= ? THEN amount END), 0) AS expense
-       FROM movement`,
-      monthStart,
-      monthStart,
+         COALESCE(SUM(CASE WHEN kind = 'income' THEN amount END), 0) AS income,
+         COALESCE(SUM(CASE WHEN kind = 'expense' THEN amount END), 0) AS expense
+       FROM movement WHERE ${where}`,
+      ...params,
     );
     return row.isOk ? Result.ok(toBalanceSummary(row.data)) : row;
+  }
+
+  async firstPeriod(): Promise<Result<Period | undefined>> {
+    const row = await this.storage.first<{ first: number | null }>(
+      'SELECT MIN(occurred_at) AS first FROM movement',
+    );
+    if (!row.isOk) return row;
+    const first = row.data?.first;
+    return Result.ok(first == null ? undefined : Period.of(new Date(first)));
   }
 
   nextId(): string {

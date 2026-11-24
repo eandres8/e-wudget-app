@@ -15,36 +15,25 @@
   </pressable>
 
   <text class="mb-1.5 font-body text-body-sm text-on-surface-variant">
-    Balance total disponible
+    Balance de {{ month() }}
   </text>
   <text class="font-display text-display-lg-mobile text-primary"
-    >{{ total() }}</text
+    >{{ net() }}</text
   >
-
-  <view
-    class="mt-2 flex-row items-center gap-1.5 rounded-full border border-card-border bg-surface-variant px-3 py-1"
-  >
-    <icon
-      name="account_balance_wallet"
-      [size]="14"
-      colorClass="text-secondary"
-    />
-    <text class="font-body-medium text-label-sm text-secondary"
-      >Total consolidado</text
-    >
-  </view>
 
   <view class="mt-5 w-full flex-row gap-3 border-t border-card-border pt-4">
     <stat-item
+      class="flex-1"
       icon="arrow_downward"
       tone="success"
-      label="Ingresos mes"
+      label="Ingresos"
       [value]="income()"
     />
     <stat-item
+      class="flex-1"
       icon="arrow_upward"
       tone="danger"
-      label="Egresos mes"
+      label="Egresos"
       [value]="expense()"
     />
   </view>

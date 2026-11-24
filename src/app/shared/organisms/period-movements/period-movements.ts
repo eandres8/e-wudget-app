@@ -15,17 +15,19 @@ export interface MovementRow {
 }
 
 /**
- * RecentMovements - the latest movements, with a link to all of them.
+ * PeriodMovements - every movement of the visible period, with how many there are, a way to clear
+ * the filters and an empty state.
  *
  * @level Organism
  * @composition MovementItem
  */
 @Component({
-  selector: "recent-movements",
+  selector: "period-movements",
   imports: [MovementItem, Pressable, Text, View],
-  templateUrl: "./recent-movements.html",
+  templateUrl: "./period-movements.html",
 })
-export class RecentMovements {
+export class PeriodMovements {
   readonly rows = input.required<readonly MovementRow[]>();
-  readonly seeAll = output<void>();
+  readonly filtered = input(false);
+  readonly clearFilters = output<void>();
 }
