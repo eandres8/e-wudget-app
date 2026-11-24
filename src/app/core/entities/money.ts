@@ -1,5 +1,9 @@
 import { Decimal } from '@src/app/core/utils/decimal.ts';
 
+const THOUSANDS_SEPARATOR = '.';
+/** Whole pesos show no decimals today; kept for the es-CO format when cents appear. */
+export const DECIMAL_SEPARATOR = ',';
+
 /** Value object: an amount of Colombian pesos, always a whole number and immutable. */
 export class Money {
   private constructor(private readonly amount: Decimal) {}
@@ -39,9 +43,12 @@ export class Money {
     return this.amount.equals(other.amount);
   }
 
-  /** `$4,850,200`; with `signed`, `+$6,200,000` or `-$1,349,800`. */
+  /** `$4.850.200`; with `signed`, `+$6.200.000` or `-$1.349.800`. */
   format(options: { signed?: boolean } = {}): string {
-    const grouped = this.amount.abs().toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const grouped = this.amount
+      .abs()
+      .toFixed(0)
+      .replace(/\B(?=(\d{3})+(?!\d))/g, THOUSANDS_SEPARATOR);
     const sign = this.amount.isNegative() ? '-' : options.signed ? '+' : '';
     return `${sign}$${grouped}`;
   }

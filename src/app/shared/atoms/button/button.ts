@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Pressable, Text } from '@ng-native/components';
+
 import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
 
 export type ButtonVariant = 'primary' | 'ghost' | 'outline' | 'danger' | 'danger-soft';

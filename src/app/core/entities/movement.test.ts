@@ -17,9 +17,9 @@ const base: MovementProps = {
 };
 
 test('an expense is signed negative and an income positive', () => {
-  expect(new Movement(base).signedAmount.format({ signed: true })).toBe('-$850,000');
+  expect(new Movement(base).signedAmount.format({ signed: true })).toBe('-$850.000');
   expect(new Movement({ ...base, kind: 'income' }).signedAmount.format({ signed: true })).toBe(
-    '+$850,000',
+    '+$850.000',
   );
 });
 

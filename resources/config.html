@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Configuración de Lugares y Servicios — FinanzApp</title>
+    <title>Movimientos con Filtros y Meses — FinanzApp</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script
       id="tailwind-config"
@@ -176,7 +176,7 @@
       class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
       data-stitch-vh="min-h-[884px]===min-h-screen"
     >
-      <!-- Top Status Bar -->
+      <!-- Top Status Bar (iOS mockup style matching reference) -->
       <header
         class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
       >
@@ -192,967 +192,556 @@
         </div>
       </header>
 
-      <!-- Contextual Navigation Header -->
-      <div
-        class="px-6 py-2 flex items-center justify-between border-b border-outline/30 pb-3 bg-light-background/90 backdrop-blur-sm sticky top-0 z-20"
-      >
-        <a
-          href="../registro-factura/RegistroFactura.html"
-          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
-          aria-label="Volver"
+      <!-- Header Navigation & Welcome -->
+      <div class="px-6 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-light-surface border border-outline flex items-center justify-center text-light-on-surface shadow-sm"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >account_circle</span
+            >
+          </div>
+          <div>
+            <span
+              class="text-body-sm text-light-on-surface-variant font-body block"
+              data-design-text-token="body-sm"
+              >Bienvenido de nuevo</span
+            >
+            <h1
+              class="font-headline text-headline-sm text-light-on-surface leading-tight font-semibold"
+              data-design-text-token="headline-sm"
+            >
+              Andrés Gómez
+            </h1>
+          </div>
+        </div>
+        <button
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm relative"
+          aria-label="Notificaciones"
         >
           <span class="material-symbols-outlined text-[20px]"
-            >arrow_back_ios_new</span
+            >notifications</span
           >
-        </a>
-        <h1
-          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
-          data-design-text-token="headline-sm"
-        >
-          Catálogos &amp; Opciones
-        </h1>
-        <button
-          type="button"
-          id="btn-quick-info"
-          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface transition-colors shadow-sm"
-          title="Información"
-        >
-          <span class="material-symbols-outlined text-[20px]">tune</span>
+          <span
+            class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-danger"
+          ></span>
         </button>
       </div>
 
       <!-- Main Content Area -->
-      <main class="px-5 pt-3 flex-1 flex flex-col gap-4 overflow-y-auto">
-        <!-- Informative Subtitle Card -->
-        <div
-          class="bg-light-surface p-4 rounded-xl border border-outline/40 shadow-xs flex items-center gap-3"
+      <main class="px-5 pt-2 flex-1 flex flex-col gap-3.5 overflow-y-auto">
+        <!-- Balance Card (Compacta para mostrar movimientos sin scroll) -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-4 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] border border-outline/50 flex flex-col items-center text-center relative"
         >
-          <div
-            class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
-          >
-            <span class="material-symbols-outlined text-[22px]">tune</span>
-          </div>
-          <div>
-            <h2
-              class="font-headline text-body-md font-semibold text-light-on-surface"
-            >
-              Personalización y Respaldo
-            </h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant">
-              Administra lugares, tipos de servicio y tu archivo local cifrado.
-            </p>
-          </div>
-        </div>
-
-        <!-- Segmented Control: Pestañas para alternar entre Lugares, Servicios y Base SQLite -->
-        <!-- COMPONENT: tabs-horizontal -->
-        <div
-          data-component-id="tabs-horizontal"
-          data-component-type="tabs"
-          data-component-variant="horizontal"
-          class="bg-light-surface-variant p-1 rounded-full border border-outline/60 flex items-center"
-        >
-          <div
-            role="tablist"
-            aria-label="Secciones de configuración"
-            class="grid grid-cols-3 gap-1 w-full"
-          >
-            <button
-              id="tab-lugares"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              onclick="switchTab(&#39;lugares&#39;)"
-              class="py-2 px-2 rounded-full font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-sm flex items-center justify-center gap-1 transition-all"
-            >
-              <span class="material-symbols-outlined text-[16px]"
-                >home_work</span
-              >
-              <span>Lugares</span>
-            </button>
-            <button
-              id="tab-servicios"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              onclick="switchTab(&#39;servicios&#39;)"
-              class="py-2 px-2 rounded-full font-label text-label-sm font-medium text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1 transition-all"
-            >
-              <span class="material-symbols-outlined text-[16px]"
-                >electric_bolt</span
-              >
-              <span>Servicios</span>
-            </button>
-            <button
-              id="tab-database"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              onclick="switchTab(&#39;database&#39;)"
-              class="py-2 px-2 rounded-full font-label text-label-sm font-medium text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1 transition-all"
-            >
-              <span class="material-symbols-outlined text-[16px]"
-                >database</span
-              >
-              <span>Datos</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- SECCIÓN 1: LUGARES / INMUEBLES -->
-        <!-- ======================================================== -->
-        <section id="section-lugares" class="flex flex-col gap-4">
-          <!-- Formulario para Agregar Nuevo Lugar -->
-          <div
-            class="bg-light-surface p-4 rounded-xl border border-outline/50 shadow-xs flex flex-col gap-3"
-          >
-            <div class="flex items-center justify-between">
-              <h3
-                class="font-headline text-body-md font-bold text-light-on-surface flex items-center gap-1.5"
-              >
-                <span
-                  class="material-symbols-outlined text-[18px] text-light-primary"
-                  >add_home</span
-                >
-                <span>Crear Nuevo Lugar o Inmueble</span>
-              </h3>
-              <span class="text-label-sm font-label text-light-secondary"
-                >Paso 1 de 2</span
-              >
-            </div>
-
-            <div class="flex flex-col gap-2.5">
-              <!-- Nombre del lugar -->
-              <!-- COMPONENT: input-field-text -->
-              <label class="flex flex-col gap-1">
-                <span
-                  class="font-label text-label-sm font-semibold text-light-on-surface"
-                  >Nombre del lugar</span
-                >
-                <input
-                  id="input-nuevo-lugar"
-                  type="text"
-                  placeholder="Ej. Finca Campestre, Oficina 401..."
-                  class="w-full bg-light-surface-variant/70 border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
-                />
-              </label>
-
-              <!-- Icono del lugar -->
-              <div class="flex flex-col gap-1">
-                <span
-                  class="font-label text-label-sm font-semibold text-light-on-surface"
-                  >Icono representativo</span
-                >
-                <div class="grid grid-cols-5 gap-1.5" id="icon-picker-lugares">
-                  <button
-                    type="button"
-                    class="icon-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
-                    data-icon="home"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >home</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
-                    data-icon="apartment"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >apartment</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
-                    data-icon="family_restroom"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >family_restroom</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
-                    data-icon="cottage"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >cottage</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors"
-                    data-icon="store"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >store</span
-                    >
-                  </button>
-                </div>
-              </div>
-
-              <!-- Botón Agregar Lugar -->
-              <!-- COMPONENT: button-primary -->
-              <button
-                type="button"
-                onclick="agregarLugar()"
-                class="w-full mt-1 bg-light-primary text-light-on-primary py-2.5 rounded-full font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <span class="material-symbols-outlined text-[18px]">add</span>
-                <span>Guardar Lugar</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Listado de Lugares Existentes (con opción de eliminar) -->
-          <div class="flex flex-col gap-2">
-            <div class="flex items-center justify-between px-1">
-              <span
-                class="font-label text-label-sm font-semibold uppercase tracking-wider text-light-on-surface-variant"
-                >Lugares Registrados:</span
-              >
-              <span
-                id="contador-lugares"
-                class="font-label text-label-xs text-light-secondary font-medium"
-                >3 activos</span
-              >
-            </div>
-
-            <div id="lista-lugares" class="flex flex-col gap-2">
-              <!-- Item Lugar 1: Mi Casa -->
-              <div
-                class="lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >home</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Mi Casa
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Residencia principal (3 servicios activos)</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Mi Casa&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este lugar"
-                  aria-label="Eliminar lugar Mi Casa"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-
-              <!-- Item Lugar 2: Casa Familiar -->
-              <div
-                class="lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >family_restroom</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Casa Familia
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Casa de padres (2 servicios activos)</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Casa Familia&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este lugar"
-                  aria-label="Eliminar lugar Casa Familia"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-
-              <!-- Item Lugar 3: Apto Arrendado -->
-              <div
-                class="lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >apartment</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Apto Arrendado
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Propiedad en renta (Apto 302)</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Apto Arrendado&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este lugar"
-                  aria-label="Eliminar lugar Apto Arrendado"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ======================================================== -->
-        <!-- SECCIÓN 2: TIPOS DE SERVICIO (AGUA, GAS, LUZ, INTERNET...) -->
-        <!-- ======================================================== -->
-        <section id="section-servicios" class="flex flex-col gap-4 hidden">
-          <!-- Formulario para Crear Nuevo Tipo de Servicio -->
-          <div
-            class="bg-light-surface p-4 rounded-xl border border-outline/50 shadow-xs flex flex-col gap-3"
-          >
-            <div class="flex items-center justify-between">
-              <h3
-                class="font-headline text-body-md font-bold text-light-on-surface flex items-center gap-1.5"
-              >
-                <span
-                  class="material-symbols-outlined text-[18px] text-light-primary"
-                  >receipt_long</span
-                >
-                <span>Crear Nuevo Tipo de Servicio</span>
-              </h3>
-              <span class="text-label-sm font-label text-light-secondary"
-                >Categorías</span
-              >
-            </div>
-
-            <div class="flex flex-col gap-2.5">
-              <!-- Nombre del Tipo de Servicio -->
-              <label class="flex flex-col gap-1">
-                <span
-                  class="font-label text-label-sm font-semibold text-light-on-surface"
-                  >Nombre del servicio</span
-                >
-                <input
-                  id="input-nuevo-servicio"
-                  type="text"
-                  placeholder="Ej. Telefonía móvil, Streaming, Cuota administración..."
-                  class="w-full bg-light-surface-variant/70 border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
-                />
-              </label>
-
-              <!-- Icono del Tipo de Servicio -->
-              <div class="flex flex-col gap-1">
-                <span
-                  class="font-label text-label-sm font-semibold text-light-on-surface"
-                  >Icono de la categoría</span
-                >
-                <div
-                  class="grid grid-cols-6 gap-1.5"
-                  id="icon-picker-servicios"
-                >
-                  <button
-                    type="button"
-                    class="icon-srv-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center transition-colors"
-                    data-icon="bolt"
-                  >
-                    <span class="material-symbols-outlined text-[18px]"
-                      >bolt</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
-                    data-icon="water_drop"
-                  >
-                    <span class="material-symbols-outlined text-[18px]"
-                      >water_drop</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
-                    data-icon="local_fire_department"
-                  >
-                    <span class="material-symbols-outlined text-[18px]"
-                      >local_fire_department</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
-                    data-icon="wifi"
-                  >
-                    <span class="material-symbols-outlined text-[18px]"
-                      >wifi</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
-                    data-icon="home_work"
-                  >
-                    <span class="material-symbols-outlined text-[18px]"
-                      >home_work</span
-                    >
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors"
-                    data-icon="smartphone"
-                  >
-                    <span class="material-symbols-outlined text-[18px]"
-                      >smartphone</span
-                    >
-                  </button>
-                </div>
-              </div>
-
-              <!-- Botón Agregar Tipo de Servicio -->
-              <button
-                type="button"
-                onclick="agregarServicio()"
-                class="w-full mt-1 bg-light-primary text-light-on-primary py-2.5 rounded-full font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <span class="material-symbols-outlined text-[18px]">add</span>
-                <span>Guardar Tipo de Servicio</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Listado de Tipos de Servicio Disponibles (con eliminación) -->
-          <div class="flex flex-col gap-2">
-            <div class="flex items-center justify-between px-1">
-              <span
-                class="font-label text-label-sm font-semibold uppercase tracking-wider text-light-on-surface-variant"
-                >Servicios Disponibles:</span
-              >
-              <span
-                id="contador-servicios"
-                class="font-label text-label-xs text-light-secondary font-medium"
-                >5 activos</span
-              >
-            </div>
-
-            <div id="lista-servicios-tipos" class="flex flex-col gap-2">
-              <!-- Servicio 1: Agua -->
-              <div
-                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >water_drop</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Agua / Acueducto
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Servicio básico esencial</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Agua / Acueducto&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este tipo de servicio"
-                  aria-label="Eliminar servicio Agua"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-
-              <!-- Servicio 2: Luz / Energía -->
-              <div
-                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >bolt</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Luz / Energía
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Servicio eléctrico</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Luz / Energía&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este tipo de servicio"
-                  aria-label="Eliminar servicio Luz"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-
-              <!-- Servicio 3: Gas Natural -->
-              <div
-                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >local_fire_department</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Gas Natural
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Suministro de gas doméstico</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Gas Natural&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este tipo de servicio"
-                  aria-label="Eliminar servicio Gas Natural"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-
-              <!-- Servicio 4: Internet / Telefonía -->
-              <div
-                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >wifi</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Internet &amp; Telefonía
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Conectividad hogar</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Internet &amp; Telefonía&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este tipo de servicio"
-                  aria-label="Eliminar servicio Internet"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-
-              <!-- Servicio 5: Arriendo -->
-              <div
-                class="servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all"
-              >
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >home_work</span
-                    >
-                  </div>
-                  <div>
-                    <h4
-                      class="font-headline text-body-md font-semibold text-light-on-surface"
-                    >
-                      Arriendo / Alquiler
-                    </h4>
-                    <span
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Canon mensual de arrendamiento</span
-                    >
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onclick="eliminarItem(this, &#39;Arriendo / Alquiler&#39;)"
-                  class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-                  title="Eliminar este tipo de servicio"
-                  aria-label="Eliminar servicio Arriendo"
-                >
-                  <span class="material-symbols-outlined text-[18px]"
-                    >delete</span
-                  >
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ======================================================== -->
-        <!-- SECCIÓN 3: BASE DE DATOS SQLITE LOCAL Y CIFRADO -->
-        <!-- ======================================================== -->
-        <section id="section-database" class="flex flex-col gap-4 hidden">
-          <!-- Representación visual del archivo SQLite local -->
-          <div
-            id="sqlite-file-card"
-            class="bg-light-surface p-4 rounded-xl border border-outline/50 shadow-xs flex flex-col gap-3.5"
-          >
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div
-                  class="relative w-12 h-12 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0 shadow-sm"
-                >
-                  <span class="material-symbols-outlined text-[24px]"
-                    >database</span
-                  >
-                  <span
-                    id="db-lock-badge"
-                    class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-success text-white flex items-center justify-center border-2 border-light-surface"
-                  >
-                    <span
-                      id="db-lock-icon"
-                      class="material-symbols-outlined text-[12px]"
-                      >lock</span
-                    >
-                  </span>
-                </div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <h3
-                      class="font-headline text-body-md font-bold text-light-on-surface truncate"
-                    >
-                      finanzapp_vault.sqlite
-                    </h3>
-                  </div>
-                  <p
-                    class="font-body text-body-sm text-light-on-surface-variant"
-                  >
-                    Almacenamiento local · 148 KB
-                  </p>
-                </div>
-              </div>
-              <span
-                id="db-status-pill"
-                class="px-2.5 py-1 rounded-full bg-success/10 text-success font-label text-[11px] font-semibold whitespace-nowrap"
-              >
-                AES-256
-              </span>
-            </div>
-
-            <!-- Metadatos del archivo -->
-            <div
-              class="bg-light-surface-variant/80 rounded-lg p-3 border border-outline/40 grid grid-cols-3 gap-2 text-center"
-            >
-              <div>
-                <span
-                  class="block font-headline text-body-md font-bold text-light-on-surface"
-                  >3</span
-                >
-                <span
-                  class="font-label text-[11px] text-light-on-surface-variant"
-                  >Lugares</span
-                >
-              </div>
-              <div class="border-x border-outline/50">
-                <span
-                  class="block font-headline text-body-md font-bold text-light-on-surface"
-                  >5</span
-                >
-                <span
-                  class="font-label text-[11px] text-light-on-surface-variant"
-                  >Servicios</span
-                >
-              </div>
-              <div>
-                <span
-                  class="block font-headline text-body-md font-bold text-light-on-surface"
-                  >24</span
-                >
-                <span
-                  class="font-label text-[11px] text-light-on-surface-variant"
-                  >Movimientos</span
-                >
-              </div>
-            </div>
-
-            <p
-              class="font-body text-body-sm text-light-on-surface-variant leading-relaxed"
-            >
-              Toda tu información se guarda localmente en este archivo. Mantén
-              una contraseña activa para proteger tus datos si lo compartes o
-              respaldas en otro dispositivo.
-            </p>
-          </div>
-
-          <!-- Gestión de Contraseña de Cifrado -->
-          <div
-            class="bg-light-surface p-4 rounded-xl border border-outline/50 shadow-xs flex flex-col gap-3"
-          >
-            <div class="flex items-center justify-between">
-              <h3
-                class="font-headline text-body-md font-bold text-light-on-surface flex items-center gap-1.5"
-              >
-                <span
-                  class="material-symbols-outlined text-[18px] text-light-primary"
-                  >enhanced_encryption</span
-                >
-                <span>Contraseña de Cifrado</span>
-              </h3>
-              <span
-                id="password-state-label"
-                class="font-label text-label-sm font-semibold text-success"
-                >Activa</span
-              >
-            </div>
-
-            <!-- Estado actual de la contraseña -->
-            <div
-              id="password-active-box"
-              class="bg-light-surface-variant/60 rounded-lg p-3 border border-outline/40 flex items-center justify-between"
-            >
-              <div class="flex items-center gap-2.5">
-                <span
-                  class="material-symbols-outlined text-[18px] text-light-secondary"
-                  >key</span
-                >
-                <div>
-                  <p
-                    class="font-label text-label-md font-semibold text-light-on-surface"
-                  >
-                    Clave configurada
-                  </p>
-                  <p
-                    class="font-body text-body-sm text-light-on-surface-variant tracking-widest"
-                  >
-                    ••••••••••••
-                  </p>
-                </div>
-              </div>
-              <span class="font-label text-[11px] text-light-on-surface-variant"
-                >Protegido</span
-              >
-            </div>
-
-            <!-- Acciones de Contraseña (Agregar / Modificar / Quitar) -->
-            <div class="grid grid-cols-2 gap-2" id="password-actions-active">
-              <button
-                type="button"
-                onclick="abrirFormPassword(&#39;modificar&#39;)"
-                class="py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <span class="material-symbols-outlined text-[16px]">edit</span>
-                <span>Modificar</span>
-              </button>
-              <button
-                type="button"
-                onclick="abrirFormPassword(&#39;quitar&#39;)"
-                class="py-2.5 px-3 rounded-full bg-light-surface border border-outline text-light-on-surface font-label text-label-md font-semibold hover:bg-danger/10 hover:text-danger hover:border-danger/30 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
-              >
-                <span class="material-symbols-outlined text-[16px]"
-                  >lock_open</span
-                >
-                <span>Quitar</span>
-              </button>
-            </div>
-
-            <div id="password-actions-empty" class="hidden">
-              <button
-                type="button"
-                onclick="abrirFormPassword(&#39;agregar&#39;)"
-                class="w-full py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <span class="material-symbols-outlined text-[18px]"
-                  >add_moderator</span
-                >
-                <span>Agregar Contraseña de Cifrado</span>
-              </button>
-            </div>
-
-            <!-- Panel inline para Agregar / Modificar / Quitar contraseña -->
-            <div
-              id="password-form-panel"
-              class="hidden pt-2 border-t border-outline/40 flex flex-col gap-2.5"
-            >
-              <p
-                id="password-form-title"
-                class="font-headline text-body-sm font-bold text-light-on-surface"
-              >
-                Modificar contraseña
-              </p>
-
-              <label id="field-current-pass" class="flex flex-col gap-1">
-                <span
-                  class="font-label text-label-sm font-semibold text-light-on-surface"
-                  >Contraseña actual</span
-                >
-                <input
-                  id="input-current-pass"
-                  type="password"
-                  placeholder="Ingresa tu contraseña actual"
-                  class="w-full bg-light-surface-variant/70 border border-outline rounded-md px-3.5 py-2 font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
-                />
-              </label>
-
-              <label id="field-new-pass" class="flex flex-col gap-1">
-                <span
-                  class="font-label text-label-sm font-semibold text-light-on-surface"
-                  >Nueva contraseña</span
-                >
-                <input
-                  id="input-new-pass"
-                  type="password"
-                  placeholder="Mínimo 6 caracteres"
-                  class="w-full bg-light-surface-variant/70 border border-outline rounded-md px-3.5 py-2 font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
-                />
-              </label>
-
-              <div class="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onclick="cerrarFormPassword()"
-                  class="flex-1 py-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-md font-medium hover:bg-outline/40 transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button
-                  id="btn-confirm-pass"
-                  type="button"
-                  onclick="guardarCambioPassword()"
-                  class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 transition-all"
-                >
-                  Guardar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Zona de Acciones del Archivo (Eliminar Base de Datos) -->
-          <div
-            class="bg-light-surface p-4 rounded-xl border border-danger/30 shadow-xs flex flex-col gap-2.5"
-          >
-            <div class="flex items-center gap-2 text-danger">
-              <span class="material-symbols-outlined text-[18px]"
-                >delete_forever</span
-              >
-              <h3 class="font-headline text-body-md font-bold">
-                Eliminar Archivo Local
-              </h3>
-            </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant">
-              Borra permanentemente el archivo
-              <span class="font-semibold text-light-on-surface"
-                >finanzapp_vault.sqlite</span
-              >
-              de este dispositivo. Esta acción no se puede deshacer.
-            </p>
-            <button
-              type="button"
-              onclick="eliminarBaseDatos()"
-              class="w-full mt-1 py-2.5 px-4 rounded-full bg-danger/10 text-danger border border-danger/30 font-label text-label-md font-semibold hover:bg-danger hover:text-white active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
-            >
-              <span class="material-symbols-outlined text-[18px]">delete</span>
-              <span>Eliminar archivo SQLite</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Botón de Retorno Directo al Formulario de Factura -->
-        <div class="pt-2">
-          <a
-            href="../registro-factura/RegistroFactura.html"
-            class="w-full bg-light-surface border border-outline text-light-primary py-3 rounded-full font-label text-label-md font-semibold flex items-center justify-center gap-2 hover:bg-light-surface-variant transition-colors"
+          <button
+            class="absolute top-3.5 right-4 text-light-on-surface-variant hover:text-light-on-surface p-1"
+            title="Ocultar saldo"
+            aria-label="Ocultar o ver saldo"
           >
             <span class="material-symbols-outlined text-[18px]"
-              >arrow_back</span
+              >visibility</span
             >
-            <span>Volver al Formulario de Factura</span>
-          </a>
-        </div>
+          </button>
+
+          <span
+            class="font-body text-body-sm text-light-on-surface-variant mb-0.5"
+            data-design-text-token="body-sm"
+            >Balance total disponible</span
+          >
+          <h2
+            class="font-headline text-[30px] leading-tight text-light-primary tracking-tight font-bold tabular-nums"
+            data-design-text-token="display-lg-mobile"
+          >
+            $4,850,200
+          </h2>
+
+          <!-- Quick Summary Mini Badges -->
+          <div
+            class="w-full grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-outline/40"
+          >
+            <div class="flex items-center gap-2 text-left">
+              <div
+                class="w-7 h-7 rounded-full bg-success/10 flex items-center justify-center text-success flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_downward</span
+                >
+              </div>
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant block font-label"
+                  data-design-text-token="label-sm"
+                  >Ingresos mes</span
+                >
+                <span
+                  class="text-body-md font-semibold text-light-primary tabular-nums"
+                  data-design-text-token="body-md"
+                  >+$6,200,000</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-left">
+              <div
+                class="w-7 h-7 rounded-full bg-danger/10 flex items-center justify-center text-danger flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_upward</span
+                >
+              </div>
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant block font-label"
+                  data-design-text-token="label-sm"
+                  >Egresos mes</span
+                >
+                <span
+                  class="text-body-md font-semibold text-light-primary tabular-nums"
+                  data-design-text-token="body-md"
+                  >-$1,349,800</span
+                >
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Acciones Rápidas: Registrar y Filtros -->
+        <section
+          class="bg-light-surface rounded-xl p-2.5 shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] border border-outline/40"
+        >
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- Acción 1: Registrar movimiento (abre BottomSheet) -->
+            <button
+              type="button"
+              id="open-bottomsheet-btn"
+              class="flex items-center justify-center gap-2.5 py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[20px]">add</span>
+              <span class="font-label text-label-md font-semibold"
+                >Registrar</span
+              >
+            </button>
+
+            <!-- Acción 2: Filtros (abre BottomSheet Modal de Filtros) -->
+            <button
+              type="button"
+              id="open-filters-sheet-btn"
+              onclick="openFiltersSheet()"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-light-surface-variant text-light-on-surface border border-outline/60 hover:bg-outline/40 active:scale-[0.98] transition-all cursor-pointer relative"
+            >
+              <span class="material-symbols-outlined text-[20px]">tune</span>
+              <span class="font-label text-label-md font-semibold"
+                >Filtros</span
+              >
+              <span
+                id="badge-filtros-activos"
+                class="hidden w-5 h-5 rounded-full bg-light-primary text-light-on-primary font-label text-[10px] font-bold flex items-center justify-center"
+                >0</span
+              >
+            </button>
+          </div>
+        </section>
+
+        <!-- Navegador de Mes y Año + Filtros de Movimientos -->
+        <section class="flex flex-col gap-3">
+          <!-- Selector de Mes con Botones Anterior / Siguiente y Acceso Rápido Mes-Año -->
+          <div
+            class="bg-light-surface rounded-xl p-2 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] border border-outline/50 flex items-center justify-between"
+          >
+            <button
+              type="button"
+              id="btn-mes-anterior"
+              onclick="cambiarMes(-1)"
+              class="w-9 h-9 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 active:scale-95 flex items-center justify-center transition-all"
+              aria-label="Mes anterior"
+              title="Mes anterior"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >chevron_left</span
+              >
+            </button>
+
+            <button
+              type="button"
+              id="btn-selector-mes-anio"
+              onclick="toggleSelectorMesAnio()"
+              class="px-3.5 py-1.5 rounded-full hover:bg-light-surface-variant active:scale-[0.98] flex items-center gap-1.5 transition-all"
+              aria-expanded="false"
+              aria-controls="panel-mes-anio"
+            >
+              <span
+                class="material-symbols-outlined text-[18px] text-light-primary"
+                >calendar_month</span
+              >
+              <span
+                id="label-mes-actual"
+                class="font-headline text-body-md font-bold text-light-on-surface capitalize"
+                >Noviembre 2026</span
+              >
+              <span
+                class="material-symbols-outlined text-[18px] text-light-on-surface-variant"
+                >expand_more</span
+              >
+            </button>
+
+            <button
+              type="button"
+              id="btn-mes-siguiente"
+              onclick="cambiarMes(1)"
+              class="w-9 h-9 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 active:scale-95 flex items-center justify-center transition-all"
+              aria-label="Mes siguiente"
+              title="Mes siguiente"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >chevron_right</span
+              >
+            </button>
+          </div>
+
+          <!-- Selector Rápido de Mes y Año Específico (Colapsable) -->
+          <div
+            id="panel-mes-anio"
+            class="hidden bg-light-surface rounded-xl p-4 shadow-md border border-outline/60 flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <button
+                type="button"
+                onclick="cambiarAnioSelector(-1)"
+                class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 flex items-center justify-center transition-colors"
+                aria-label="Año anterior"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >chevron_left</span
+                >
+              </button>
+              <span
+                id="label-anio-selector"
+                class="font-headline text-body-md font-bold text-light-on-surface"
+                >2026</span
+              >
+              <button
+                type="button"
+                onclick="cambiarAnioSelector(1)"
+                class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 flex items-center justify-center transition-colors"
+                aria-label="Año siguiente"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >chevron_right</span
+                >
+              </button>
+            </div>
+
+            <div id="grid-meses" class="grid grid-cols-4 gap-1.5">
+              <!-- Generado dinámicamente -->
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-2 border-t border-outline/40"
+            >
+              <button
+                type="button"
+                onclick="irAMesActual()"
+                class="font-label text-label-sm font-semibold text-light-primary hover:underline flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-[15px]">today</span>
+                <span>Ir al mes actual</span>
+              </button>
+              <button
+                type="button"
+                onclick="toggleSelectorMesAnio()"
+                class="px-3 py-1 rounded-full bg-light-surface-variant font-label text-label-sm font-medium text-light-on-surface hover:bg-outline/40"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+
+          <!-- Encabezado de Movimientos + Botón Limpiar Filtros -->
+          <div class="flex items-center justify-between px-1 pt-1">
+            <div class="flex items-center gap-2">
+              <h3
+                class="font-headline text-headline-sm font-semibold text-light-on-surface"
+                data-design-text-token="headline-sm"
+              >
+                Movimientos
+              </h3>
+              <span
+                id="contador-movimientos"
+                class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-secondary"
+                >5</span
+              >
+            </div>
+            <button
+              type="button"
+              id="btn-limpiar-filtros"
+              onclick="limpiarFiltros()"
+              class="hidden font-label text-label-sm font-semibold text-light-primary hover:underline"
+            >
+              Limpiar filtros
+            </button>
+          </div>
+
+          <!-- Listado Dinámico de Movimientos del Mes -->
+          <div id="movimientos-lista" class="flex flex-col gap-2.5">
+            <!-- Movimiento 1: Egreso Arriendo -->
+            <article
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-light-surface p-3.5 rounded-lg flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-outline transition-all"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-danger/10 text-danger flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >arrow_outward</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-tight"
+                    data-design-text-token="body-md"
+                  >
+                    Pago Arriendo
+                  </h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="inline-block px-1.5 py-0.5 rounded bg-light-surface-variant text-light-secondary font-label text-[10px]"
+                      >Casa Familia</span
+                    >
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >• 19 Nov</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-primary tabular-nums block"
+                  data-design-text-token="body-md"
+                  >-$850,000</span
+                >
+                <span
+                  class="text-body-sm text-light-on-surface-variant font-body"
+                  >Servicios fijos</span
+                >
+              </div>
+            </article>
+
+            <!-- Movimiento 2: Ingreso Salario / Nómina -->
+            <article
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-light-surface p-3.5 rounded-lg flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-outline transition-all"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-success/10 text-success flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >arrow_downward</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-tight"
+                    data-design-text-token="body-md"
+                  >
+                    Abono Nómina Quincenal
+                  </h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="inline-block px-1.5 py-0.5 rounded bg-light-surface-variant text-light-secondary font-label text-[10px]"
+                      >Cuenta Principal</span
+                    >
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >• 15 Nov</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-green-700 tabular-nums block"
+                  data-design-text-token="body-md"
+                  >+$3,100,000</span
+                >
+                <span
+                  class="text-body-sm text-light-on-surface-variant font-body"
+                  >Ingreso laboral</span
+                >
+              </div>
+            </article>
+
+            <!-- Movimiento 3: Egreso Luz Enel -->
+            <article
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-light-surface p-3.5 rounded-lg flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-outline transition-all"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-danger/10 text-danger flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >bolt</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-tight"
+                    data-design-text-token="body-md"
+                  >
+                    Factura de Energía (Luz)
+                  </h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="inline-block px-1.5 py-0.5 rounded bg-light-surface-variant text-light-secondary font-label text-[10px]"
+                      >Mi Casa</span
+                    >
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >• 08 Nov</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-primary tabular-nums block"
+                  data-design-text-token="body-md"
+                  >-$142,500</span
+                >
+                <span
+                  class="text-body-sm text-light-on-surface-variant font-body"
+                  >Enel Codensa</span
+                >
+              </div>
+            </article>
+
+            <!-- Movimiento 4: Egreso Internet Fibra -->
+            <article
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-light-surface p-3.5 rounded-lg flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-outline transition-all"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-danger/10 text-danger flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >wifi</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-tight"
+                    data-design-text-token="body-md"
+                  >
+                    Internet y Telefonía
+                  </h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="inline-block px-1.5 py-0.5 rounded bg-light-surface-variant text-light-secondary font-label text-[10px]"
+                      >Apto Arrendado</span
+                    >
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >• 04 Nov</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-primary tabular-nums block"
+                  data-design-text-token="body-md"
+                  >-$89,900</span
+                >
+                <span
+                  class="text-body-sm text-light-on-surface-variant font-body"
+                  >Claro Hogar</span
+                >
+              </div>
+            </article>
+
+            <!-- Movimiento 5: Ingreso Renta Apto Arrendado -->
+            <article
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-light-surface p-3.5 rounded-lg flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-outline transition-all"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-success/10 text-success flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]">key</span>
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-tight"
+                    data-design-text-token="body-md"
+                  >
+                    Cobro Canon Arriendo
+                  </h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span
+                      class="inline-block px-1.5 py-0.5 rounded bg-light-surface-variant text-light-secondary font-label text-[10px]"
+                      >Apto Arrendado</span
+                    >
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >• 01 Nov</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-green-700 tabular-nums block"
+                  data-design-text-token="body-md"
+                  >+$1,450,000</span
+                >
+                <span
+                  class="text-body-sm text-light-on-surface-variant font-body"
+                  >Ingreso arriendo</span
+                >
+              </div>
+            </article>
+          </div>
+        </section>
       </main>
 
-      <!-- Bottom Navigation Bar -->
+      <!-- Bottom Navigation Bar (Matching Reference bottom dock) -->
       <nav
         class="fixed bottom-0 w-full max-w-[390px] bg-light-surface/95 backdrop-blur-md border-t border-outline/60 px-6 py-2.5 flex items-center justify-between z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]"
       >
-        <!-- Tab 1: Home -->
+        <!-- Tab 1: Home (Active) -->
         <a
           href="../home-movimientos/HomeMovimientos.html"
-          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+          class="flex flex-col items-center gap-1 text-light-primary"
         >
-          <div class="w-8 h-8 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[22px]">home</span>
+          <div
+            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[18px]">home</span>
           </div>
-          <span class="font-label text-[11px] font-medium">Inicio</span>
+          <span class="font-label text-[11px] font-semibold">Inicio</span>
         </a>
 
-        <!-- Tab 2: Servicios -->
+        <!-- Tab 2: Servicios (Segunda Vista Requerida) -->
         <a
           href="../servicios-mensuales/ServiciosMensuales.html"
           class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
@@ -1168,6 +757,7 @@
         <!-- Tab 3: Botón Acción Rápida Central (+) -->
         <a
           href="../bottomsheet-movimiento/BottomSheetMovimiento.html"
+          id="floating-add-btn"
           class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
           title="Registrar movimiento"
         >
@@ -1179,331 +769,805 @@
           <span class="font-label text-[11px] font-medium">Registrar</span>
         </a>
 
-        <!-- Tab 4: Configuración (Activo) -->
+        <!-- Tab 4: Informes / Lugares -->
         <a
-          href="../configuracion-opciones/ConfiguracionOpciones.html"
-          class="flex flex-col items-center gap-1 text-light-primary"
+          href="../servicios-mensuales/ServiciosMensuales.html#lugares"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
         >
-          <div
-            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
-          >
-            <span class="material-symbols-outlined text-[18px]">settings</span>
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">apartment</span>
           </div>
-          <span class="font-label text-[11px] font-semibold">Ajustes</span>
+          <span class="font-label text-[11px] font-medium">Inmuebles</span>
+        </a>
+
+        <!-- Tab 5: Ajustes -->
+        <a
+          href="#"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">settings</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Ajustes</span>
         </a>
       </nav>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET: REGISTRAR INGRESO O EGRESO (REQUERIMIENTO CLAVE) -->
+      <!-- ======================================================== -->
+      <div
+        id="bottomsheet-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <!-- Sheet Container -->
+        <div
+          id="bottomsheet-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col max-h-[751px] overflow-y-auto"
+          data-stitch-vh="max-h-[751px]===max-h-[85vh]"
+        >
+          <!-- Drag Handle Indicator -->
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            id="bottomsheet-handle"
+          ></div>
+
+          <!-- Sheet Header -->
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span
+                class="text-label-sm font-label text-light-on-surface-variant"
+                data-design-text-token="label-sm"
+                >Movimiento financiero</span
+              >
+              <h3
+                class="font-headline text-headline-sm font-bold text-light-on-surface"
+                data-design-text-token="headline-sm"
+              >
+                Nuevo Movimiento
+              </h3>
+            </div>
+            <button
+              id="close-bottomsheet-btn"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <!-- Tipo de Movimiento Switch (Ingreso vs Egreso) -->
+          <div
+            class="grid grid-cols-2 gap-2 p-1 bg-light-surface-variant rounded-full mb-4 border border-outline/40"
+          >
+            <button
+              type="button"
+              id="tab-tipo-egreso"
+              class="py-2 rounded-full font-label text-label-md font-semibold bg-light-surface text-danger shadow-sm flex items-center justify-center gap-1.5 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >arrow_outward</span
+              >
+              <span>Egreso / Gasto</span>
+            </button>
+            <button
+              type="button"
+              id="tab-tipo-ingreso"
+              class="py-2 rounded-full font-label text-label-md font-semibold text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1.5 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >arrow_downward</span
+              >
+              <span>Ingreso</span>
+            </button>
+          </div>
+
+          <!-- Monto Input -->
+          <!-- COMPONENT: input-field-icon -->
+          <div class="mb-4">
+            <label
+              class="block font-label text-label-md text-light-on-surface mb-1.5"
+              >Monto del movimiento</label
+            >
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 font-headline text-headline-md text-light-on-surface-variant font-bold"
+                >$</span
+              >
+              <input
+                type="text"
+                id="input-monto"
+                value="150,000"
+                class="w-full bg-light-background border border-outline rounded-md pl-10 pr-4 py-3 font-headline text-headline-md font-bold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+
+          <!-- Concepto / Detalle Input -->
+          <!-- COMPONENT: input-field-text -->
+          <div class="mb-4">
+            <label
+              class="block font-label text-label-md text-light-on-surface mb-1.5"
+              >Concepto o Descripción</label
+            >
+            <input
+              type="text"
+              id="input-concepto"
+              value="Pago servicio de gas natural"
+              class="w-full bg-light-background border border-outline rounded-md px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+              placeholder="Ej. Recibo de agua, nómina, mercado..."
+            />
+          </div>
+
+          <!-- Selector de Lugar / Inmueble (Clasificación de Servicios) -->
+          <div class="mb-4">
+            <label
+              class="block font-label text-label-md text-light-on-surface mb-1.5"
+              >Lugar o Inmueble asociado</label
+            >
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="inmueble"
+                  value="mi-casa"
+                  checked
+                  class="peer sr-only"
+                />
+                <div
+                  class="p-2.5 rounded-md border border-outline bg-light-surface-variant peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary text-center transition-all"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] block mb-0.5"
+                    >home</span
+                  >
+                  <span class="font-label text-[11px] font-semibold block"
+                    >Mi Casa</span
+                  >
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="inmueble"
+                  value="familia"
+                  class="peer sr-only"
+                />
+                <div
+                  class="p-2.5 rounded-md border border-outline bg-light-surface-variant peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary text-center transition-all"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] block mb-0.5"
+                    >family_restroom</span
+                  >
+                  <span class="font-label text-[11px] font-semibold block"
+                    >Familia</span
+                  >
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="inmueble"
+                  value="arriendo"
+                  class="peer sr-only"
+                />
+                <div
+                  class="p-2.5 rounded-md border border-outline bg-light-surface-variant peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary text-center transition-all"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] block mb-0.5"
+                    >apartment</span
+                  >
+                  <span class="font-label text-[11px] font-semibold block"
+                    >Apto Arriendo</span
+                  >
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Categoría / Tipo de Servicio -->
+          <div class="mb-5">
+            <label
+              class="block font-label text-label-md text-light-on-surface mb-1.5"
+              >Categoría de servicio</label
+            >
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              <button
+                type="button"
+                class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap"
+              >
+                Agua / Gas / Luz
+              </button>
+              <button
+                type="button"
+                class="px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm whitespace-nowrap"
+              >
+                Internet
+              </button>
+              <button
+                type="button"
+                class="px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm whitespace-nowrap"
+              >
+                Arriendo
+              </button>
+              <button
+                type="button"
+                class="px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm whitespace-nowrap"
+              >
+                Otro
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <!-- COMPONENT: button-primary -->
+          <button
+            id="btn-guardar-movimiento"
+            type="button"
+            class="w-full bg-light-primary text-light-on-primary py-3.5 rounded-full font-label text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mb-2"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >check_circle</span
+            >
+            <span data-design-text-token="label-lg">Guardar Movimiento</span>
+          </button>
+
+          <button
+            id="btn-cancelar-bottomsheet"
+            type="button"
+            class="w-full py-2.5 rounded-full font-label text-label-md text-light-secondary hover:text-light-on-surface text-center"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET MODAL: FILTROS AGRUPADOS DE MOVIMIENTOS -->
+      <!-- ======================================================== -->
+      <div
+        id="filters-bottomsheet-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="filters-bottomsheet-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col"
+        >
+          <!-- Drag Handle Indicator -->
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeFiltersSheet()"
+          ></div>
+
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span
+                class="text-label-sm font-label text-light-on-surface-variant"
+                >Refinar listado</span
+              >
+              <h3
+                class="font-headline text-headline-sm font-bold text-light-on-surface"
+              >
+                Filtrar Movimientos
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="closeFiltersSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center"
+              aria-label="Cerrar filtros"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <!-- Grupo 1: Tipo de movimiento -->
+          <div class="mb-4">
+            <label
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-2"
+              >Tipo de movimiento</label
+            >
+            <div
+              class="grid grid-cols-3 gap-2"
+              role="group"
+              aria-label="Filtrar por tipo de movimiento"
+            >
+              <button
+                type="button"
+                data-filter-tipo="todos"
+                onclick="setFiltroTipo(&#39;todos&#39;)"
+                class="filter-tipo-btn py-2 px-3 rounded-full font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-2xs text-center"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                data-filter-tipo="ingreso"
+                onclick="setFiltroTipo(&#39;ingreso&#39;)"
+                class="filter-tipo-btn py-2 px-3 rounded-full font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 flex items-center justify-center gap-1.5"
+              >
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span>Ingresos</span>
+              </button>
+              <button
+                type="button"
+                data-filter-tipo="egreso"
+                onclick="setFiltroTipo(&#39;egreso&#39;)"
+                class="filter-tipo-btn py-2 px-3 rounded-full font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 flex items-center justify-center gap-1.5"
+              >
+                <span class="w-2 h-2 rounded-full bg-danger"></span>
+                <span>Egresos</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grupo 2: Lugar / Origen -->
+          <div class="mb-5">
+            <label
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-2"
+              >Lugar o Inmueble</label
+            >
+            <div
+              class="grid grid-cols-2 gap-2"
+              role="group"
+              aria-label="Filtrar por lugar"
+            >
+              <button
+                type="button"
+                data-filter-lugar="todos"
+                onclick="setFiltroLugar(&#39;todos&#39;)"
+                class="filter-lugar-btn py-2.5 px-3 rounded-lg font-label text-label-sm font-semibold bg-light-primary-container text-light-on-primary-container border border-light-primary/40 text-center"
+              >
+                Todos los lugares
+              </button>
+              <button
+                type="button"
+                data-filter-lugar="Mi Casa"
+                onclick="setFiltroLugar(&#39;Mi Casa&#39;)"
+                class="filter-lugar-btn py-2.5 px-3 rounded-lg font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 text-center"
+              >
+                Mi Casa
+              </button>
+              <button
+                type="button"
+                data-filter-lugar="Casa Familia"
+                onclick="setFiltroLugar(&#39;Casa Familia&#39;)"
+                class="filter-lugar-btn py-2.5 px-3 rounded-lg font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 text-center"
+              >
+                Casa Familia
+              </button>
+              <button
+                type="button"
+                data-filter-lugar="Apto Arrendado"
+                onclick="setFiltroLugar(&#39;Apto Arrendado&#39;)"
+                class="filter-lugar-btn py-2.5 px-3 rounded-lg font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 text-center"
+              >
+                Apto Arrendado
+              </button>
+            </div>
+          </div>
+
+          <!-- Acciones del Modal -->
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="
+                limpiarFiltros();
+                closeFiltersSheet();
+              "
+              class="flex-1 py-3 rounded-full bg-light-surface-variant border border-outline/60 font-label text-label-md font-semibold text-light-on-surface hover:bg-outline/30 transition-colors"
+            >
+              Limpiar
+            </button>
+            <button
+              type="button"
+              onclick="closeFiltersSheet()"
+              class="flex-[2] py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 transition-all shadow-md"
+            >
+              Aplicar filtros
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Script interactivo para pestañas, creación y eliminación de elementos -->
+    <!-- Interactive script for Bottomsheet toggle and tabs -->
     <script>
-      let iconoLugarSeleccionado = "home";
-      let iconoServicioSeleccionado = "bolt";
+      const backdrop = document.getElementById("bottomsheet-backdrop");
+      const sheet = document.getElementById("bottomsheet-card");
+      const openBtn = document.getElementById("open-bottomsheet-btn");
+      const floatingBtn = document.getElementById("floating-add-btn");
+      const closeBtn = document.getElementById("close-bottomsheet-btn");
+      const cancelBtn = document.getElementById("btn-cancelar-bottomsheet");
+      const saveBtn = document.getElementById("btn-guardar-movimiento");
 
-      // Manejo de tabs entre Lugares, Servicios y Base SQLite
-      function switchTab(tab) {
-        const tabs = {
-          lugares: {
-            btn: document.getElementById("tab-lugares"),
-            sec: document.getElementById("section-lugares"),
-          },
-          servicios: {
-            btn: document.getElementById("tab-servicios"),
-            sec: document.getElementById("section-servicios"),
-          },
-          database: {
-            btn: document.getElementById("tab-database"),
-            sec: document.getElementById("section-database"),
-          },
-        };
-
-        const activeClass =
-          "py-2 px-2 rounded-full font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-sm flex items-center justify-center gap-1 transition-all";
-        const inactiveClass =
-          "py-2 px-2 rounded-full font-label text-label-sm font-medium text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1 transition-all";
-
-        Object.keys(tabs).forEach((key) => {
-          const isTarget = key === tab;
-          tabs[key].btn.className = isTarget ? activeClass : inactiveClass;
-          tabs[key].btn.setAttribute(
-            "aria-selected",
-            isTarget ? "true" : "false",
-          );
-          tabs[key].sec.classList.toggle("hidden", !isTarget);
-        });
+      function openBottomSheet() {
+        backdrop.classList.remove("hidden");
+        setTimeout(() => {
+          backdrop.classList.remove("opacity-0");
+          sheet.classList.remove("translate-y-full");
+        }, 10);
       }
 
-      // Selector de icono para Lugares
-      document
-        .querySelectorAll("#icon-picker-lugares .icon-opt")
-        .forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document
-              .querySelectorAll("#icon-picker-lugares .icon-opt")
-              .forEach((b) => {
-                b.className =
-                  "icon-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center hover:bg-light-surface-variant transition-colors";
-              });
-            btn.className =
-              "icon-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center transition-colors";
-            iconoLugarSeleccionado = btn.getAttribute("data-icon");
-          });
+      function closeBottomSheet() {
+        backdrop.classList.add("opacity-0");
+        sheet.classList.add("translate-y-full");
+        setTimeout(() => {
+          backdrop.classList.add("hidden");
+        }, 250);
+      }
+
+      openBtn?.addEventListener("click", openBottomSheet);
+      floatingBtn?.addEventListener("click", openBottomSheet);
+      closeBtn?.addEventListener("click", closeBottomSheet);
+      cancelBtn?.addEventListener("click", closeBottomSheet);
+      saveBtn?.addEventListener("click", () => {
+        alert("¡Movimiento registrado con éxito!");
+        closeBottomSheet();
+      });
+
+      backdrop?.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeBottomSheet();
+      });
+
+      // Toggle Egreso / Ingreso tabs inside bottomsheet
+      const tabEgreso = document.getElementById("tab-tipo-egreso");
+      const tabIngreso = document.getElementById("tab-tipo-ingreso");
+
+      tabEgreso?.addEventListener("click", () => {
+        tabEgreso.className =
+          "py-2 rounded-full font-label text-label-md font-semibold bg-light-surface text-danger shadow-sm flex items-center justify-center gap-1.5 transition-all";
+        tabIngreso.className =
+          "py-2 rounded-full font-label text-label-md font-semibold text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1.5 transition-all";
+      });
+
+      tabIngreso?.addEventListener("click", () => {
+        tabIngreso.className =
+          "py-2 rounded-full font-label text-label-md font-semibold bg-light-surface text-success shadow-sm flex items-center justify-center gap-1.5 transition-all";
+        tabEgreso.className =
+          "py-2 rounded-full font-label text-label-md font-semibold text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center gap-1.5 transition-all";
+      });
+
+      // Navegación por Meses, Selector Mes/Año y Filtros
+      const MESES_NOMBRE = [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+      const MESES_CORTO = [
+        "Ene",
+        "Feb",
+        "Mar",
+        "Abr",
+        "May",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dic",
+      ];
+
+      const hoy = new Date(2026, 10, 19); // Noviembre 2026 (mes actual)
+      let mesSeleccionado = hoy.getMonth();
+      let anioSeleccionado = hoy.getFullYear();
+      let anioPicker = anioSeleccionado;
+      let filtroTipo = "todos";
+      let filtroLugar = "todos";
+
+      const movimientosPorMes = {
+        "2026-10": [
+          {
+            titulo: "Pago Arriendo",
+            lugar: "Casa Familia",
+            fecha: "19 Nov",
+            monto: "-$850,000",
+            sub: "Servicios fijos",
+            tipo: "egreso",
+            icon: "arrow_outward",
+          },
+          {
+            titulo: "Abono Nómina Quincenal",
+            lugar: "Cuenta Principal",
+            fecha: "15 Nov",
+            monto: "+$3,100,000",
+            sub: "Ingreso laboral",
+            tipo: "ingreso",
+            icon: "arrow_downward",
+          },
+          {
+            titulo: "Factura de Energía (Luz)",
+            lugar: "Mi Casa",
+            fecha: "08 Nov",
+            monto: "-$142,500",
+            sub: "Enel Codensa",
+            tipo: "egreso",
+            icon: "bolt",
+          },
+          {
+            titulo: "Internet y Telefonía",
+            lugar: "Apto Arrendado",
+            fecha: "04 Nov",
+            monto: "-$89,900",
+            sub: "Claro Hogar",
+            tipo: "egreso",
+            icon: "wifi",
+          },
+          {
+            titulo: "Cobro Canon Arriendo",
+            lugar: "Apto Arrendado",
+            fecha: "01 Nov",
+            monto: "+$1,450,000",
+            sub: "Ingreso arriendo",
+            tipo: "ingreso",
+            icon: "key",
+          },
+        ],
+        "2026-9": [
+          {
+            titulo: "Pago Arriendo",
+            lugar: "Casa Familia",
+            fecha: "19 Oct",
+            monto: "-$850,000",
+            sub: "Servicios fijos",
+            tipo: "egreso",
+            icon: "arrow_outward",
+          },
+          {
+            titulo: "Abono Nómina Mensual",
+            lugar: "Cuenta Principal",
+            fecha: "15 Oct",
+            monto: "+$6,200,000",
+            sub: "Ingreso laboral",
+            tipo: "ingreso",
+            icon: "arrow_downward",
+          },
+          {
+            titulo: "Factura de Agua",
+            lugar: "Mi Casa",
+            fecha: "10 Oct",
+            monto: "-$98,400",
+            sub: "Acueducto",
+            tipo: "egreso",
+            icon: "water_drop",
+          },
+          {
+            titulo: "Gas Natural",
+            lugar: "Casa Familia",
+            fecha: "05 Oct",
+            monto: "-$54,200",
+            sub: "Vanti Gas",
+            tipo: "egreso",
+            icon: "local_fire_department",
+          },
+          {
+            titulo: "Cobro Canon Arriendo",
+            lugar: "Apto Arrendado",
+            fecha: "01 Oct",
+            monto: "+$1,450,000",
+            sub: "Ingreso arriendo",
+            tipo: "ingreso",
+            icon: "key",
+          },
+        ],
+        "2026-11": [
+          {
+            titulo: "Cobro Canon Arriendo",
+            lugar: "Apto Arrendado",
+            fecha: "01 Dic",
+            monto: "+$1,450,000",
+            sub: "Ingreso arriendo",
+            tipo: "ingreso",
+            icon: "key",
+          },
+          {
+            titulo: "Internet y Telefonía",
+            lugar: "Mi Casa",
+            fecha: "03 Dic",
+            monto: "-$89,900",
+            sub: "Claro Hogar",
+            tipo: "egreso",
+            icon: "wifi",
+          },
+        ],
+      };
+
+      function cambiarMes(delta) {
+        mesSeleccionado += delta;
+        if (mesSeleccionado < 0) {
+          mesSeleccionado = 11;
+          anioSeleccionado -= 1;
+        } else if (mesSeleccionado > 11) {
+          mesSeleccionado = 0;
+          anioSeleccionado += 1;
+        }
+        anioPicker = anioSeleccionado;
+        renderMovimientos();
+        renderGridMeses();
+      }
+
+      function toggleSelectorMesAnio() {
+        const panel = document.getElementById("panel-mes-anio");
+        const btn = document.getElementById("btn-selector-mes-anio");
+        const isHidden = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+        if (isHidden) {
+          anioPicker = anioSeleccionado;
+          renderGridMeses();
+        }
+      }
+
+      function cambiarAnioSelector(delta) {
+        anioPicker += delta;
+        renderGridMeses();
+      }
+
+      function seleccionarMesEspecifico(mes) {
+        mesSeleccionado = mes;
+        anioSeleccionado = anioPicker;
+        renderMovimientos();
+        renderGridMeses();
+        toggleSelectorMesAnio();
+      }
+
+      function irAMesActual() {
+        mesSeleccionado = hoy.getMonth();
+        anioSeleccionado = hoy.getFullYear();
+        anioPicker = anioSeleccionado;
+        renderMovimientos();
+        renderGridMeses();
+        toggleSelectorMesAnio();
+      }
+
+      function renderGridMeses() {
+        const labelAnio = document.getElementById("label-anio-selector");
+        const grid = document.getElementById("grid-meses");
+        if (!grid) return;
+        labelAnio.textContent = anioPicker;
+        grid.innerHTML = MESES_CORTO.map((nombre, idx) => {
+          const isActive =
+            idx === mesSeleccionado && anioPicker === anioSeleccionado;
+          const cls = isActive
+            ? "py-2 rounded-lg font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-xs transition-all"
+            : "py-2 rounded-lg font-label text-label-sm font-medium bg-light-surface-variant text-light-on-surface hover:bg-outline/40 transition-all";
+          return `<button type="button" onclick="seleccionarMesEspecifico(${idx})" class="${cls}">${nombre}</button>`;
+        }).join("");
+      }
+
+      const filtersBackdrop = document.getElementById(
+        "filters-bottomsheet-backdrop",
+      );
+      const filtersSheet = document.getElementById("filters-bottomsheet-card");
+
+      function openFiltersSheet() {
+        filtersBackdrop.classList.remove("hidden");
+        setTimeout(() => {
+          filtersBackdrop.classList.remove("opacity-0");
+          filtersSheet.classList.remove("translate-y-full");
+        }, 10);
+      }
+
+      function closeFiltersSheet() {
+        filtersBackdrop.classList.add("opacity-0");
+        filtersSheet.classList.add("translate-y-full");
+        setTimeout(() => {
+          filtersBackdrop.classList.add("hidden");
+        }, 250);
+      }
+
+      filtersBackdrop?.addEventListener("click", (e) => {
+        if (e.target === filtersBackdrop) closeFiltersSheet();
+      });
+
+      function setFiltroTipo(tipo) {
+        filtroTipo = tipo;
+        document.querySelectorAll(".filter-tipo-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-filter-tipo") === tipo;
+          btn.className = active
+            ? "filter-tipo-btn py-2 px-3 rounded-full font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-2xs flex items-center justify-center gap-1.5"
+            : "filter-tipo-btn py-2 px-3 rounded-full font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 flex items-center justify-center gap-1.5";
+        });
+        renderMovimientos();
+      }
+
+      function setFiltroLugar(lugar) {
+        filtroLugar = lugar;
+        document.querySelectorAll(".filter-lugar-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-filter-lugar") === lugar;
+          btn.className = active
+            ? "filter-lugar-btn py-2.5 px-3 rounded-lg font-label text-label-sm font-semibold bg-light-primary-container text-light-on-primary-container border border-light-primary/40 text-center"
+            : "filter-lugar-btn py-2.5 px-3 rounded-lg font-label text-label-sm font-medium bg-light-surface-variant border border-outline/60 text-light-on-surface hover:bg-outline/30 text-center";
+        });
+        renderMovimientos();
+      }
+
+      function limpiarFiltros() {
+        setFiltroTipo("todos");
+        setFiltroLugar("todos");
+      }
+
+      function renderMovimientos() {
+        const labelMes = document.getElementById("label-mes-actual");
+        const lista = document.getElementById("movimientos-lista");
+        const contador = document.getElementById("contador-movimientos");
+        const btnLimpiar = document.getElementById("btn-limpiar-filtros");
+        const badgeFiltros = document.getElementById("badge-filtros-activos");
+
+        labelMes.textContent = `${MESES_NOMBRE[mesSeleccionado]} ${anioSeleccionado}`;
+
+        const activeCount =
+          (filtroTipo !== "todos" ? 1 : 0) + (filtroLugar !== "todos" ? 1 : 0);
+        btnLimpiar.classList.toggle("hidden", activeCount === 0);
+        if (badgeFiltros) {
+          badgeFiltros.textContent = activeCount;
+          badgeFiltros.classList.toggle("hidden", activeCount === 0);
+        }
+
+        const key = `${anioSeleccionado}-${mesSeleccionado}`;
+        const base = movimientosPorMes[key] || [];
+        const filtrados = base.filter((m) => {
+          const matchTipo = filtroTipo === "todos" || m.tipo === filtroTipo;
+          const matchLugar = filtroLugar === "todos" || m.lugar === filtroLugar;
+          return matchTipo && matchLugar;
         });
 
-      // Selector de icono para Servicios
-      document
-        .querySelectorAll("#icon-picker-servicios .icon-srv-opt")
-        .forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document
-              .querySelectorAll("#icon-picker-servicios .icon-srv-opt")
-              .forEach((b) => {
-                b.className =
-                  "icon-srv-opt p-2 rounded-md border border-outline bg-light-surface text-light-secondary flex items-center justify-center transition-colors";
-              });
-            btn.className =
-              "icon-srv-opt p-2 rounded-md border border-light-primary bg-light-primary/10 text-light-primary flex items-center justify-center transition-colors";
-            iconoServicioSeleccionado = btn.getAttribute("data-icon");
-          });
-        });
+        contador.textContent = filtrados.length;
 
-      // Agregar nuevo lugar dinámicamente
-      function agregarLugar() {
-        const input = document.getElementById("input-nuevo-lugar");
-        const nombre = input.value.trim();
-        if (!nombre) {
-          alert("Por favor ingresa un nombre para el nuevo lugar.");
+        if (filtrados.length === 0) {
+          lista.innerHTML = `
+          <div class="bg-light-surface p-6 rounded-xl border border-outline/40 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant">event_busy</span>
+            <p class="font-headline text-body-md font-semibold text-light-on-surface">Sin movimientos en este período</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Prueba cambiando el mes o ajustando los filtros activos.</p>
+          </div>
+        `;
           return;
         }
 
-        const lista = document.getElementById("lista-lugares");
-        const item = document.createElement("div");
-        item.className =
-          "lugar-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all";
-        item.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0">
-            <span class="material-symbols-outlined text-[20px]">${iconoLugarSeleccionado}</span>
-          </div>
-          <div>
-            <h4 class="font-headline text-body-md font-semibold text-light-on-surface">${nombre}</h4>
-            <span class="font-body text-body-sm text-light-on-surface-variant">Nuevo lugar configurado</span>
-          </div>
-        </div>
-        <button
-          type="button"
-          onclick="eliminarItem(this, '${nombre}')"
-          class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-          title="Eliminar este lugar"
-        >
-          <span class="material-symbols-outlined text-[18px]">delete</span>
-        </button>
-      `;
-        lista.prepend(item);
-        input.value = "";
-        actualizarContadores();
-        alert(`¡Lugar "${nombre}" agregado con éxito!`);
-      }
-
-      // Agregar nuevo servicio dinámicamente
-      function agregarServicio() {
-        const input = document.getElementById("input-nuevo-servicio");
-        const nombre = input.value.trim();
-        if (!nombre) {
-          alert("Por favor ingresa un nombre para el nuevo servicio.");
-          return;
-        }
-
-        const lista = document.getElementById("lista-servicios-tipos");
-        const item = document.createElement("div");
-        item.className =
-          "servicio-item bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between hover:border-outline transition-all";
-        item.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary flex-shrink-0">
-            <span class="material-symbols-outlined text-[20px]">${iconoServicioSeleccionado}</span>
-          </div>
-          <div>
-            <h4 class="font-headline text-body-md font-semibold text-light-on-surface">${nombre}</h4>
-            <span class="font-body text-body-sm text-light-on-surface-variant">Categoría personalizada</span>
-          </div>
-        </div>
-        <button
-          type="button"
-          onclick="eliminarItem(this, '${nombre}')"
-          class="w-8 h-8 rounded-full bg-light-surface-variant hover:bg-danger/10 text-light-on-surface-variant hover:text-danger flex items-center justify-center transition-colors"
-          title="Eliminar este tipo de servicio"
-        >
-          <span class="material-symbols-outlined text-[18px]">delete</span>
-        </button>
-      `;
-        lista.prepend(item);
-        input.value = "";
-        actualizarContadores();
-        alert(`¡Tipo de servicio "${nombre}" agregado con éxito!`);
-      }
-
-      // Eliminar elemento de la lista con confirmación
-      function eliminarItem(btn, nombre) {
-        if (
-          confirm(
-            `¿Estás seguro de que deseas eliminar "${nombre}"? Esta opción ya no aparecerá en el formulario de facturas.`,
-          )
-        ) {
-          const item = btn.closest(".lugar-item, .servicio-item");
-          item.style.opacity = "0";
-          item.style.transform = "scale(0.95)";
-          setTimeout(() => {
-            item.remove();
-            actualizarContadores();
-          }, 180);
-        }
-      }
-
-      // Actualizar contadores
-      function actualizarContadores() {
-        const lugaresCount = document.querySelectorAll(".lugar-item").length;
-        const serviciosCount =
-          document.querySelectorAll(".servicio-item").length;
-
-        const badgeL = document.getElementById("contador-lugares");
-        const badgeS = document.getElementById("contador-servicios");
-
-        if (badgeL)
-          badgeL.textContent = `${lugaresCount} activo${lugaresCount === 1 ? "" : "s"}`;
-        if (badgeS)
-          badgeS.textContent = `${serviciosCount} activo${serviciosCount === 1 ? "" : "s"}`;
-      }
-
-      // Gestión de contraseña y archivo SQLite
-      let passwordMode = "modificar";
-      let hasPassword = true;
-
-      function abrirFormPassword(mode) {
-        passwordMode = mode;
-        const panel = document.getElementById("password-form-panel");
-        const title = document.getElementById("password-form-title");
-        const fieldCurrent = document.getElementById("field-current-pass");
-        const fieldNew = document.getElementById("field-new-pass");
-        const btnConfirm = document.getElementById("btn-confirm-pass");
-
-        document.getElementById("input-current-pass").value = "";
-        document.getElementById("input-new-pass").value = "";
-
-        if (mode === "agregar") {
-          title.textContent = "Agregar contraseña de cifrado";
-          fieldCurrent.classList.add("hidden");
-          fieldNew.classList.remove("hidden");
-          btnConfirm.textContent = "Activar cifrado";
-          btnConfirm.className =
-            "flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 transition-all";
-        } else if (mode === "modificar") {
-          title.textContent = "Modificar contraseña actual";
-          fieldCurrent.classList.remove("hidden");
-          fieldNew.classList.remove("hidden");
-          btnConfirm.textContent = "Actualizar";
-          btnConfirm.className =
-            "flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 transition-all";
-        } else {
-          title.textContent = "Quitar contraseña de cifrado";
-          fieldCurrent.classList.remove("hidden");
-          fieldNew.classList.add("hidden");
-          btnConfirm.textContent = "Quitar clave";
-          btnConfirm.className =
-            "flex-1 py-2 rounded-full bg-danger text-white font-label text-label-md font-semibold hover:opacity-90 transition-all";
-        }
-        panel.classList.remove("hidden");
-      }
-
-      function cerrarFormPassword() {
-        document.getElementById("password-form-panel").classList.add("hidden");
-      }
-
-      function actualizarEstadoCifradoUI() {
-        const lockBadge = document.getElementById("db-lock-badge");
-        const lockIcon = document.getElementById("db-lock-icon");
-        const statusPill = document.getElementById("db-status-pill");
-        const stateLabel = document.getElementById("password-state-label");
-        const activeBox = document.getElementById("password-active-box");
-        const actionsActive = document.getElementById(
-          "password-actions-active",
-        );
-        const actionsEmpty = document.getElementById("password-actions-empty");
-
-        if (hasPassword) {
-          lockBadge.className =
-            "absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-success text-white flex items-center justify-center border-2 border-light-surface";
-          lockIcon.textContent = "lock";
-          statusPill.className =
-            "px-2.5 py-1 rounded-full bg-success/10 text-success font-label text-[11px] font-semibold whitespace-nowrap";
-          statusPill.textContent = "Cifrado AES-256";
-          stateLabel.className =
-            "font-label text-label-sm font-semibold text-success";
-          stateLabel.textContent = "Activa";
-          activeBox.classList.remove("hidden");
-          actionsActive.classList.remove("hidden");
-          actionsEmpty.classList.add("hidden");
-        } else {
-          lockBadge.className =
-            "absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-warning text-white flex items-center justify-center border-2 border-light-surface";
-          lockIcon.textContent = "lock_open";
-          statusPill.className =
-            "px-2.5 py-1 rounded-full bg-warning/10 text-warning font-label text-[11px] font-semibold whitespace-nowrap";
-          statusPill.textContent = "Sin cifrado";
-          stateLabel.className =
-            "font-label text-label-sm font-semibold text-warning";
-          stateLabel.textContent = "Sin clave";
-          activeBox.classList.add("hidden");
-          actionsActive.classList.add("hidden");
-          actionsEmpty.classList.remove("hidden");
-        }
-      }
-
-      function guardarCambioPassword() {
-        const currentPass = document
-          .getElementById("input-current-pass")
-          .value.trim();
-        const newPass = document.getElementById("input-new-pass").value.trim();
-
-        if (passwordMode === "agregar") {
-          if (newPass.length < 6) {
-            alert("Ingresa una contraseña de al menos 6 caracteres.");
-            return;
-          }
-          hasPassword = true;
-          actualizarEstadoCifradoUI();
-          cerrarFormPassword();
-          alert(
-            "Contraseña de cifrado agregada. Tu archivo SQLite ahora está protegido.",
-          );
-        } else if (passwordMode === "modificar") {
-          if (!currentPass || newPass.length < 6) {
-            alert(
-              "Completa tu contraseña actual y una nueva contraseña de al menos 6 caracteres.",
-            );
-            return;
-          }
-          cerrarFormPassword();
-          alert("Contraseña de cifrado actualizada correctamente.");
-        } else {
-          if (!currentPass) {
-            alert("Ingresa tu contraseña actual para confirmar.");
-            return;
-          }
-          hasPassword = false;
-          actualizarEstadoCifradoUI();
-          cerrarFormPassword();
-          alert("Contraseña eliminada. El archivo SQLite quedó sin cifrado.");
-        }
-      }
-
-      function eliminarBaseDatos() {
-        if (
-          confirm(
-            '¿Eliminar permanentemente "finanzapp_vault.sqlite"? Se borrarán todos tus movimientos, servicios y lugares locales.',
-          )
-        ) {
-          alert("Archivo SQLite local eliminado.");
-        }
+        lista.innerHTML = filtrados
+          .map((m) => {
+            const isIngreso = m.tipo === "ingreso";
+            const iconBg = isIngreso
+              ? "bg-success/10 text-success"
+              : "bg-danger/10 text-danger";
+            const amountColor = isIngreso
+              ? "text-success"
+              : "text-light-primary";
+            return `
+          <article class="bg-light-surface p-3.5 rounded-lg flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-outline transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full ${iconBg} flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-[20px]">${m.icon}</span>
+              </div>
+              <div>
+                <h4 class="font-headline text-body-md font-semibold text-light-on-surface leading-tight">${m.titulo}</h4>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-light-surface-variant text-light-secondary font-label text-[10px]">${m.lugar}</span>
+                  <span class="text-body-sm text-light-on-surface-variant font-body">• ${m.fecha}</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-headline text-body-md font-bold ${amountColor} tabular-nums block">${m.monto}</span>
+              <span class="text-body-sm text-light-on-surface-variant font-body">${m.sub}</span>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
       }
     </script>
   </body>

@@ -40,14 +40,14 @@ test('registers an expense as the newest movement and updates the balance', asyn
   if (!recent.isOk) throw recent.error;
   const [latest] = recent.data;
   expect(latest.concept).toBe('Arriendo octubre');
-  expect(latest.signedAmount.format({ signed: true })).toBe('-$1,200,000');
+  expect(latest.signedAmount.format({ signed: true })).toBe('-$1.200.000');
   expect(latest.group).toBe('Mi Casa');
 
   const balance = await ledger.balance();
   if (!balance.isOk) throw balance.error;
-  expect(balance.data.total.format()).toBe('$3,650,200');
-  expect(balance.data.monthlyExpense.format()).toBe('$2,549,800');
-  expect(balance.data.monthlyIncome.format()).toBe('$6,200,000');
+  expect(balance.data.total.format()).toBe('$3.650.200');
+  expect(balance.data.monthlyExpense.format()).toBe('$2.549.800');
+  expect(balance.data.monthlyIncome.format()).toBe('$6.200.000');
 });
 
 test('registers an income', async () => {
@@ -61,8 +61,8 @@ test('registers an income', async () => {
 
   const balance = await ledger.balance();
   if (!balance.isOk) throw balance.error;
-  expect(balance.data.total.format()).toBe('$5,350,200');
-  expect(balance.data.monthlyIncome.format()).toBe('$6,700,000');
+  expect(balance.data.total.format()).toBe('$5.350.200');
+  expect(balance.data.monthlyIncome.format()).toBe('$6.700.000');
 });
 
 test('fails, without throwing, a registration with missing data', async () => {

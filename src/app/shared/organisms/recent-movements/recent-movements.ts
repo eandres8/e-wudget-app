@@ -1,5 +1,6 @@
 import { Component, input, output } from "@angular/core";
 import { Pressable, Text, View } from "@ng-native/components";
+
 import { MovementItem } from "@src/app/shared/molecules/movement-item/movement-item.ts";
 
 export interface MovementRow {
