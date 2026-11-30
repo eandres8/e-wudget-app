@@ -1,0 +1,32 @@
+<view class="rounded-xl border border-card-border bg-surface p-5 shadow-card">
+  <view class="mb-1.5 flex-row items-center justify-between">
+    <text class="font-body text-body-sm text-on-surface-variant"
+      >Saldo total pendiente</text
+    >
+    <view
+      class="rounded-full border border-outline/50 bg-surface-variant px-2.5 py-0.5"
+    >
+      <text class="font-body-semibold text-label-sm text-on-surface"
+        >{{ activeLabel() }}</text
+      >
+    </view>
+  </view>
+  <text class="font-display text-display-lg-mobile text-primary"
+    >{{ pending() }}</text
+  >
+
+  <view class="mt-4 flex-row gap-3 border-t border-card-border pt-3.5">
+    <stat-item
+      class="flex-1"
+      icon="calendar_month"
+      label="Cuota mensual total"
+      [value]="installment()"
+    />
+    <stat-item
+      class="flex-1"
+      icon="account_balance"
+      label="Entidades"
+      [value]="entitiesLabel()"
+    />
+  </view>
+</view>

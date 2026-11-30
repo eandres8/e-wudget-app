@@ -6,6 +6,9 @@
 >
   <icon [name]="icon()" [size]="20" />
   @if (dot()) {
-    <view class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-danger" />
+    <view
+      accessibilityLabel="Sin leer"
+      class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-danger"
+    />
   }
 </pressable>

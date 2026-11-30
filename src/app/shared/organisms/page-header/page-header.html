@@ -1,0 +1,18 @@
+<view class="flex-row items-center justify-between">
+  <view class="w-10 items-start">
+    <icon-badge icon="account_circle" [diameter]="36" [iconSize]="18" />
+  </view>
+  <text
+    accessibilityRole="header"
+    class="font-display-semibold text-headline-sm text-on-surface"
+    >{{ title() }}</text
+  >
+  <view class="w-10 items-end">
+    <icon-button
+      icon="notifications"
+      label="Notificaciones"
+      [dot]="hasNotifications()"
+      (press)="notificationsPress.emit()"
+    />
+  </view>
+</view>

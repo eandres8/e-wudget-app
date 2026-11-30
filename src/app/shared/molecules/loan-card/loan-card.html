@@ -1,0 +1,43 @@
+<view
+  class="gap-3 rounded-xl border border-outline/40 bg-surface p-4 shadow-sm"
+>
+  <view class="flex-row items-start justify-between">
+    <view class="flex-1 flex-row items-center gap-3">
+      <icon-badge icon="account_balance" tone="primary" [diameter]="44" />
+      <view class="flex-1">
+        <text
+          class="font-display-semibold text-headline-sm text-on-surface"
+          numberOfLines="1"
+          >{{ bank() }}</text
+        >
+        @if (label()) {
+        <text
+          class="font-body text-body-sm text-on-surface-variant"
+          numberOfLines="1"
+          >{{ label() }}</text
+        >
+        }
+      </view>
+    </view>
+    <status-badge [label]="badge().label" [tone]="badge().tone" />
+  </view>
+
+  <view class="flex-row justify-between border-t border-outline/40 pt-2.5">
+    <view>
+      <text class="font-body text-label-sm text-on-surface-variant"
+        >Valor pendiente</text
+      >
+      <text class="font-display-semibold text-body-lg text-primary"
+        >{{ pending() }}</text
+      >
+    </view>
+    <view class="items-end">
+      <text class="font-body text-label-sm text-on-surface-variant"
+        >Cuota mensual</text
+      >
+      <text class="font-display-semibold text-body-lg text-on-surface"
+        >{{ installment() }}</text
+      >
+    </view>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<view class="gap-4">
+  <form-field label="Banco o entidad">
+    <text-field
+      label="Banco o entidad"
+      variant="background"
+      placeholder="Ej. Bancolombia, Davivienda, BBVA..."
+      [(value)]="bank"
+    />
+  </form-field>
+
+  <form-field label="Label" hint="Opcional. Ej. Crédito vehículo">
+    <text-field
+      label="Label"
+      variant="background"
+      placeholder="Ej. Crédito vehículo"
+      [(value)]="label"
+    />
+  </form-field>
+
+  <form-field label="Valor pendiente">
+    <amount-field label="Valor pendiente" [(value)]="pending" />
+  </form-field>
+
+  <form-field label="Valor de la cuota mensual">
+    <amount-field label="Valor de la cuota mensual" [(value)]="installment" />
+  </form-field>
+
+  @if (error()) {
+  <text class="text-body-sm text-danger" accessibilityRole="alert"
+    >{{ error() }}</text
+  >
+  }
+
+  <view class="gap-1 pt-1">
+    <button
+      label="Guardar Préstamo"
+      icon="check_circle"
+      elevated
+      (press)="submitted.emit()"
+    ></button>
+    <button
+      label="Cancelar"
+      variant="ghost"
+      (press)="cancelled.emit()"
+    ></button>
+  </view>
+</view>

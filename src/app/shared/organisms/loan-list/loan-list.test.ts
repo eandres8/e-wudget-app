@@ -1,0 +1,39 @@
+import { expect, test, vi } from 'vitest';
+import { render, screen, userEvent } from '@ng-native/testing';
+import { LoanList, LoanRow } from '@src/app/shared/organisms/loan-list/loan-list.ts';
+
+const rows: readonly LoanRow[] = [
+  { id: 'a', bank: 'Bancolombia', label: 'Libre inversión', pending: '$14.200.000', installment: '$620.000', status: 'current' },
+  { id: 'b', bank: 'Davivienda', label: '', pending: '$7.850.000', installment: '$340.000', status: 'pending' },
+  { id: 'c', bank: 'Banco de Bogotá', label: 'Personal', pending: '$2.600.000', installment: '$160.000', status: 'overdue' },
+];
+
+test('draws the heading and one card per loan', async () => {
+  await render(LoanList, { inputs: { rows } });
+
+  expect(screen.getByText('Préstamos a mi nombre')).toBeTruthy();
+  expect(screen.getByText('Bancolombia')).toBeTruthy();
+  expect(screen.getByText('Davivienda')).toBeTruthy();
+  expect(screen.getByText('Banco de Bogotá')).toBeTruthy();
+  expect(screen.getByText('Al día')).toBeTruthy();
+  expect(screen.getByText('Pendiente')).toBeTruthy();
+  expect(screen.getByText('En mora')).toBeTruthy();
+});
+
+test('emits add from the "Nuevo" action', async () => {
+  const add = vi.fn();
+  await render(LoanList, { inputs: { rows }, on: { add } });
+
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Nuevo' }));
+
+  expect(add).toHaveBeenCalledTimes(1);
+});
+
+test('emits add from the banner at the foot', async () => {
+  const add = vi.fn();
+  await render(LoanList, { inputs: { rows }, on: { add } });
+
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Registrar nuevo préstamo' }));
+
+  expect(add).toHaveBeenCalledTimes(1);
+});

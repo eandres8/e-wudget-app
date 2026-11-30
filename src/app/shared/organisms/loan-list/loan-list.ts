@@ -1,0 +1,33 @@
+import { Component, input, output } from '@angular/core';
+import { Pressable, Text, View } from '@ng-native/components';
+import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
+import { AddLoanBanner } from '@src/app/shared/molecules/add-loan-banner/add-loan-banner.ts';
+import { LoanCard, LoanStatus } from '@src/app/shared/molecules/loan-card/loan-card.ts';
+
+/** A loan as the list draws it: figures already formatted, the label empty when there is none. */
+export interface LoanRow {
+  readonly id: string;
+  readonly bank: string;
+  readonly label: string;
+  readonly pending: string;
+  readonly installment: string;
+  readonly status: LoanStatus;
+}
+
+/**
+ * LoanList - the heading "Préstamos a mi nombre" with its "Nuevo" action, one card per loan and
+ * the dashed shortcut to register another.
+ *
+ * @level Organism
+ * @composition LoanCard, AddLoanBanner, Icon
+ * @example <loan-list [rows]="rows()" (add)="form.open()" />
+ */
+@Component({
+  selector: 'loan-list',
+  imports: [AddLoanBanner, Icon, LoanCard, Pressable, Text, View],
+  templateUrl: './loan-list.html',
+})
+export class LoanList {
+  readonly rows = input.required<readonly LoanRow[]>();
+  readonly add = output<void>();
+}

@@ -118,3 +118,23 @@ test('the bottom bar moves between the dashboard and settings', async () => {
   await user.press(screen.getByRole('tab', { name: 'Inicio' }));
   await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
 });
+
+test('the bottom bar reaches the loans view and marks its tab', async () => {
+  const done = new MockSetupRepository();
+  await done.complete({ groups: [], services: [] } as never);
+  await render(App, {
+    providers: [provideCoreMocks(), router(), { provide: SetupRepository, useValue: done }],
+  });
+  await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
+  const user = userEvent.setup();
+
+  await user.press(screen.getByRole('tab', { name: 'Préstamos' }));
+
+  await waitFor(() => expect(screen.getByRole('header', { name: 'Mis Préstamos' })).toBeTruthy());
+  expect(screen.getByRole('tab', { name: 'Préstamos', selected: true })).toBeTruthy();
+  expect(screen.getByRole('tab', { name: 'Inicio', selected: false })).toBeTruthy();
+  expect(screen.queryByText('Andrés Gómez')).toBeNull();
+
+  await user.press(screen.getByRole('tab', { name: 'Inicio' }));
+  await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
+});

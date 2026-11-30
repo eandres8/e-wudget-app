@@ -18,6 +18,31 @@ test("draws one tab per destination and marks the active one", async () => {
   ).toBeTruthy();
 });
 
+test("orders the tabs Inicio, Préstamos, Ajustes", () => {
+  expect(NAV_ITEMS.map((item) => item.label)).toEqual([
+    "Inicio",
+    "Préstamos",
+    "Ajustes",
+  ]);
+  expect(NAV_ITEMS[1]).toMatchObject({
+    path: "/prestamos",
+    icon: "account_balance",
+  });
+});
+
+test("marks Préstamos as the active tab and no other", async () => {
+  await render(BottomNav, {
+    inputs: { items: NAV_ITEMS, activePath: "/prestamos" },
+  });
+
+  expect(
+    screen.getByRole("tab", { name: "Préstamos", selected: true }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("tab", { name: "Inicio", selected: false }),
+  ).toBeTruthy();
+});
+
 test("emits the path of the pressed tab", async () => {
   const select = vi.fn();
   await render(BottomNav, {

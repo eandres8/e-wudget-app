@@ -1,0 +1,27 @@
+<dashboard-template>
+  <page-header title="Mis Préstamos" [hasNotifications]="true" />
+  <loan-summary
+    [pending]="vm.pendingTotal()"
+    [installment]="vm.installmentTotal()"
+    [activeLabel]="vm.activeLabel()"
+    [entitiesLabel]="vm.entitiesLabel()"
+  />
+  <loan-list [rows]="vm.rows()" (add)="form.open()" />
+</dashboard-template>
+
+<bottom-sheet
+  [eyebrow]="form.eyebrow"
+  [title]="form.title"
+  [visible]="form.visible()"
+  (closed)="form.close()"
+>
+  <loan-form
+    [error]="form.error()"
+    [(bank)]="form.bank"
+    [(label)]="form.label"
+    [(pending)]="form.pending"
+    [(installment)]="form.installment"
+    (submitted)="form.submit()"
+    (cancelled)="form.close()"
+  />
+</bottom-sheet>

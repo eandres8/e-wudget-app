@@ -14,6 +14,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'prestamos',
+        loadComponent: () =>
+          import('@src/app/ui/loans/view/loans-page/loans.page.ts').then((m) => m.LoansPage),
+      },
+      {
         path: 'ajustes',
         loadComponent: () =>
           import('@src/app/ui/settings/view/settings-page/settings.page.ts').then(
