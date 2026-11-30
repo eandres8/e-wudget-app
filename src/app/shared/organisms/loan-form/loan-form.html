@@ -33,7 +33,7 @@
 
   <view class="gap-1 pt-1">
     <button
-      label="Guardar Préstamo"
+      [label]="submitLabel()"
       icon="check_circle"
       elevated
       (press)="submitted.emit()"

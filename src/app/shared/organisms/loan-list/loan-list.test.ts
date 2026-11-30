@@ -37,3 +37,21 @@ test('emits add from the banner at the foot', async () => {
 
   expect(add).toHaveBeenCalledTimes(1);
 });
+
+test('announces each card as a button named after its bank', async () => {
+  await render(LoanList, { inputs: { rows } });
+
+  for (const bank of ['Bancolombia', 'Davivienda', 'Banco de Bogotá']) {
+    expect(screen.getByRole('button', { name: bank })).toBeTruthy();
+  }
+});
+
+test('emits open with the id of the pressed card', async () => {
+  const open = vi.fn();
+  await render(LoanList, { inputs: { rows }, on: { open } });
+
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Davivienda' }));
+
+  expect(open).toHaveBeenCalledTimes(1);
+  expect(open).toHaveBeenCalledWith('b');
+});

@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle de Préstamo — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-10 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Contextual Push Header -->
+      <div
+        class="px-6 py-2 flex items-center justify-between border-b border-outline/30 pb-3 bg-light-background/90 backdrop-blur-sm sticky top-0 z-20"
+      >
+        <a
+          href="../prestamos/Prestamos.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver a préstamos"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <h1
+          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
+          data-design-text-token="headline-sm"
+        >
+          Detalle del Préstamo
+        </h1>
+        <button
+          type="button"
+          onclick="openEditSheet()"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Editar préstamo"
+          title="Editar préstamo"
+        >
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-3 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Tarjeta de Información del Préstamo -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-outline/50 flex flex-col gap-4"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0 shadow-sm"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >account_balance</span
+                >
+              </div>
+              <div>
+                <h2
+                  id="detail-banco"
+                  class="font-headline text-headline-md font-bold text-light-on-surface leading-tight"
+                >
+                  Bancolombia
+                </h2>
+                <span
+                  id="detail-desc"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Crédito de libre inversión</span
+                >
+              </div>
+            </div>
+            <span
+              class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 font-label text-[11px] font-semibold whitespace-nowrap"
+            >
+              Al día
+            </span>
+          </div>
+
+          <!-- Valores principales -->
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-outline/40">
+            <div class="min-w-0">
+              <span
+                class="text-label-sm text-light-on-surface-variant font-label block"
+                >Valor pendiente</span
+              >
+              <span
+                id="detail-pendiente"
+                class="font-headline text-[20px] leading-tight font-bold text-light-primary tabular-nums block"
+                >$14,200,000</span
+              >
+            </div>
+            <div class="text-right min-w-0">
+              <span
+                class="text-label-sm text-light-on-surface-variant font-label block"
+                >Cuota mensual</span
+              >
+              <span
+                id="detail-cuota"
+                class="font-headline text-[20px] leading-tight font-bold text-light-on-surface tabular-nums block"
+                >$620,000</span
+              >
+            </div>
+          </div>
+
+          <!-- Opciones: Editar y Eliminar -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-outline/40">
+            <button
+              type="button"
+              onclick="openEditSheet()"
+              class="py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+              <span>Editar</span>
+            </button>
+            <button
+              type="button"
+              onclick="eliminarPrestamo()"
+              class="py-2.5 px-3 rounded-full bg-red-50 text-red-700 border border-red-200 font-label text-label-md font-semibold hover:bg-danger hover:text-white active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <span>Eliminar</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Sección: Cuota Actual Pendiente (si aplica) -->
+        <section id="section-cuota-pendiente" class="flex flex-col gap-2">
+          <div class="flex items-center justify-between px-1">
+            <span
+              class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+              >Cuota actual pendiente</span
+            >
+            <span
+              class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-label text-[11px] font-semibold"
+              >Próximo pago</span
+            >
+          </div>
+
+          <article
+            id="card-cuota-pendiente"
+            class="bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-warning/40 flex items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-warning/15 text-warning flex items-center justify-center flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >schedule</span
+                >
+              </div>
+              <div>
+                <h3
+                  id="pending-cuota-num"
+                  class="font-headline text-body-md font-bold text-light-on-surface"
+                >
+                  Cuota #13
+                </h3>
+                <span
+                  id="pending-cuota-fecha"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Vence: 05 Dic 2026</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span
+                id="pending-cuota-valor"
+                class="font-headline text-body-md font-bold text-light-primary tabular-nums"
+                >$620,000</span
+              >
+              <button
+                type="button"
+                onclick="pagarCuotaPendiente()"
+                class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all"
+              >
+                Pagar
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sección: Historial de Pagos Realizados -->
+        <section class="flex flex-col gap-2.5 pb-4">
+          <div class="flex items-center justify-between px-1">
+            <span
+              class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+              >Pagos de cuotas realizados</span
+            >
+            <span
+              id="contador-pagos"
+              class="font-label text-label-sm text-light-secondary font-medium"
+              >4 cuotas</span
+            >
+          </div>
+
+          <div id="lista-pagos" class="flex flex-col gap-2">
+            <!-- Pago 1 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-full bg-success/10 text-green-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Cuota #12
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Pagada el 05 Nov 2026</span
+                  >
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-on-surface tabular-nums block"
+                  >$620,000</span
+                >
+                <span
+                  class="font-label text-[11px] font-semibold text-green-700"
+                  >Pagada</span
+                >
+              </div>
+            </article>
+
+            <!-- Pago 2 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-full bg-success/10 text-green-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Cuota #11
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Pagada el 05 Oct 2026</span
+                  >
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-on-surface tabular-nums block"
+                  >$620,000</span
+                >
+                <span
+                  class="font-label text-[11px] font-semibold text-green-700"
+                  >Pagada</span
+                >
+              </div>
+            </article>
+
+            <!-- Pago 3 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-full bg-success/10 text-green-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Cuota #10
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Pagada el 05 Sep 2026</span
+                  >
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-on-surface tabular-nums block"
+                  >$620,000</span
+                >
+                <span
+                  class="font-label text-[11px] font-semibold text-green-700"
+                  >Pagada</span
+                >
+              </div>
+            </article>
+
+            <!-- Pago 4 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-full bg-success/10 text-green-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface"
+                  >
+                    Cuota #9
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Pagada el 05 Ago 2026</span
+                  >
+                </div>
+              </div>
+              <div class="text-right">
+                <span
+                  class="font-headline text-body-md font-bold text-light-on-surface tabular-nums block"
+                  >$620,000</span
+                >
+                <span
+                  class="font-label text-[11px] font-semibold text-green-700"
+                  >Pagada</span
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET MODAL: EDITAR PRÉSTAMO -->
+      <!-- ======================================================== -->
+      <div
+        id="edit-bottomsheet-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="edit-bottomsheet-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col"
+        >
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeEditSheet()"
+          ></div>
+
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span
+                class="text-label-sm font-label text-light-on-surface-variant"
+                >Actualizar información</span
+              >
+              <h3
+                class="font-headline text-headline-sm font-bold text-light-on-surface"
+              >
+                Editar Préstamo
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="closeEditSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center"
+              aria-label="Cerrar"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="mb-4">
+            <label
+              for="edit-banco"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1.5"
+              >Banco o entidad</label
+            >
+            <input
+              type="text"
+              id="edit-banco"
+              class="w-full bg-light-background border border-outline rounded-md px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label
+              for="edit-pendiente"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1.5"
+              >Valor pendiente</label
+            >
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 font-headline text-headline-md text-light-on-surface-variant font-bold"
+                >$</span
+              >
+              <input
+                type="number"
+                id="edit-pendiente"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md pl-10 pr-4 py-3 font-headline text-headline-md font-bold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label
+              for="edit-cuota"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1.5"
+              >Valor de la cuota mensual</label
+            >
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 font-headline text-headline-md text-light-on-surface-variant font-bold"
+                >$</span
+              >
+              <input
+                type="number"
+                id="edit-cuota"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md pl-10 pr-4 py-3 font-headline text-headline-md font-bold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="guardarEdicion()"
+            class="w-full bg-light-primary text-light-on-primary py-3.5 rounded-full font-label text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mb-2"
+          >
+            <span class="material-symbols-outlined text-[20px]">save</span>
+            <span>Guardar Cambios</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="closeEditSheet()"
+            class="w-full py-2.5 rounded-full font-label text-label-md text-light-secondary hover:text-light-on-surface text-center"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script interactivo para detalle, pagos, edición y eliminación -->
+    <script>
+      const catalog = {
+        bancolombia: {
+          banco: "Bancolombia",
+          desc: "Crédito de libre inversión",
+          pendiente: 14200000,
+          cuota: 620000,
+          cuotaPendiente: { num: 13, fecha: "05 Dic 2026" },
+          pagos: [
+            { num: 12, fecha: "05 Nov 2026", valor: 620000 },
+            { num: 11, fecha: "05 Oct 2026", valor: 620000 },
+            { num: 10, fecha: "05 Sep 2026", valor: 620000 },
+            { num: 9, fecha: "05 Ago 2026", valor: 620000 },
+          ],
+        },
+        davivienda: {
+          banco: "Davivienda",
+          desc: "Crédito vehículo",
+          pendiente: 7850000,
+          cuota: 340000,
+          cuotaPendiente: { num: 18, fecha: "12 Dic 2026" },
+          pagos: [
+            { num: 17, fecha: "12 Nov 2026", valor: 340000 },
+            { num: 16, fecha: "12 Oct 2026", valor: 340000 },
+            { num: 15, fecha: "12 Sep 2026", valor: 340000 },
+          ],
+        },
+        bogota: {
+          banco: "Banco de Bogotá",
+          desc: "Préstamo personal",
+          pendiente: 2600000,
+          cuota: 160000,
+          cuotaPendiente: { num: 8, fecha: "20 Dic 2026" },
+          pagos: [
+            { num: 7, fecha: "20 Nov 2026", valor: 160000 },
+            { num: 6, fecha: "20 Oct 2026", valor: 160000 },
+          ],
+        },
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const loanKey = params.get("id") || "bancolombia";
+      let currentLoan = catalog[loanKey] || catalog.bancolombia;
+
+      function formatCOP(val) {
+        return "$" + Number(val).toLocaleString("en-US");
+      }
+
+      function renderDetail() {
+        document.getElementById("detail-banco").textContent = currentLoan.banco;
+        document.getElementById("detail-desc").textContent = currentLoan.desc;
+        document.getElementById("detail-pendiente").textContent = formatCOP(
+          currentLoan.pendiente,
+        );
+        document.getElementById("detail-cuota").textContent = formatCOP(
+          currentLoan.cuota,
+        );
+
+        const secPendiente = document.getElementById("section-cuota-pendiente");
+        if (currentLoan.cuotaPendiente && currentLoan.pendiente > 0) {
+          secPendiente.classList.remove("hidden");
+          document.getElementById("pending-cuota-num").textContent =
+            `Cuota #${currentLoan.cuotaPendiente.num}`;
+          document.getElementById("pending-cuota-fecha").textContent =
+            `Vence: ${currentLoan.cuotaPendiente.fecha}`;
+          document.getElementById("pending-cuota-valor").textContent =
+            formatCOP(currentLoan.cuota);
+        } else {
+          secPendiente.classList.add("hidden");
+        }
+
+        document.getElementById("contador-pagos").textContent =
+          `${currentLoan.pagos.length} cuota${currentLoan.pagos.length === 1 ? "" : "s"}`;
+        document.getElementById("lista-pagos").innerHTML = currentLoan.pagos
+          .map(
+            (p) => `
+        <article class="bg-light-surface p-3.5 rounded-lg border border-outline/40 shadow-2xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-success/10 text-green-700 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-body-md font-semibold text-light-on-surface">Cuota #${p.num}</h4>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Pagada el ${p.fecha}</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="font-headline text-body-md font-bold text-light-on-surface tabular-nums block">${formatCOP(p.valor)}</span>
+            <span class="font-label text-[11px] font-semibold text-green-700">Pagada</span>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+      }
+
+      function pagarCuotaPendiente() {
+        if (!currentLoan.cuotaPendiente) return;
+        currentLoan.pagos.unshift({
+          num: currentLoan.cuotaPendiente.num,
+          fecha: "30 Nov 2026",
+          valor: currentLoan.cuota,
+        });
+        currentLoan.pendiente = Math.max(
+          0,
+          currentLoan.pendiente - currentLoan.cuota,
+        );
+        currentLoan.cuotaPendiente = null;
+        renderDetail();
+        alert("¡Pago de cuota registrado con éxito!");
+      }
+
+      const editBackdrop = document.getElementById("edit-bottomsheet-backdrop");
+      const editSheet = document.getElementById("edit-bottomsheet-card");
+
+      function openEditSheet() {
+        document.getElementById("edit-banco").value = currentLoan.banco;
+        document.getElementById("edit-pendiente").value = currentLoan.pendiente;
+        document.getElementById("edit-cuota").value = currentLoan.cuota;
+        editBackdrop.classList.remove("hidden");
+        setTimeout(() => {
+          editBackdrop.classList.remove("opacity-0");
+          editSheet.classList.remove("translate-y-full");
+        }, 10);
+      }
+
+      function closeEditSheet() {
+        editBackdrop.classList.add("opacity-0");
+        editSheet.classList.add("translate-y-full");
+        setTimeout(() => {
+          editBackdrop.classList.add("hidden");
+        }, 250);
+      }
+
+      editBackdrop?.addEventListener("click", (e) => {
+        if (e.target === editBackdrop) closeEditSheet();
+      });
+
+      function guardarEdicion() {
+        const banco = document.getElementById("edit-banco").value.trim();
+        const pendiente = parseFloat(
+          document.getElementById("edit-pendiente").value,
+        );
+        const cuota = parseFloat(document.getElementById("edit-cuota").value);
+
+        if (
+          !banco ||
+          isNaN(pendiente) ||
+          pendiente < 0 ||
+          isNaN(cuota) ||
+          cuota <= 0
+        ) {
+          alert("Por favor verifica los valores ingresados.");
+          return;
+        }
+
+        currentLoan.banco = banco;
+        currentLoan.pendiente = pendiente;
+        currentLoan.cuota = cuota;
+        renderDetail();
+        closeEditSheet();
+      }
+
+      function eliminarPrestamo() {
+        if (
+          confirm(
+            `¿Estás seguro de que deseas eliminar el préstamo con ${currentLoan.banco}?`,
+          )
+        ) {
+          window.location.href = "../prestamos/Prestamos.html";
+        }
+      }
+
+      if (params.get("id")) {
+        renderDetail();
+      }
+    </script>
+  </body>
+</html>

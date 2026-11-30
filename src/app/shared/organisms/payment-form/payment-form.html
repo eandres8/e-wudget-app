@@ -1,0 +1,19 @@
+<view class="gap-4">
+  <view
+    class="flex-row items-center justify-between gap-3 rounded-xl border border-outline/40 bg-background p-4"
+  >
+    <view class="flex-1 flex-row items-center gap-3">
+      <icon-badge icon="schedule" tone="neutral" [diameter]="40" />
+      <view class="flex-1">
+        <text class="font-display-semibold text-body-md text-on-surface">{{ title() }}</text>
+        <text class="font-body text-body-sm text-on-surface-variant">Vence: {{ due() }}</text>
+      </view>
+    </view>
+    <text class="font-display-semibold text-headline-sm text-primary">{{ amount() }}</text>
+  </view>
+
+  <view class="gap-1 pt-1">
+    <button label="Confirmar pago" icon="check_circle" elevated (press)="confirmed.emit()"></button>
+    <button label="Cancelar" variant="ghost" (press)="cancelled.emit()"></button>
+  </view>
+</view>

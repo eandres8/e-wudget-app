@@ -1,12 +1,18 @@
 import { Injector } from '@angular/core';
-import { beforeEach, expect, test } from 'vitest';
+import { NativeNavigation } from '@ng-native/router';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { LoanFormViewModel } from '@src/app/ui/loans/viewmodel/loan-form.view-model.ts';
-import { LoansViewModel, SAMPLE_LOANS } from '@src/app/ui/loans/viewmodel/loans.view-model.ts';
+import { MOCK_LOANS } from '@src/app/ui/loans/viewmodel/loans.mock.ts';
+import { LoansViewModel } from '@src/app/ui/loans/viewmodel/loans.view-model.ts';
 
 let vm: LoansViewModel;
+let push: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
-  vm = Injector.create({ providers: [LoanFormViewModel, LoansViewModel] }).get(LoansViewModel);
+  push = vi.fn(() => Promise.resolve(true));
+  vm = Injector.create({
+    providers: [LoanFormViewModel, LoansViewModel, { provide: NativeNavigation, useValue: { push } }],
+  }).get(LoansViewModel);
 });
 
 test('adds the sample loans up into the summary card', () => {
@@ -17,7 +23,7 @@ test('adds the sample loans up into the summary card', () => {
 });
 
 test('words a single loan in the singular', () => {
-  vm.loans.set([SAMPLE_LOANS[0]]);
+  vm.loans.set([MOCK_LOANS[0]]);
 
   expect(vm.pendingTotal()).toBe('$14.200.000');
   expect(vm.installmentTotal()).toBe('$620.000');
@@ -47,4 +53,10 @@ test('a valid submit leaves the list and the totals as they were', () => {
 
   expect(vm.rows()).toHaveLength(3);
   expect(vm.pendingTotal()).toBe('$24.650.000');
+});
+
+test('opening a loan pushes its detail', () => {
+  vm.open('davivienda');
+
+  expect(push).toHaveBeenCalledWith(['/loan', 'davivienda']);
 });

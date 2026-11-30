@@ -30,4 +30,6 @@ export interface LoanRow {
 export class LoanList {
   readonly rows = input.required<readonly LoanRow[]>();
   readonly add = output<void>();
+  /** The id of the loan whose card was pressed. */
+  readonly open = output<string>();
 }

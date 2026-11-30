@@ -1,0 +1,96 @@
+<detail-template>
+  <detail-header
+    title="Detalle del Préstamo"
+    [editable]="!!vm.loan()"
+    (back)="vm.back()"
+    (edit)="vm.openEdit()"
+  />
+
+  @if (vm.loan(); as loan) {
+  <loan-detail-card
+    [bank]="loan.bank"
+    [label]="loan.label"
+    [pending]="vm.pending()"
+    [installment]="vm.installment()"
+    [status]="loan.status"
+    (edit)="vm.openEdit()"
+    (remove)="vm.openRemove()"
+  />
+
+  @if (vm.nextInstallment(); as next) {
+  <view class="gap-2">
+    <view class="flex-row items-center justify-between px-1">
+      <text
+        class="font-body-semibold text-label-sm uppercase tracking-wider text-on-surface-variant"
+        >Cuota actual pendiente</text
+      >
+      <text class="font-body-semibold text-label-sm text-warning">Próximo pago</text>
+    </view>
+    <pending-installment
+      [title]="next.title"
+      [due]="next.due"
+      [amount]="next.amount"
+      (pay)="vm.openPayment()"
+    />
+  </view>
+  }
+
+  <payment-history [payments]="vm.payments()" />
+  } @else {
+  <view class="items-center gap-3 py-section">
+    <icon-badge icon="search_off" tone="neutral" [diameter]="56" [iconSize]="26" />
+    <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
+      >Préstamo no encontrado</text
+    >
+    <text class="text-center font-body text-body-md text-on-surface-variant"
+      >Este préstamo no existe o ya no está disponible.</text
+    >
+    <view class="w-full pt-2">
+      <button label="Volver a préstamos" (press)="vm.back()"></button>
+    </view>
+  </view>
+  }
+</detail-template>
+
+<bottom-sheet
+  [eyebrow]="form.eyebrow()"
+  [title]="form.title()"
+  [visible]="form.visible()"
+  (closed)="form.close()"
+>
+  <loan-form
+    [error]="form.error()"
+    [submitLabel]="form.submitLabel()"
+    [(bank)]="form.bank"
+    [(label)]="form.label"
+    [(pending)]="form.pending"
+    [(installment)]="form.installment"
+    (submitted)="form.submit()"
+    (cancelled)="form.close()"
+  />
+</bottom-sheet>
+
+<bottom-sheet
+  eyebrow="Cuota actual"
+  title="Pagar Cuota"
+  [visible]="vm.paying()"
+  (closed)="vm.closePayment()"
+>
+  @if (vm.nextInstallment(); as next) {
+  <payment-form
+    [title]="next.title"
+    [due]="next.due"
+    [amount]="next.amount"
+    (confirmed)="vm.confirmPayment()"
+    (cancelled)="vm.closePayment()"
+  />
+  }
+</bottom-sheet>
+
+<confirm-dialog
+  title="Eliminar préstamo"
+  [message]="vm.removeMessage()"
+  [visible]="vm.removing()"
+  (confirmed)="vm.confirmRemove()"
+  (cancelled)="vm.closeRemove()"
+/>

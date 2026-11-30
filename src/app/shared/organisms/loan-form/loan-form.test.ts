@@ -37,3 +37,10 @@ test('emits submitted and cancelled from its buttons', async () => {
   expect(submitted).toHaveBeenCalledTimes(1);
   expect(cancelled).toHaveBeenCalledTimes(1);
 });
+
+test('names the main action after `submitLabel`', async () => {
+  await render(LoanForm, { inputs: { submitLabel: 'Guardar Cambios' } });
+
+  expect(screen.getByRole('button', { name: 'Guardar Cambios' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Guardar Préstamo' })).toBeNull();
+});

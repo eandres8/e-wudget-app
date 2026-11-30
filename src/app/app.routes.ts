@@ -1,6 +1,15 @@
 import type { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  // Pushed over the tabs, not inside them, so the bottom bar is not drawn. Also what the
+  // deep link `ewudgetapp://loan/<id>` resolves to.
+  {
+    path: 'loan/:id',
+    loadComponent: () =>
+      import('@src/app/ui/loans/view/loan-detail-page/loan-detail.page.ts').then(
+        (m) => m.LoanDetailPage,
+      ),
+  },
   {
     path: '',
     loadComponent: () =>

@@ -6,17 +6,18 @@
     [activeLabel]="vm.activeLabel()"
     [entitiesLabel]="vm.entitiesLabel()"
   />
-  <loan-list [rows]="vm.rows()" (add)="form.open()" />
+  <loan-list [rows]="vm.rows()" (add)="form.open()" (open)="vm.open($event)" />
 </dashboard-template>
 
 <bottom-sheet
-  [eyebrow]="form.eyebrow"
-  [title]="form.title"
+  [eyebrow]="form.eyebrow()"
+  [title]="form.title()"
   [visible]="form.visible()"
   (closed)="form.close()"
 >
   <loan-form
     [error]="form.error()"
+    [submitLabel]="form.submitLabel()"
     [(bank)]="form.bank"
     [(label)]="form.label"
     [(pending)]="form.pending"

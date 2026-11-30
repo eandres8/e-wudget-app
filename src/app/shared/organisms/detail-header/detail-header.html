@@ -1,0 +1,13 @@
+<view class="flex-row items-center justify-between border-b border-outline/30 pb-3">
+  <view class="w-10 items-start">
+    <icon-button icon="arrow_back_ios_new" label="Volver" (press)="back.emit()" />
+  </view>
+  <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
+    >{{ title() }}</text
+  >
+  <view class="w-10 items-end">
+    @if (editable()) {
+    <icon-button icon="edit" label="Editar préstamo" (press)="edit.emit()" />
+    }
+  </view>
+</view>

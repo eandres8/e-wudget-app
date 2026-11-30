@@ -17,13 +17,19 @@
 
   <view class="gap-3">
     @for (row of rows(); track row.id) {
-    <loan-card
-      [bank]="row.bank"
-      [label]="row.label"
-      [pending]="row.pending"
-      [installment]="row.installment"
-      [status]="row.status"
-    />
+    <pressable
+      accessibilityRole="button"
+      [accessibilityLabel]="row.bank"
+      (press)="open.emit(row.id)"
+    >
+      <loan-card
+        [bank]="row.bank"
+        [label]="row.label"
+        [pending]="row.pending"
+        [installment]="row.installment"
+        [status]="row.status"
+      />
+    </pressable>
     }
   </view>
 

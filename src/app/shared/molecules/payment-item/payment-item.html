@@ -1,0 +1,15 @@
+<view
+  class="flex-row items-center justify-between rounded-lg border border-outline/40 bg-surface p-3.5"
+>
+  <view class="flex-1 flex-row items-center gap-3">
+    <icon-badge icon="check_circle" tone="success" [diameter]="36" [iconSize]="18" />
+    <view class="flex-1">
+      <text class="font-display-semibold text-body-md text-on-surface">{{ title() }}</text>
+      <text class="font-body text-body-sm text-on-surface-variant">Pagada el {{ date() }}</text>
+    </view>
+  </view>
+  <view class="items-end">
+    <text class="font-display-semibold text-body-md text-on-surface">{{ amount() }}</text>
+    <text class="font-body-semibold text-label-sm text-success">Pagada</text>
+  </view>
+</view>

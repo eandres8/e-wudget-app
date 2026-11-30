@@ -1,6 +1,16 @@
-import { expect, test } from 'vitest';
-import { render, screen, userEvent, waitFor } from '@ng-native/testing';
+import { NativeNavigation } from '@ng-native/router';
+import { beforeEach, expect, test, vi } from 'vitest';
+import { render as renderPage, screen, userEvent, waitFor } from '@ng-native/testing';
 import { LoansPage } from '@src/app/ui/loans/view/loans-page/loans.page.ts';
+
+let push: ReturnType<typeof vi.fn>;
+
+beforeEach(() => {
+  push = vi.fn(() => Promise.resolve(true));
+});
+
+const render = (component: typeof LoansPage) =>
+  renderPage(component, { providers: [{ provide: NativeNavigation, useValue: { push } }] });
 
 const press = (name: string) => userEvent.setup().press(screen.getByRole('button', { name }));
 
@@ -74,4 +84,13 @@ test('saving a valid loan closes the sheet and leaves the list as it was', async
   expect(screen.queryByText('BBVA')).toBeNull();
   expect(screen.getByText('$24.650.000')).toBeTruthy();
   expect(screen.getByText('3 activos')).toBeTruthy();
+});
+
+test('pressing a card opens the detail of that loan', async () => {
+  await render(LoansPage);
+
+  await press('Davivienda');
+
+  expect(push).toHaveBeenCalledTimes(1);
+  expect(push).toHaveBeenCalledWith(['/loan', 'davivienda']);
 });

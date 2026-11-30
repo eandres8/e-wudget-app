@@ -1,0 +1,34 @@
+import { Component, inject } from '@angular/core';
+import { Router, withComponentInputBinding } from '@angular/router';
+import { NativeStackOutlet, provideNativeRouter } from '@ng-native/router';
+import { expect, test } from 'vitest';
+import { render, screen } from '@ng-native/testing';
+import { routes } from '@src/app/app.routes.ts';
+
+@Component({
+  selector: 'routes-probe',
+  imports: [NativeStackOutlet],
+  template: '<native-stack-outlet />',
+})
+class Probe {
+  constructor() {
+    void inject(Router).navigateByUrl('/loan/davivienda');
+  }
+}
+
+test('loan/:id sits beside the tabs, not inside them', () => {
+  const loan = routes.find((route) => route.path === 'loan/:id');
+
+  expect(loan).toBeTruthy();
+  expect(routes.some((route) => route.children?.some((child) => child.path === 'loan/:id'))).toBe(false);
+});
+
+test('opens the detail of the id in the url, with no bottom bar', async () => {
+  await render(Probe, { providers: [provideNativeRouter(routes, withComponentInputBinding())] });
+
+  expect(await screen.findByRole('header', { name: 'Detalle del Préstamo' })).toBeTruthy();
+  expect(screen.getByText('Davivienda')).toBeTruthy();
+  expect(screen.getByText('Cuota #18')).toBeTruthy();
+  expect(screen.queryByText('Inicio')).toBeNull();
+  expect(screen.queryByText('Ajustes')).toBeNull();
+});

@@ -1,0 +1,33 @@
+<modal
+  transparent
+  animationType="fade"
+  [visible]="visible()"
+  (requestClose)="cancelled.emit()"
+>
+  @if (visible()) {
+  <safe-area-provider style="flex: 1" [reportInsets]="false">
+    <view class="flex-1 items-center justify-center bg-black/40 px-6">
+      <pressable
+        accessibilityLabel="Cerrar"
+        style="position: absolute; top: 0; right: 0; bottom: 0; left: 0"
+        (press)="cancelled.emit()"
+      />
+      <view
+        accessibilityViewIsModal
+        class="w-full gap-4 rounded-xl border border-outline/50 bg-surface p-6"
+      >
+        <view class="gap-1.5">
+          <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
+            >{{ title() }}</text
+          >
+          <text class="font-body text-body-md text-on-surface-variant">{{ message() }}</text>
+        </view>
+        <view class="gap-1">
+          <button [label]="confirmLabel()" variant="danger" elevated (press)="confirmed.emit()"></button>
+          <button [label]="cancelLabel()" variant="ghost" (press)="cancelled.emit()"></button>
+        </view>
+      </view>
+    </view>
+  </safe-area-provider>
+  }
+</modal>

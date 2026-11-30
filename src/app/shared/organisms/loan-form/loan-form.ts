@@ -20,6 +20,8 @@ import { FormField } from '@src/app/shared/molecules/form-field/form-field.ts';
 })
 export class LoanForm {
   readonly error = input('');
+  /** The main action's text: "Guardar Cambios" when editing. */
+  readonly submitLabel = input('Guardar Préstamo');
 
   readonly bank = model('');
   readonly label = model('');

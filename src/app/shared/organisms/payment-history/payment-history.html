@@ -1,0 +1,16 @@
+<view class="gap-2.5">
+  <view class="flex-row items-center justify-between px-1">
+    <text
+      class="font-body-semibold text-label-sm uppercase tracking-wider text-on-surface-variant"
+      >Pagos de cuotas realizados</text
+    >
+    <text class="font-body-medium text-label-sm text-secondary">{{ count() }}</text>
+  </view>
+  @for (payment of payments(); track payment.title) {
+  <payment-item [title]="payment.title" [date]="payment.date" [amount]="payment.amount" />
+  } @empty {
+  <text class="px-1 font-body text-body-sm text-on-surface-variant"
+    >Aún no hay pagos registrados</text
+  >
+  }
+</view>
