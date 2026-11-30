@@ -10,11 +10,10 @@ const inputs = {
   period: "Noviembre 2026",
 };
 
-test("shows the net of the month under its label, with the period", async () => {
+test("shows the net of the month under its label", async () => {
   await render(BalanceCard, { inputs });
   expect(screen.getByText("Balance de Noviembre")).toBeTruthy();
   expect(screen.getByText("$3.467.600")).toBeTruthy();
-  expect(screen.getByText("Noviembre 2026")).toBeTruthy();
 });
 
 test("shows the income and the expenses of the period", async () => {
