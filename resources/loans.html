@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Préstamos a Mi Nombre — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Top Navigation Header -->
+      <div class="px-6 py-2 flex items-center justify-between">
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <h1
+          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
+          data-design-text-token="headline-sm"
+        >
+          Mis Préstamos
+        </h1>
+        <button
+          type="button"
+          onclick="openPrestamoSheet()"
+          class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all shadow-sm"
+          aria-label="Registrar nuevo préstamo"
+          title="Registrar nuevo préstamo"
+        >
+          <span class="material-symbols-outlined text-[20px]">add</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-2 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Resumen Consolidado de Préstamos -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-outline/50 flex flex-col relative"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant"
+              data-design-text-token="body-sm"
+              >Saldo total pendiente</span
+            >
+            <span
+              id="badge-prestamos-activos"
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-on-surface font-label text-[11px] font-semibold"
+            >
+              3 activos
+            </span>
+          </div>
+
+          <h2
+            id="total-pendiente"
+            class="font-headline text-[32px] leading-tight font-bold text-light-primary tabular-nums tracking-tight"
+            data-design-text-token="display-lg-mobile"
+          >
+            $24,650,000
+          </h2>
+
+          <div
+            class="w-full grid grid-cols-2 gap-3 mt-4 pt-3.5 border-t border-outline/40"
+          >
+            <div class="flex items-center gap-2.5 text-left">
+              <div
+                class="w-8 h-8 rounded-full bg-light-surface-variant border border-outline/50 flex items-center justify-center text-light-primary flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >calendar_month</span
+                >
+              </div>
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant block font-label"
+                  >Cuota mensual total</span
+                >
+                <span
+                  id="total-cuota"
+                  class="text-body-md font-bold text-light-primary tabular-nums"
+                  >$1,120,000</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 text-left">
+              <div
+                class="w-8 h-8 rounded-full bg-light-surface-variant border border-outline/50 flex items-center justify-center text-light-primary flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >account_balance</span
+                >
+              </div>
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant block font-label"
+                  >Entidades</span
+                >
+                <span
+                  id="total-entidades"
+                  class="text-body-md font-bold text-light-primary"
+                  >3 bancos</span
+                >
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Encabezado de Lista -->
+        <div class="flex items-center justify-between px-1">
+          <span
+            class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+            >Préstamos a mi nombre</span
+          >
+          <button
+            type="button"
+            onclick="openPrestamoSheet()"
+            class="font-label text-label-sm font-semibold text-light-primary hover:underline flex items-center gap-1"
+          >
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>Nuevo</span>
+          </button>
+        </div>
+
+        <!-- Listado de Préstamos -->
+        <section id="lista-prestamos" class="flex flex-col gap-3">
+          <!-- Préstamo 1: Bancolombia -->
+          <article
+            class="prestamo-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >account_balance</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Bancolombia
+                  </h3>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Crédito de libre inversión</span
+                  >
+                </div>
+              </div>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-on-surface"
+              >
+                Al día
+              </span>
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-3 pt-2.5 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Valor pendiente</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                  >$14,200,000</span
+                >
+              </div>
+              <div class="text-right">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Cuota mensual</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-on-surface tabular-nums"
+                  >$620,000</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Préstamo 2: Davivienda -->
+          <article
+            class="prestamo-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-danger/10 text-danger flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >account_balance</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Davivienda
+                  </h3>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Crédito vehículo</span
+                  >
+                </div>
+              </div>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-on-surface"
+              >
+                Al día
+              </span>
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-3 pt-2.5 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Valor pendiente</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                  >$7,850,000</span
+                >
+              </div>
+              <div class="text-right">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Cuota mensual</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-on-surface tabular-nums"
+                  >$340,000</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Préstamo 3: Banco de Bogotá -->
+          <article
+            class="prestamo-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-info/10 text-info flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >account_balance</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug"
+                  >
+                    Banco de Bogotá
+                  </h3>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Préstamo personal</span
+                  >
+                </div>
+              </div>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-on-surface"
+              >
+                Al día
+              </span>
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-3 pt-2.5 border-t border-outline/40"
+            >
+              <div>
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Valor pendiente</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                  >$2,600,000</span
+                >
+              </div>
+              <div class="text-right">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Cuota mensual</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-on-surface tabular-nums"
+                  >$160,000</span
+                >
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Acceso rápido para agregar otro préstamo -->
+        <section class="mb-4">
+          <button
+            type="button"
+            onclick="openPrestamoSheet()"
+            class="w-full border-2 border-dashed border-outline hover:border-light-primary/60 rounded-xl p-4 flex items-center justify-center gap-2 text-light-secondary hover:text-light-primary bg-light-surface/40 hover:bg-light-surface transition-all group"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </div>
+            <span class="font-label text-label-md font-semibold"
+              >Registrar nuevo préstamo</span
+            >
+          </button>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar (Préstamos reemplaza a Inmuebles) -->
+      <nav
+        class="fixed bottom-0 w-full max-w-[390px] bg-light-surface/95 backdrop-blur-md border-t border-outline/60 px-6 py-2.5 flex items-center justify-between z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]"
+      >
+        <!-- Tab 1: Home -->
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Inicio</span>
+        </a>
+
+        <!-- Tab 2: Servicios -->
+        <a
+          href="../servicios-mensuales/ServiciosMensuales.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]"
+              >receipt_long</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Servicios</span>
+        </a>
+
+        <!-- Tab 3: Botón Acción Rápida Central (+) -->
+        <a
+          href="../bottomsheet-movimiento/BottomSheetMovimiento.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+          title="Registrar movimiento"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]"
+              >add_circle</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Registrar</span>
+        </a>
+
+        <!-- Tab 4: Préstamos (Activo) -->
+        <a
+          href="../prestamos/Prestamos.html"
+          class="flex flex-col items-center gap-1 text-light-primary"
+        >
+          <div
+            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >account_balance</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-semibold">Préstamos</span>
+        </a>
+
+        <!-- Tab 5: Ajustes -->
+        <a
+          href="../configuracion-opciones/ConfiguracionOpciones.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">settings</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Ajustes</span>
+        </a>
+      </nav>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET MODAL: REGISTRAR NUEVO PRÉSTAMO -->
+      <!-- ======================================================== -->
+      <div
+        id="prestamo-bottomsheet-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="prestamo-bottomsheet-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col"
+        >
+          <!-- Drag Handle Indicator -->
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closePrestamoSheet()"
+          ></div>
+
+          <!-- Sheet Header -->
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span
+                class="text-label-sm font-label text-light-on-surface-variant"
+                >Crédito a mi nombre</span
+              >
+              <h3
+                class="font-headline text-headline-sm font-bold text-light-on-surface"
+              >
+                Nuevo Préstamo
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="closePrestamoSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center"
+              aria-label="Cerrar"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <!-- Campo 1: Banco / Entidad -->
+          <div class="mb-4">
+            <label
+              for="input-banco"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1.5"
+              >Banco o entidad</label
+            >
+            <div class="relative flex items-center">
+              <span
+                class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5"
+                >account_balance</span
+              >
+              <input
+                type="text"
+                id="input-banco"
+                placeholder="Ej. Bancolombia, Davivienda, BBVA..."
+                class="w-full bg-light-background border border-outline rounded-md pl-10 pr-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Campo 2: Valor Pendiente -->
+          <div class="mb-4">
+            <label
+              for="input-pendiente"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1.5"
+              >Valor pendiente</label
+            >
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 font-headline text-headline-md text-light-on-surface-variant font-bold"
+                >$</span
+              >
+              <input
+                type="number"
+                id="input-pendiente"
+                placeholder="0"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md pl-10 pr-4 py-3 font-headline text-headline-md font-bold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <!-- Campo 3: Valor Cuota Mensual -->
+          <div class="mb-5">
+            <label
+              for="input-cuota"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1.5"
+              >Valor de la cuota mensual</label
+            >
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 font-headline text-headline-md text-light-on-surface-variant font-bold"
+                >$</span
+              >
+              <input
+                type="number"
+                id="input-cuota"
+                placeholder="0"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md pl-10 pr-4 py-3 font-headline text-headline-md font-bold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <!-- Botones de acción -->
+          <button
+            type="button"
+            onclick="guardarPrestamo()"
+            class="w-full bg-light-primary text-light-on-primary py-3.5 rounded-full font-label text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mb-2"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >check_circle</span
+            >
+            <span>Guardar Préstamo</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="closePrestamoSheet()"
+            class="w-full py-2.5 rounded-full font-label text-label-md text-light-secondary hover:text-light-on-surface text-center"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script interactivo para BottomSheet y listado de préstamos -->
+    <script>
+      const backdrop = document.getElementById("prestamo-bottomsheet-backdrop");
+      const sheet = document.getElementById("prestamo-bottomsheet-card");
+
+      let prestamos = [
+        { banco: "Bancolombia", pendiente: 14200000, cuota: 620000 },
+        { banco: "Davivienda", pendiente: 7850000, cuota: 340000 },
+        { banco: "Banco de Bogotá", pendiente: 2600000, cuota: 160000 },
+      ];
+
+      function formatCOP(val) {
+        return "$" + Number(val).toLocaleString("en-US");
+      }
+
+      function openPrestamoSheet() {
+        document.getElementById("input-banco").value = "";
+        document.getElementById("input-pendiente").value = "";
+        document.getElementById("input-cuota").value = "";
+        backdrop.classList.remove("hidden");
+        setTimeout(() => {
+          backdrop.classList.remove("opacity-0");
+          sheet.classList.remove("translate-y-full");
+        }, 10);
+      }
+
+      function closePrestamoSheet() {
+        backdrop.classList.add("opacity-0");
+        sheet.classList.add("translate-y-full");
+        setTimeout(() => {
+          backdrop.classList.add("hidden");
+        }, 250);
+      }
+
+      backdrop?.addEventListener("click", (e) => {
+        if (e.target === backdrop) closePrestamoSheet();
+      });
+
+      function guardarPrestamo() {
+        const banco = document.getElementById("input-banco").value.trim();
+        const pendiente = parseFloat(
+          document.getElementById("input-pendiente").value,
+        );
+        const cuota = parseFloat(document.getElementById("input-cuota").value);
+
+        if (
+          !banco ||
+          isNaN(pendiente) ||
+          pendiente <= 0 ||
+          isNaN(cuota) ||
+          cuota <= 0
+        ) {
+          alert(
+            "Por favor completa el banco, el valor pendiente y la cuota mensual.",
+          );
+          return;
+        }
+
+        prestamos.unshift({ banco, pendiente, cuota });
+        renderPrestamos();
+        closePrestamoSheet();
+      }
+
+      function renderPrestamos() {
+        const lista = document.getElementById("lista-prestamos");
+        const totalPendiente = prestamos.reduce(
+          (sum, p) => sum + p.pendiente,
+          0,
+        );
+        const totalCuota = prestamos.reduce((sum, p) => sum + p.cuota, 0);
+
+        document.getElementById("total-pendiente").textContent =
+          formatCOP(totalPendiente);
+        document.getElementById("total-cuota").textContent =
+          formatCOP(totalCuota);
+        document.getElementById("badge-prestamos-activos").textContent =
+          `${prestamos.length} activo${prestamos.length === 1 ? "" : "s"}`;
+        document.getElementById("total-entidades").textContent =
+          `${prestamos.length} banco${prestamos.length === 1 ? "" : "s"}`;
+
+        lista.innerHTML = prestamos
+          .map(
+            (p) => `
+        <article class="prestamo-card bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 flex flex-col gap-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-[20px]">account_balance</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug">${p.banco}</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Préstamo a mi nombre</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-on-surface">
+              Al día
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2.5 border-t border-outline/40">
+            <div>
+              <span class="text-label-sm text-light-on-surface-variant font-body block">Valor pendiente</span>
+              <span class="font-headline text-body-lg font-bold text-light-primary tabular-nums">${formatCOP(p.pendiente)}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-label-sm text-light-on-surface-variant font-body block">Cuota mensual</span>
+              <span class="font-headline text-body-lg font-bold text-light-on-surface tabular-nums">${formatCOP(p.cuota)}</span>
+            </div>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>
