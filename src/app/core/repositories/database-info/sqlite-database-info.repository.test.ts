@@ -3,7 +3,7 @@ import { openDatabasesWith } from '@ng-native/expo/database';
 import { memoryDatabase } from '@ng-native/testing';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
-import { appDatabase } from '@src/app/core/gateways/app.database.ts';
+import { appDatabase } from '@src/app/database/app.database.ts';
 import { SqliteDatabaseInfoRepository } from '@src/app/core/repositories/database-info/sqlite-database-info.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 

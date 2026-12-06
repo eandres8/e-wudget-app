@@ -1,0 +1,18 @@
+import type { Migration } from '@ng-native/expo/database';
+
+import { initialSchema } from '@src/app/database/migrations/001-initial-schema.ts';
+import { seedPlaces } from '@src/app/database/migrations/002-seed-places.ts';
+import { servicesAndSettings } from '@src/app/database/migrations/003-services-and-settings.ts';
+import { placesToGroups } from '@src/app/database/migrations/004-places-to-groups.ts';
+
+/**
+ * The schema, one step per version, in order. A step already applied on a device is never edited:
+ * the database remembers its version, so a changed step only runs on installs that never saw it.
+ * A schema change is always a new file with the next version, added here.
+ */
+export const migrations: readonly Migration[] = [
+  initialSchema,
+  seedPlaces,
+  servicesAndSettings,
+  placesToGroups,
+];

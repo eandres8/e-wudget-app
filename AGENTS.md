@@ -120,18 +120,24 @@ src/
 │   │       └── components/
 │   ├── core/                # Capa de dominio (compartida globalmente)
 │   │   ├── constants/       # Constantes, colores, temas
-│   │   ├── gateways/        # Clientes HTTP, base de datos, manejo de errores
+│   │   ├── gateways/        # Clientes HTTP, manejo de errores
 │   │   ├── utils/           # Extensiones y funciones auxiliares (Result en utils/types)
 │   │   ├── entities/        # Entidades de negocio independientes
 │   │   ├── types/           # Tipos de datos generales
 │   │   ├── models/          # Modelos de datos (DTOs, parseo JSON) y su mapeo a entidades
 │   │   ├── repositories/    # Una carpeta por repositorio: contrato + implementaciones (sqlite, mock)
 │   │   └── services/        # Servicios (storage, APIs) y casos de uso; con abstracción, una carpeta con contrato + implementaciones
+│   ├── database/            # Apertura de SQLite (app.database.ts) y migraciones, una por archivo (migrations/NNN-nombre.ts)
 │   └── shared/              # Capa de componentes compartidos
 │       ├── atoms/
 │       ├── molecules/
 │       ├── organisms/
 │       └── templates/
 ```
+
+### Migraciones de base de datos
+
+- Una migración ya publicada no se edita nunca: la base recuerda su versión, así que un paso modificado solo correría en instalaciones nuevas y los esquemas divergirían.
+- Todo cambio de esquema es una migración nueva: un archivo `NNN-nombre.ts` en `src/app/database/migrations/` con la siguiente versión (`to`), añadido al final de `migrations/index.ts`, y una prueba de upgrade en `migrations.test.ts` si mueve o transforma datos.
 
 Los imports usan el alias `@src/*` (`src/*`), por ejemplo `@src/app/core/utils/types/result.type.ts`.

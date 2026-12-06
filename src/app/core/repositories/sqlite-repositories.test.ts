@@ -18,7 +18,7 @@ import { SqliteProfileRepository } from '@src/app/core/repositories/profile/sqli
 import { moment, now } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
-import { appDatabase } from '@src/app/core/gateways/app.database.ts';
+import { appDatabase } from '@src/app/database/app.database.ts';
 
 const injector = () =>
   Injector.create({

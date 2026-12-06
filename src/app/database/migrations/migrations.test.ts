@@ -1,0 +1,133 @@
+import { Database, type Migration } from '@ng-native/expo/database';
+import { memoryDatabase, type MemoryDatabase } from '@ng-native/testing';
+import { expect, test, vi } from 'vitest';
+
+import { migrations } from '@src/app/database/migrations/index.ts';
+
+const latest = migrations[migrations.length - 1].to;
+
+const versionOf = async (db: MemoryDatabase) =>
+  (await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version'))?.user_version;
+
+/** Opens `db` through the engine. A failed open closes the database it was given; the stand-in
+ * ignores that so the test can still look at what the failure left behind. */
+const openOn = (db: MemoryDatabase, steps: readonly Migration[] = migrations) =>
+  new Database(() => Promise.resolve({ ...db, closeAsync: async () => {} }), steps).ready();
+
+/** A database left at `version`, as an older install of the app would have it, with `seed` inside. */
+const databaseAt = async (version: number, seed: string): Promise<MemoryDatabase> => {
+  const db = memoryDatabase();
+  for (const step of migrations.filter((migration) => migration.to <= version)) {
+    await step.up(db);
+  }
+  await db.execAsync(`PRAGMA user_version = ${version}`);
+  await db.execAsync(seed);
+  return db;
+};
+
+test('versions run 1, 2, 3, … with no gaps or repeats', () => {
+  expect(migrations.map((migration) => migration.to)).toEqual(
+    migrations.map((_, index) => index + 1),
+  );
+});
+
+test('a new install applies every migration and records the last version', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  expect(await versionOf(db)).toBe(latest);
+});
+
+test('a database already up to date runs no migration', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
+  await openOn(db);
+  ups.forEach((up) => expect(up).not.toHaveBeenCalled());
+  ups.forEach((up) => up.mockRestore());
+  expect(await versionOf(db)).toBe(latest);
+});
+
+test('an old install applies only the missing migrations', async () => {
+  const db = await databaseAt(3, '');
+  const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
+  await openOn(db);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1]);
+  ups.forEach((up) => up.mockRestore());
+  expect(await versionOf(db)).toBe(latest);
+});
+
+const movement = (place: string) =>
+  `INSERT INTO movement (id, concept, amount, kind, place, detail, icon, occurred_at)
+   VALUES ('m1', 'Mercado', 5000, 'expense', '${place}', 'semana', 'cart', 1700000000000);`;
+
+test.each([
+  ['1', 1, `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('trip')}`],
+  ['2', 2, `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('trip')}`],
+  [
+    '3',
+    3,
+    `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('trip')}`,
+  ],
+])('upgrades a version %s database keeping movements and their group', async (_, version, seed) => {
+  const db = await databaseAt(version, seed);
+  await openOn(db);
+
+  const row = await db.getFirstAsync<{ group_name: string; concept: string; amount: number }>(
+    'SELECT concept, amount, group_name FROM movement WHERE id = ?',
+    'm1',
+  );
+  expect(row?.concept).toBe('Mercado');
+  expect(row?.amount).toBe(5000);
+
+  const group = await db.getFirstAsync<{ id: string }>(
+    'SELECT g.id FROM movement m JOIN movement_group g ON g.id = m.group_name WHERE m.id = ?',
+    'm1',
+  );
+  expect(group?.id).toBe('trip');
+  expect(await versionOf(db)).toBe(latest);
+});
+
+test('upgrading renames the custom place description to group', async () => {
+  const db = await databaseAt(
+    3,
+    `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight');`,
+  );
+  await openOn(db);
+  const group = await db.getFirstAsync<{ description: string }>(
+    `SELECT description FROM movement_group WHERE id = 'trip'`,
+  );
+  expect(group?.description).toBe('Grupo personalizado');
+});
+
+test('profile and setup flag survive the upgrade', async () => {
+  const db = await databaseAt(
+    3,
+    `INSERT INTO profile VALUES (1, 'Ana Pérez');
+     INSERT INTO app_setting VALUES ('setup_completed', 'true');`,
+  );
+  await openOn(db);
+  expect(await db.getFirstAsync(`SELECT full_name FROM profile WHERE id = 1`)).toEqual({
+    full_name: 'Ana Pérez',
+  });
+  expect(await db.getFirstAsync(`SELECT value FROM app_setting WHERE key = 'setup_completed'`)).toEqual({
+    value: 'true',
+  });
+});
+
+test('a failing migration rolls back, keeps the version and reports the error', async () => {
+  const db = await databaseAt(latest, '');
+  const failing: Migration = {
+    to: latest + 1,
+    up: async (database) => {
+      await database.execAsync('CREATE TABLE half_done (id TEXT)');
+      throw new Error('boom');
+    },
+  };
+
+  await expect(openOn(db, [...migrations, failing])).rejects.toThrow('boom');
+
+  expect(await versionOf(db)).toBe(latest);
+  expect(
+    await db.getFirstAsync(`SELECT name FROM sqlite_master WHERE name = 'half_done'`),
+  ).toBeNull();
+});

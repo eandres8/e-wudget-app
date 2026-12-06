@@ -4,7 +4,7 @@ import { memoryDatabase } from '@ng-native/testing';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
 import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
-import { appDatabase } from '@src/app/core/gateways/app.database.ts';
+import { appDatabase } from '@src/app/database/app.database.ts';
 import { SqliteServiceRepository } from '@src/app/core/repositories/service/sqlite-service.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { appDatabase } from '@src/app/core/gateways/app.database.ts';
+import { appDatabase } from '@src/app/database/app.database.ts';
 import { attempt } from '@src/app/core/utils/attempt.ts';
 import type { Result } from '@src/app/core/utils/types/result.type.ts';
 
