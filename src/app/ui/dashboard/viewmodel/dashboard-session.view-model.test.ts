@@ -1,15 +1,20 @@
+import { Injector, runInInjectionContext } from '@angular/core';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { DashboardSessionViewModel } from '@src/app/ui/dashboard/viewmodel/dashboard-session.view-model.ts';
 
 const november = Period.from(2026, 11);
 let session: DashboardSessionViewModel;
+let generation: DatabaseGeneration;
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(2026, 10, 24, 10, 0));
-  session = new DashboardSessionViewModel();
+  const injector = Injector.create({ providers: [DatabaseGeneration] });
+  generation = injector.get(DatabaseGeneration);
+  session = runInInjectionContext(injector, () => new DashboardSessionViewModel());
 });
 afterEach(() => vi.useRealTimers());
 
@@ -67,4 +72,16 @@ test('applies and clears filters', () => {
 
   session.clearFilters();
   expect(session.filter().activeCount).toBe(0);
+});
+
+test('goes back to the current month and no filter when the database is recreated', () => {
+  session.setFirstPeriod(Period.from(2026, 8));
+  session.previousPeriod();
+  session.apply(MovementFilter.none.withKind('expense'));
+
+  generation.bump();
+
+  expect(session.period().equals(november)).toBe(true);
+  expect(session.filter().activeCount).toBe(0);
+  expect(session.canGoPrevious()).toBe(false);
 });

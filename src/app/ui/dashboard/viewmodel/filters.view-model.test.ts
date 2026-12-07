@@ -1,10 +1,11 @@
-import { Injector } from '@angular/core';
+import { Injector, runInInjectionContext } from '@angular/core';
 import { beforeEach, expect, test } from 'vitest';
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 import { DashboardSessionViewModel } from '@src/app/ui/dashboard/viewmodel/dashboard-session.view-model.ts';
 import { FiltersViewModel } from '@src/app/ui/dashboard/viewmodel/filters.view-model.ts';
@@ -13,7 +14,7 @@ let session: DashboardSessionViewModel;
 let filters: FiltersViewModel;
 
 beforeEach(() => {
-  session = new DashboardSessionViewModel();
+  session = runInInjectionContext(Injector.create({ providers: [DatabaseGeneration] }), () => new DashboardSessionViewModel());
   const injector = Injector.create({
     providers: [
       { provide: MovementRepository, useClass: MockMovementRepository },

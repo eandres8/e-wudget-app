@@ -1,6 +1,7 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, linkedSignal } from '@angular/core';
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { now } from '@src/app/core/utils/calendar.ts';
 
 /**
@@ -10,9 +11,15 @@ import { now } from '@src/app/core/utils/calendar.ts';
  */
 @Injectable({ providedIn: 'root' })
 export class DashboardSessionViewModel {
-  private readonly selected = signal(Period.of(now()));
-  private readonly applied = signal(MovementFilter.none);
-  private readonly oldest = signal<Period | undefined>(undefined);
+  private readonly generation = inject(DatabaseGeneration);
+
+  // Each goes back to its first value when the database is recreated: nothing here describes the new one.
+  private readonly selected = linkedSignal({ source: this.generation.value, computation: () => Period.of(now()) });
+  private readonly applied = linkedSignal({ source: this.generation.value, computation: () => MovementFilter.none });
+  private readonly oldest = linkedSignal<number, Period | undefined>({
+    source: this.generation.value,
+    computation: () => undefined,
+  });
 
   readonly period = this.selected.asReadonly();
   readonly filter = this.applied.asReadonly();

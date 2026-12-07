@@ -20,6 +20,8 @@ import tailwind from '../.angular-native/app.tailwind.js';
 import { App } from '@src/app/app.ts';
 import { routes } from '@src/app/app.routes.ts';
 import { provideCore } from '@src/app/core/core.providers.ts';
+import { DatabaseFileService } from '@src/app/core/services/database-file/database-file.service.ts';
+import { ExpoDatabaseFileService } from '@src/app/core/services/database-file/expo-database-file.service.ts';
 import { ExpoSplashService } from '@src/app/core/services/splash/expo-splash.service.ts';
 import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
@@ -46,6 +48,7 @@ AppRegistry.registerRunnable('main', async ({ rootTag }) => {
       provideCore(),
       provideNativeRouter(routes, withComponentInputBinding()),
       { provide: SplashService, useClass: ExpoSplashService },
+      { provide: DatabaseFileService, useClass: ExpoDatabaseFileService },
     ],
     // The Tailwind sheet Metro generates from `src/styles.css`.
     globalStyles: tailwind,

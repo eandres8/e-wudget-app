@@ -5,6 +5,7 @@ import { IconBadge } from '@src/app/shared/molecules/icon-badge/icon-badge.ts';
 import { SegmentedToggle } from '@src/app/shared/molecules/segmented-toggle/segmented-toggle.ts';
 import { BottomSheet } from '@src/app/shared/organisms/bottom-sheet/bottom-sheet.ts';
 import { CatalogForm } from '@src/app/shared/organisms/catalog-form/catalog-form.ts';
+import { ConfirmDialog } from '@src/app/shared/organisms/confirm-dialog/confirm-dialog.ts';
 import { DatabaseInfoCard } from '@src/app/shared/organisms/database-info-card/database-info-card.ts';
 import { DangerZoneCard } from '@src/app/shared/organisms/danger-zone-card/danger-zone-card.ts';
 import { PasswordPanel } from '@src/app/shared/organisms/password-panel/password-panel.ts';
@@ -22,6 +23,7 @@ import { SettingsViewModel } from '@src/app/ui/settings/viewmodel/settings.view-
     Button,
     CatalogForm,
     CatalogList,
+    ConfirmDialog,
     DatabaseInfoCard,
     PasswordPanel,
     IconBadge,

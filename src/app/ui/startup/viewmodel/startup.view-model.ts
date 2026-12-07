@@ -1,5 +1,7 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, linkedSignal } from '@angular/core';
+import { Router } from '@angular/router';
 
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
 import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
@@ -10,8 +12,16 @@ export type StartupState = 'loading' | 'onboarding' | 'ready' | 'error';
 export class StartupViewModel {
   private readonly setup = inject(SetupService);
   private readonly splash = inject(SplashService);
+  private readonly router = inject(Router);
 
-  readonly state = signal<StartupState>('loading');
+  /**
+   * `'loading'` at first, then whatever `start` finds. When the database is recreated the
+   * generation changes and the state goes back to `'onboarding'`: nothing of the old setup is left.
+   */
+  readonly state = linkedSignal<number, StartupState>({
+    source: inject(DatabaseGeneration).value,
+    computation: (_, previous) => (previous ? 'onboarding' : 'loading'),
+  });
 
   constructor() {
     void this.start();
@@ -22,7 +32,9 @@ export class StartupViewModel {
     return this.start();
   }
 
-  setupCompleted(): void {
+  /** Enters through Inicio: after a reset the stack would otherwise remount on the Ajustes route. */
+  async setupCompleted(): Promise<void> {
+    await this.router.navigateByUrl('/inicio');
     this.state.set('ready');
   }
 

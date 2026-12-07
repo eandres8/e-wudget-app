@@ -17,6 +17,8 @@ import { TextInput } from '@ng-native/components';
       [placeholder]="placeholder()"
       [keyboardType]="keyboardType()"
       [secureTextEntry]="secure()"
+      [autoCapitalize]="autoCapitalize()"
+      [autoCorrect]="autoCorrect()"
       [accessibilityLabel]="label()"
       [(value)]="value"
     />
@@ -27,6 +29,9 @@ export class TextField {
   readonly placeholder = input('');
   readonly label = input('');
   readonly secure = input(false);
+  /** `'none'` for text that must be typed exactly, such as a file name. */
+  readonly autoCapitalize = input<'none' | 'sentences' | 'words' | 'characters'>('sentences');
+  readonly autoCorrect = input(true);
   readonly keyboardType = input<'default' | 'number-pad' | 'numeric'>('default');
   /** `background` sits on the page colour, for a sheet; `amount` is the large one, with room for a currency sign. */
   readonly variant = input<'default' | 'background' | 'amount'>('default');

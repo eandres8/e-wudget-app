@@ -1,11 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 
+import { DATABASE_NAME } from '@src/app/database/app.database.ts';
 import { DatabaseInfo } from '@src/app/core/entities/database-info.ts';
 import { DatabaseInfoRepository } from '@src/app/core/repositories/database-info/database-info.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
-
-const FILE_NAME = 'ewudget.db';
 
 interface Summary {
   size_bytes: number;
@@ -33,6 +32,6 @@ export class SqliteDatabaseInfoRepository extends DatabaseInfoRepository {
     if (!row.data) return Result.fail(new Error('No se pudo leer la base de datos'));
 
     const { size_bytes, groups, services, movements, schema_version } = row.data;
-    return Result.ok(new DatabaseInfo(FILE_NAME, size_bytes, groups, services, movements, schema_version));
+    return Result.ok(new DatabaseInfo(DATABASE_NAME, size_bytes, groups, services, movements, schema_version));
   }
 }

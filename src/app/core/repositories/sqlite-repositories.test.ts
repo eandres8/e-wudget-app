@@ -17,6 +17,7 @@ import { ProfileRepository } from '@src/app/core/repositories/profile/profile.re
 import { SqliteProfileRepository } from '@src/app/core/repositories/profile/sqlite-profile.repository.ts';
 import { moment, now } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 import { appDatabase } from '@src/app/database/app.database.ts';
 
@@ -24,6 +25,7 @@ const injector = () =>
   Injector.create({
     providers: [
       StorageService,
+      DatabaseGeneration,
       { provide: MovementRepository, useClass: SqliteMovementRepository },
       { provide: GroupRepository, useClass: SqliteGroupRepository },
       { provide: ProfileRepository, useClass: SqliteProfileRepository },

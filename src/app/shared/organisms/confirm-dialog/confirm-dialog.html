@@ -2,7 +2,7 @@
   transparent
   animationType="fade"
   [visible]="visible()"
-  (requestClose)="cancelled.emit()"
+  (requestClose)="cancel()"
 >
   @if (visible()) {
   <safe-area-provider style="flex: 1" [reportInsets]="false">
@@ -10,7 +10,7 @@
       <pressable
         accessibilityLabel="Cerrar"
         style="position: absolute; top: 0; right: 0; bottom: 0; left: 0"
-        (press)="cancelled.emit()"
+        (press)="cancel()"
       />
       <view
         accessibilityViewIsModal
@@ -22,9 +22,32 @@
           >
           <text class="font-body text-body-md text-on-surface-variant">{{ message() }}</text>
         </view>
+        @if (confirmationText(); as required) {
+          <view class="gap-2">
+            <text class="font-body text-body-md text-on-surface-variant">
+              Escribe <text class="font-body-semibold text-on-surface">{{ required }}</text> para confirmar
+            </text>
+            <text-field
+              variant="background"
+              autoCapitalize="none"
+              [autoCorrect]="false"
+              [label]="'Escribe ' + required + ' para confirmar'"
+              [(value)]="typed"
+            ></text-field>
+          </view>
+        }
+        @if (error(); as message) {
+          <text accessibilityRole="alert" class="font-body text-body-md text-danger">{{ message }}</text>
+        }
         <view class="gap-1">
-          <button [label]="confirmLabel()" variant="danger" elevated (press)="confirmed.emit()"></button>
-          <button [label]="cancelLabel()" variant="ghost" (press)="cancelled.emit()"></button>
+          <button
+            [label]="busy() ? busyLabel() : confirmLabel()"
+            variant="danger"
+            elevated
+            [disabled]="confirmDisabled()"
+            (press)="confirm()"
+          ></button>
+          <button [label]="cancelLabel()" variant="ghost" [disabled]="busy()" (press)="cancel()"></button>
         </view>
       </view>
     </view>

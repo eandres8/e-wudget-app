@@ -5,6 +5,7 @@ import type { Group } from '@src/app/core/entities/group.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
 import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
+import { DatabaseResetService } from '@src/app/core/services/database-reset.service.ts';
 import type { PasswordMode } from '@src/app/shared/organisms/password-panel/password-panel.ts';
 import type { CatalogItem } from '@src/app/shared/organisms/catalog-list/catalog-list.ts';
 
@@ -57,6 +58,7 @@ export const SECTIONS: readonly CatalogSection[] = [
 export class SettingsViewModel {
   private readonly catalog = inject(CatalogService);
   private readonly databaseInfoService = inject(DatabaseInfoService);
+  private readonly databaseReset = inject(DatabaseResetService);
 
   readonly sections = SECTIONS;
   readonly toggleOptions = [
@@ -84,6 +86,8 @@ export class SettingsViewModel {
   readonly newPassword = signal('');
   readonly passwordError = signal('');
   readonly databaseRemovalPending = signal(false);
+  readonly databaseRemovalBusy = signal(false);
+  readonly databaseRemovalError = signal('');
 
   readonly section = computed(() => SECTIONS.find((s) => s.id === this.sectionId()) ?? SECTIONS[0]);
   readonly items = computed<readonly CatalogItem[]>(() =>
@@ -135,13 +139,25 @@ export class SettingsViewModel {
     this.databaseRemovalPending.set(true);
   }
 
-  /** Mock: closes the confirmation and leaves every record where it was. */
-  confirmDatabaseDeletion(): void {
-    this.databaseRemovalPending.set(false);
+  /**
+   * Deletes the database file and starts a new one. When it works, the startup shows the initial
+   * setup and this screen goes away. When it fails the confirmation stays open with the error.
+   */
+  async confirmDatabaseDeletion(): Promise<void> {
+    if (this.databaseRemovalBusy()) return;
+    this.databaseRemovalBusy.set(true);
+    this.databaseRemovalError.set('');
+
+    const reset = await this.databaseReset.reset();
+
+    this.databaseRemovalBusy.set(false);
+    if (reset.isOk) this.databaseRemovalPending.set(false);
+    else this.databaseRemovalError.set('No se pudo eliminar la base de datos. Intenta de nuevo.');
   }
 
   dismissDatabaseDeletion(): void {
     this.databaseRemovalPending.set(false);
+    this.databaseRemovalError.set('');
   }
 
   startEdit(id: string): void {

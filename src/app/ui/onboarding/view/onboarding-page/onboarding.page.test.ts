@@ -138,3 +138,15 @@ test('the bottom bar reaches the loans view and marks its tab', async () => {
   await user.press(screen.getByRole('tab', { name: 'Inicio' }));
   await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
 });
+
+test('offers no way to skip the setup, in either step', async () => {
+  await renderOnboarding();
+  const user = userEvent.setup();
+  const skip = () => [screen.queryByText(/omitir/i), screen.queryByRole('button', { name: /omitir/i }), screen.queryByRole('link', { name: /omitir/i })];
+
+  expect(skip()).toEqual([null, null, null]);
+
+  await user.press(screen.getByRole('button', { name: 'Continuar a Servicios' }));
+  expect(screen.getByText('Paso 2 de 2')).toBeTruthy();
+  expect(skip()).toEqual([null, null, null]);
+});

@@ -20,6 +20,10 @@ import { MockServiceRepository } from '@src/app/core/repositories/service/mock-s
 import { ServiceRepository } from '@src/app/core/repositories/service/service.repository.ts';
 import { SqliteServiceRepository } from '@src/app/core/repositories/service/sqlite-service.repository.ts';
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
+import { DatabaseFileService } from '@src/app/core/services/database-file/database-file.service.ts';
+import { NoopDatabaseFileService } from '@src/app/core/services/database-file/noop-database-file.service.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
+import { DatabaseResetService } from '@src/app/core/services/database-reset.service.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 import { NoopSplashService } from '@src/app/core/services/splash/noop-splash.service.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
@@ -32,13 +36,15 @@ const services: Provider[] = [
   LedgerService,
   CatalogService,
   DatabaseInfoService,
+  DatabaseGeneration,
+  DatabaseResetService,
   ProfileService,
   SetupService,
 ];
 
 /**
- * Binds each repository port to its SQLite implementation. `SplashService` is bound in `main.ts`,
- * since its Expo implementation loads a native module that tests cannot.
+ * Binds each repository port to its SQLite implementation. `SplashService` and `DatabaseFileService` are
+ * bound in `main.ts`, since their Expo implementations load native modules that tests cannot.
  */
 export function provideCore(): Provider[] {
   return [
@@ -62,6 +68,7 @@ export function provideCoreMocks(): Provider[] {
     { provide: SetupRepository, useClass: MockSetupRepository },
     { provide: DatabaseInfoRepository, useClass: MockDatabaseInfoRepository },
     { provide: SplashService, useClass: NoopSplashService },
+    { provide: DatabaseFileService, useClass: NoopDatabaseFileService },
     ...services,
   ];
 }

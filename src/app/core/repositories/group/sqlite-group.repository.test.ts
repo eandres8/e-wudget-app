@@ -6,6 +6,10 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 import { Group } from '@src/app/core/entities/group.ts';
 import { appDatabase } from '@src/app/database/app.database.ts';
 import { SqliteGroupRepository } from '@src/app/core/repositories/group/sqlite-group.repository.ts';
+import { DatabaseFileService } from '@src/app/core/services/database-file/database-file.service.ts';
+import { NoopDatabaseFileService } from '@src/app/core/services/database-file/noop-database-file.service.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
+import { DatabaseResetService } from '@src/app/core/services/database-reset.service.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 
 let restore: () => void;
@@ -15,8 +19,17 @@ afterEach(async () => {
   restore();
 });
 
-const repository = () =>
-  runInInjectionContext(Injector.create({ providers: [StorageService] }), () => new SqliteGroupRepository());
+const providers = [
+  StorageService,
+  DatabaseGeneration,
+  DatabaseResetService,
+  { provide: DatabaseFileService, useClass: NoopDatabaseFileService },
+];
+let current: Injector;
+beforeEach(() => (current = Injector.create({ providers })));
+const injector = () => current;
+
+const repository = () => runInInjectionContext(injector(), () => new SqliteGroupRepository());
 
 const namesOf = async (repo: SqliteGroupRepository) => {
   const all = await repo.all();
@@ -38,7 +51,7 @@ test('adds, updates and removes a group, and reads the change back', async () =>
 });
 
 test('renames the movements of a renamed group', async () => {
-  const storage = runInInjectionContext(Injector.create({ providers: [StorageService] }), () => new StorageService());
+  const storage = runInInjectionContext(injector(), () => new StorageService());
   const repo = repository();
   await repo.add(new Group('finca', 'Finca', 'Grupo personalizado', 'cottage'));
   await storage.run(
@@ -49,4 +62,15 @@ test('renames the movements of a renamed group', async () => {
 
   const row = await storage.first<{ group_name: string }>('SELECT group_name FROM movement WHERE id = ?', 'm1');
   expect(row.isOk && row.data?.group_name).toBe('Finca Campestre');
+});
+
+test('forgets what it cached when the database is reset', async () => {
+  const repo = repository();
+  const reset = injector().get(DatabaseResetService);
+  await repo.add(new Group('finca', 'Finca', 'Grupo personalizado', 'cottage'));
+  expect(await namesOf(repo)).toEqual(['Finca']);
+
+  await reset.reset();
+
+  expect(await namesOf(repo)).toEqual([]);
 });

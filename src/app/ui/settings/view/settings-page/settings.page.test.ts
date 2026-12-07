@@ -1,10 +1,39 @@
+import { Injectable, inject } from '@angular/core';
 import { expect, test } from 'vitest';
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
+import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
+import { DatabaseResetService } from '@src/app/core/services/database-reset.service.ts';
+import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { SettingsPage } from '@src/app/ui/settings/view/settings-page/settings.page.ts';
 
+/** Stands in for the reset: counts the calls, bumps the generation like the real one, and can be told to fail. */
+@Injectable()
+class FakeDatabaseReset {
+  private readonly generation = inject(DatabaseGeneration);
+  calls = 0;
+  fails = false;
+  release: (() => void) | undefined;
+
+  async reset(): Promise<Result<void>> {
+    this.calls++;
+    if (this.release === undefined) await Promise.resolve();
+    else await new Promise<void>((resolve) => (this.release = resolve));
+    if (this.fails) return Result.fail(new Error('locked'));
+    this.generation.bump();
+    return Result.ok(undefined);
+  }
+}
+
+let reset: FakeDatabaseReset;
+let generation: DatabaseGeneration;
+
 const renderSettings = async () => {
-  await render(SettingsPage, { providers: [provideCoreMocks()] });
+  const view = await render(SettingsPage, {
+    providers: [provideCoreMocks(), FakeDatabaseReset, { provide: DatabaseResetService, useExisting: FakeDatabaseReset }],
+  });
+  reset = view.componentRef.injector.get(FakeDatabaseReset);
+  generation = view.componentRef.injector.get(DatabaseGeneration);
   await waitFor(() => expect(screen.getByText('Mi Casa')).toBeTruthy());
   return userEvent.setup();
 };
@@ -115,19 +144,77 @@ test('asks for a password before adding it', async () => {
   expect(screen.queryByText('Protegida')).toBeNull();
 });
 
-test('confirming the database deletion keeps every record', async () => {
+const askToDelete = async () => {
   const user = await openDatabase();
   await user.press(screen.getByRole('button', { name: 'Eliminar archivo SQLite' }));
-  await user.press(screen.getByRole('button', { name: 'Sí, eliminar' }));
+  return user;
+};
+const field = () => screen.getByLabelText('Escribe ewudget.db para confirmar');
+const confirm = () => screen.getByRole('button', { name: 'Eliminar' });
+const isDisabled = (node: { props: Record<string, unknown> }) =>
+  (node.props['accessibilityState'] as { disabled?: boolean } | undefined)?.disabled === true;
 
-  expect(screen.getByText('24')).toBeTruthy();
-  await user.press(screen.getByRole('button', { name: 'Grupos' }));
-  await waitFor(() => expect(screen.getByText('Mi Casa')).toBeTruthy());
+test('the deletion stays disabled while the text is wrong', async () => {
+  const user = await askToDelete();
+
+  for (const wrong of ['ewudget', 'EWUDGET.DB']) {
+    await user.clear(field());
+    await user.type(field(), wrong);
+    expect(isDisabled(confirm())).toBe(true);
+  }
+  await user.press(confirm());
+
+  expect(reset.calls).toBe(0);
 });
 
-test('keeping the database closes the confirmation', async () => {
-  const user = await openDatabase();
+test('typing the file name enables the deletion and resets the database', async () => {
+  const user = await askToDelete();
+  await user.type(field(), 'ewudget.db');
+  expect(isDisabled(confirm())).toBe(false);
+
+  await user.press(confirm());
+
+  await waitFor(() => expect(generation.value()).toBe(1));
+  expect(reset.calls).toBe(1);
+});
+
+test('cancelling deletes nothing and clears the field on reopening', async () => {
+  const user = await askToDelete();
+  await user.type(field(), 'ewudget.db');
+
+  await user.press(screen.getByRole('button', { name: 'Cancelar' }));
+  expect(screen.queryByRole('button', { name: 'Eliminar' })).toBeNull();
   await user.press(screen.getByRole('button', { name: 'Eliminar archivo SQLite' }));
-  await user.press(screen.getByRole('button', { name: 'No, conservar' }));
-  expect(screen.getByText('ewudget.db')).toBeTruthy();
+
+  expect(isDisabled(confirm())).toBe(true);
+  expect(reset.calls).toBe(0);
+  expect(generation.value()).toBe(0);
+});
+
+test('a failed reset keeps the dialog open with the error', async () => {
+  const user = await askToDelete();
+  reset.fails = true;
+  await user.type(field(), 'ewudget.db');
+
+  await user.press(confirm());
+
+  await waitFor(() =>
+    expect(screen.getByText('No se pudo eliminar la base de datos. Intenta de nuevo.')).toBeTruthy(),
+  );
+  expect(screen.getByRole('alert')).toBeTruthy();
+  expect(generation.value()).toBe(0);
+  expect(isDisabled(confirm())).toBe(false);
+});
+
+test('pressing twice resets once', async () => {
+  const user = await askToDelete();
+  reset.release = () => undefined;
+  await user.type(field(), 'ewudget.db');
+
+  await user.press(confirm());
+  await user.press(screen.getByRole('button', { name: 'Eliminando…' }));
+  reset.release?.();
+
+  await waitFor(() => expect(generation.value()).toBe(1));
+  expect(reset.calls).toBe(1);
 });

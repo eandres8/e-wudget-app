@@ -80,12 +80,16 @@
   </view>
 </bottom-sheet>
 
-<bottom-sheet title="Eliminar base de datos" [visible]="vm.databaseRemovalPending()" (closed)="vm.dismissDatabaseDeletion()">
-  <view class="gap-3 pb-gutter-lg">
-    <text class="text-body-md text-on-surface">
-      ¿Seguro que quieres eliminar la base de datos? Se perderían todos tus grupos, servicios y movimientos.
-    </text>
-    <button label="Sí, eliminar" icon="delete" variant="danger" (press)="vm.confirmDatabaseDeletion()"></button>
-    <button label="No, conservar" variant="ghost" (press)="vm.dismissDatabaseDeletion()"></button>
-  </view>
-</bottom-sheet>
+@if (vm.databaseInfo(); as info) {
+  <confirm-dialog
+    title="Eliminar base de datos"
+    message="Se borrarán todos tus grupos, servicios y movimientos de este dispositivo. Esta acción no se puede deshacer."
+    confirmLabel="Eliminar"
+    [confirmationText]="info.fileName"
+    [busy]="vm.databaseRemovalBusy()"
+    [error]="vm.databaseRemovalError()"
+    [visible]="vm.databaseRemovalPending()"
+    (confirmed)="vm.confirmDatabaseDeletion()"
+    (cancelled)="vm.dismissDatabaseDeletion()"
+  ></confirm-dialog>
+}
