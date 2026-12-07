@@ -59,7 +59,7 @@ export class FiltersViewModel {
   }
 
   private async loadGroups(): Promise<void> {
-    const result = await this.ledger.groups();
-    if (result.isOk) this.places.set(result.data.map((group) => group.name));
+    const result = await this.ledger.filterableGroups();
+    if (result.isOk) this.places.set(result.data);
   }
 }

@@ -28,6 +28,7 @@ test.each([
   ['current', 'Al día'],
   ['pending', 'Pendiente'],
   ['overdue', 'En mora'],
+  ['closed', 'Cerrado'],
 ] as const)('words the %s state as "%s"', async (status, word) => {
   await render(LoanCard, { inputs: { ...base, status } });
 

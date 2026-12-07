@@ -21,7 +21,7 @@ Bajo la tarjeta de resumen, el dashboard SHALL ofrecer exactamente dos acciones:
 - **THEN** el botón "Filtros" muestra un badge con el número 2
 
 ### Requirement: Panel de filtros
-El botón "Filtros" SHALL abrir un bottom sheet modal con dos grupos de opciones excluyentes: tipo de movimiento ("Todos", "Ingresos", "Egresos") y lugar ("Todos los lugares" y un botón por cada grupo registrado en la app). Al abrirse, SHALL mostrar los filtros aplicados en ese momento.
+El botón "Filtros" SHALL abrir un bottom sheet modal con dos grupos de opciones excluyentes: tipo de movimiento ("Todos", "Ingresos", "Egresos") y lugar ("Todos los lugares", un botón por cada grupo registrado en la app y el grupo reservado "Préstamo", sin repetirlo). Al abrirse, SHALL mostrar los filtros aplicados en ese momento.
 
 #### Scenario: Abrir el panel
 - **WHEN** el usuario pulsa "Filtros"
@@ -29,7 +29,11 @@ El botón "Filtros" SHALL abrir un bottom sheet modal con dos grupos de opciones
 
 #### Scenario: Lugares reales
 - **WHEN** el usuario tiene registrados los grupos "Mi Casa" y "Apto 302" y abre el panel
-- **THEN** los lugares ofrecidos son "Todos los lugares", "Mi Casa" y "Apto 302"
+- **THEN** los lugares ofrecidos son "Todos los lugares", "Mi Casa", "Apto 302" y "Préstamo"
+
+#### Scenario: Filtrar los pagos de préstamos
+- **WHEN** el usuario aplica el lugar "Préstamo"
+- **THEN** la lista y la tarjeta solo consideran los pagos de préstamos del período
 
 #### Scenario: Reabrir con filtros aplicados
 - **WHEN** hay aplicado el filtro "Egresos" y el usuario abre el panel

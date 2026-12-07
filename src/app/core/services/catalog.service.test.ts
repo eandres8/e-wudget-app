@@ -1,6 +1,7 @@
 import { Injector, runInInjectionContext } from '@angular/core';
 import { beforeEach, expect, test } from 'vitest';
 
+import { Group } from '@src/app/core/entities/group.ts';
 import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
 import { MockServiceRepository } from '@src/app/core/repositories/service/mock-service.repository.ts';
@@ -8,6 +9,7 @@ import { ServiceRepository } from '@src/app/core/repositories/service/service.re
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
 
 let catalog: CatalogService;
+let groups: GroupRepository;
 beforeEach(() => {
   const injector = Injector.create({
     providers: [
@@ -16,6 +18,7 @@ beforeEach(() => {
     ],
   });
   catalog = runInInjectionContext(injector, () => new CatalogService());
+  groups = injector.get(GroupRepository);
 });
 
 const names = async () => {
@@ -74,4 +77,21 @@ test('adds, edits and removes a service', async () => {
     'Internet',
     'Streaming',
   ]);
+});
+
+test.each(['prestamo', 'Préstamo', ' PRÉSTAMO '])('refuses the reserved name "%s"', async (name) => {
+  const added = await catalog.saveGroup({ name, icon: 'home' });
+  const renamed = await catalog.saveGroup({ id: 'family', name, icon: 'home' });
+
+  expect(!added.isOk && added.error.message).toBe('Ese nombre está reservado para los préstamos');
+  expect(renamed.isOk).toBe(false);
+  expect(await names()).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
+});
+
+test('a group that already had the reserved name can be saved without renaming it', async () => {
+  await groups.add(new Group('old', 'Préstamo', 'Grupo personalizado', 'home'));
+
+  const saved = await catalog.saveGroup({ id: 'old', name: 'Préstamo', icon: 'store' });
+
+  expect(saved.isOk && saved.data.icon).toBe('store');
 });

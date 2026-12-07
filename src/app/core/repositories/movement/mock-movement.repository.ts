@@ -17,6 +17,7 @@ import { MovementRepository } from '@src/app/core/repositories/movement/movement
 export class MockMovementRepository extends MovementRepository {
   /** Movements registered during this session. */
   private added: readonly Movement[] = [];
+  private issued = 0;
 
   async inPeriod(period: Period, filter: MovementFilter): Promise<Result<readonly Movement[]>> {
     return Result.ok(this.matching(period, filter));
@@ -40,12 +41,17 @@ export class MockMovementRepository extends MovementRepository {
   }
 
   nextId(): string {
-    return `mv-new-${this.added.length + 1}`;
+    return `mv-new-${++this.issued}`;
   }
 
   async add(movement: Movement): Promise<Result<void>> {
     this.added = [movement, ...this.added];
     return Result.ok(undefined);
+  }
+
+  /** Forgets a movement added during this session: what deleting a mock loan does to its payments. */
+  discard(id: string): void {
+    this.added = this.added.filter((movement) => movement.id !== id);
   }
 
   /** The movements of the period that pass the filter, newest first. */

@@ -3,12 +3,13 @@ import { Text, View } from '@ng-native/components';
 import { Button } from '@src/app/shared/atoms/button/button.ts';
 import { StatusBadge } from '@src/app/shared/atoms/status-badge/status-badge.ts';
 import { IconBadge } from '@src/app/shared/molecules/icon-badge/icon-badge.ts';
-import { LOAN_STATUS, LoanStatus } from '@src/app/shared/molecules/loan-card/loan-card.ts';
+import type { LoanStatus } from '@src/app/core/entities/loan.ts';
+import { LOAN_STATUS } from '@src/app/shared/molecules/loan-card/loan-card.ts';
 
 /**
  * LoanDetailCard - the loan opened: the bank, an optional label, the state of the payments, what
- * is still owed, the monthly installment and the "Editar" and "Eliminar" actions.
- * Figures arrive already formatted.
+ * is still owed, the monthly installment and the "Editar", "Cerrar préstamo" and "Eliminar"
+ * actions. With `readOnly` only "Eliminar" is left. Figures arrive already formatted.
  *
  * @level Organism
  * @composition IconBadge, StatusBadge, Button
@@ -27,7 +28,11 @@ export class LoanDetailCard {
   readonly installment = input.required<string>();
   readonly status = input.required<LoanStatus>();
 
+  /** For a closed loan: nothing about it can change. */
+  readonly readOnly = input(false);
+
   readonly edit = output<void>();
+  readonly closeLoan = output<void>();
   readonly remove = output<void>();
 
   protected readonly badge = computed(() => LOAN_STATUS[this.status()]);

@@ -8,6 +8,7 @@ test.each([
   ['Al día', 'success'],
   ['Pendiente', 'warning'],
   ['En mora', 'danger'],
+  ['Cerrado', 'neutral'],
 ] as const)('draws the word "%s" for the %s tone', async (label, tone) => {
   await render(StatusBadge, { inputs: { label, tone } });
 

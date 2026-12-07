@@ -150,3 +150,14 @@ test('offers no way to skip the setup, in either step', async () => {
   expect(screen.getByText('Paso 2 de 2')).toBeTruthy();
   expect(skip()).toEqual([null, null, null]);
 });
+
+test('does not add a group with the name reserved for loans', async () => {
+  await renderOnboarding();
+  const user = userEvent.setup();
+
+  await user.type(screen.getByLabelText('¿Otro grupo?'), 'Préstamo');
+  await user.press(screen.getByRole('button', { name: 'Agregar' }));
+
+  expect(screen.queryByRole('checkbox', { name: 'Préstamo' })).toBeNull();
+  expect(screen.getByText('Ese nombre está reservado para los préstamos')).toBeTruthy();
+});

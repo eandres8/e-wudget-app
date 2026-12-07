@@ -226,3 +226,13 @@ test('keeps the month and the filter when the page is destroyed and created agai
   expect(screen.queryByText('Abono Nómina Mensual')).toBeNull();
   expect(screen.getByLabelText('Filtros activos')).toBeTruthy();
 });
+
+test('the new movement form offers neither the loan group nor its category', async () => {
+  await renderDashboard();
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Nuevo Movimiento')).toBeTruthy());
+
+  expect(screen.queryByText('Préstamo')).toBeNull();
+  expect(screen.queryByText('Préstamos')).toBeNull();
+});

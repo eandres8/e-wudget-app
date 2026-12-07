@@ -25,6 +25,26 @@
     <amount-field label="Valor de la cuota mensual" [(value)]="installment" />
   </form-field>
 
+  <form-field label="Día de pago" hint="Del 1 al 31">
+    <text-field
+      label="Día de pago"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 5"
+      [(value)]="dueDay"
+    />
+  </form-field>
+
+  <form-field label="Próxima cuota número" hint="Opcional. Si la dejas vacía es la 1">
+    <text-field
+      label="Próxima cuota número"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="1"
+      [(value)]="nextInstallment"
+    />
+  </form-field>
+
   @if (error()) {
   <text class="text-body-sm text-danger" accessibilityRole="alert"
     >{{ error() }}</text

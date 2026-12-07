@@ -1,5 +1,6 @@
 import { Injector, runInInjectionContext } from '@angular/core';
 import { beforeEach, expect, test } from 'vitest';
+import { Group } from '@src/app/core/entities/group.ts';
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
@@ -12,6 +13,7 @@ import { FiltersViewModel } from '@src/app/ui/dashboard/viewmodel/filters.view-m
 
 let session: DashboardSessionViewModel;
 let filters: FiltersViewModel;
+let groups: GroupRepository;
 
 beforeEach(() => {
   session = runInInjectionContext(Injector.create({ providers: [DatabaseGeneration] }), () => new DashboardSessionViewModel());
@@ -25,6 +27,7 @@ beforeEach(() => {
     ],
   });
   filters = injector.get(FiltersViewModel);
+  groups = injector.get(GroupRepository);
 });
 
 test('opens with the applied filter as the draft', () => {
@@ -35,11 +38,19 @@ test('opens with the applied filter as the draft', () => {
   expect(filters.kind()).toBe('expense');
 });
 
-test('offers the groups registered in the app', async () => {
+test('offers the groups registered in the app and the loan one', async () => {
   filters.open();
   await new Promise((resolve) => setTimeout(resolve, 0));
 
-  expect(filters.groups()).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
+  expect(filters.groups()).toEqual(['Mi Casa', 'Familia', 'Arriendo', 'Préstamo']);
+});
+
+test('does not repeat the loan group when the user already had one by that name', async () => {
+  await groups.add(new Group('old', 'Préstamo', 'Grupo personalizado', 'home'));
+  filters.open();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(filters.groups()).toEqual(['Mi Casa', 'Familia', 'Arriendo', 'Préstamo']);
 });
 
 test('choosing changes the draft but not the session until applied', () => {

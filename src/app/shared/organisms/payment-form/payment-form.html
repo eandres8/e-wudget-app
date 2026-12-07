@@ -12,8 +12,22 @@
     <text class="font-display-semibold text-headline-sm text-primary">{{ amount() }}</text>
   </view>
 
+  <form-field label="Saldo después del pago">
+    <amount-field label="Saldo después del pago" [(value)]="balance" />
+  </form-field>
+
+  @if (error()) {
+  <text class="text-body-sm text-danger" accessibilityRole="alert">{{ error() }}</text>
+  }
+
   <view class="gap-1 pt-1">
-    <button label="Confirmar pago" icon="check_circle" elevated (press)="confirmed.emit()"></button>
-    <button label="Cancelar" variant="ghost" (press)="cancelled.emit()"></button>
+    <button
+      label="Confirmar pago"
+      icon="check_circle"
+      elevated
+      [disabled]="busy()"
+      (press)="confirm()"
+    ></button>
+    <button label="Cancelar" variant="ghost" [disabled]="busy()" (press)="cancelled.emit()"></button>
   </view>
 </view>

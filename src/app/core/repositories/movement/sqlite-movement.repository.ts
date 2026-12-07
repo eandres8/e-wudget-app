@@ -5,6 +5,7 @@ import type { Movement } from '@src/app/core/entities/movement.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
 import {
+  movementInsert,
   toBalanceSummary,
   toMovement,
   type BalanceModel,
@@ -70,17 +71,7 @@ export class SqliteMovementRepository extends MovementRepository {
   }
 
   add(movement: Movement): Promise<Result<void>> {
-    return this.storage.run(
-      `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      movement.id,
-      movement.concept,
-      movement.amount.pesos,
-      movement.kind,
-      movement.group,
-      movement.detail,
-      movement.icon,
-      movement.occurredAt.getTime(),
-    );
+    const { sql, params } = movementInsert(movement);
+    return this.storage.run(sql, ...params);
   }
 }

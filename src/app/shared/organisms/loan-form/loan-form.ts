@@ -6,8 +6,9 @@ import { AmountField } from '@src/app/shared/molecules/amount-field/amount-field
 import { FormField } from '@src/app/shared/molecules/form-field/form-field.ts';
 
 /**
- * LoanForm - the fields to register a loan: bank, an optional label, what is still owed and the
- * monthly installment. State lives in the view model.
+ * LoanForm - the fields to register a loan: bank, an optional label, what is still owed, the
+ * monthly installment, the day it is paid on and the number of the next one. State lives in the
+ * view model.
  *
  * @level Organism
  * @composition FormField, TextField, AmountField, Button
@@ -27,6 +28,8 @@ export class LoanForm {
   readonly label = model('');
   readonly pending = model('');
   readonly installment = model('');
+  readonly dueDay = model('');
+  readonly nextInstallment = model('');
 
   readonly submitted = output<void>();
   readonly cancelled = output<void>();

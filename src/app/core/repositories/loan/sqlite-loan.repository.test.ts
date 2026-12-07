@@ -1,0 +1,134 @@
+import { Injector, runInInjectionContext } from '@angular/core';
+import { openDatabasesWith } from '@ng-native/expo/database';
+import { memoryDatabase } from '@ng-native/testing';
+import { afterEach, beforeEach, expect, test } from 'vitest';
+
+import { Loan } from '@src/app/core/entities/loan.ts';
+import { Money } from '@src/app/core/entities/money.ts';
+import { Movement } from '@src/app/core/entities/movement.ts';
+import { SqliteLoanRepository } from '@src/app/core/repositories/loan/sqlite-loan.repository.ts';
+import { StorageService } from '@src/app/core/services/storage.service.ts';
+import { fromIsoDate, toIsoDate } from '@src/app/core/utils/calendar.ts';
+import { appDatabase } from '@src/app/database/app.database.ts';
+
+let restore: () => void;
+let storage: StorageService;
+let repository: SqliteLoanRepository;
+
+beforeEach(() => {
+  restore = openDatabasesWith(() => memoryDatabase());
+  const injector = Injector.create({ providers: [StorageService] });
+  storage = injector.get(StorageService);
+  repository = runInInjectionContext(injector, () => new SqliteLoanRepository());
+});
+afterEach(async () => {
+  await appDatabase.close();
+  restore();
+});
+
+const loan = new Loan({
+  id: 'l1',
+  bank: 'Bancolombia',
+  label: 'Libre inversión',
+  pending: Money.of(14_200_000),
+  installment: Money.of(620_000),
+  dueDay: 31,
+  nextInstallment: 13,
+  nextDueOn: fromIsoDate('2027-01-31'),
+  createdAt: new Date(1000),
+});
+
+const movement = (id: string) =>
+  new Movement({
+    id,
+    concept: 'Cuota #13',
+    amount: Money.of(620_000),
+    kind: 'expense',
+    group: 'Préstamo',
+    detail: 'Bancolombia',
+    icon: 'account_balance',
+    occurredAt: new Date(2000),
+  });
+
+const paid = () => {
+  const result = loan.pay(Money.of(13_700_000));
+  if (!result.isOk) throw result.error;
+  return result.data.loan;
+};
+
+const stored = async () => {
+  const result = await repository.byId('l1');
+  return result.isOk ? result.data : undefined;
+};
+
+const movementCount = async () => {
+  const row = await storage.first<{ total: number }>('SELECT COUNT(*) AS total FROM movement');
+  return row.isOk ? row.data?.total : undefined;
+};
+
+test('adds a loan and reads it back', async () => {
+  expect((await repository.add(loan)).isOk).toBe(true);
+
+  const read = await stored();
+  expect(read?.bank).toBe('Bancolombia');
+  expect(read?.pending.pesos).toBe(14_200_000);
+  expect([read?.dueDay, read?.nextInstallment, read?.isClosed]).toEqual([31, 13, false]);
+  expect(read && toIsoDate(read.nextDueOn)).toBe('2027-01-31');
+  const all = await repository.all();
+  expect(all.isOk && all.data.map((item) => item.id)).toEqual(['l1']);
+});
+
+test('answers with nothing for an unknown id', async () => {
+  expect(await repository.byId('nope')).toEqual({ isOk: true, data: undefined });
+});
+
+test('records a payment with its movement', async () => {
+  await repository.add(loan);
+
+  expect((await repository.recordPayment(paid(), movement('m1'), 13)).isOk).toBe(true);
+
+  expect((await stored())?.nextInstallment).toBe(14);
+  const payments = await repository.paymentsOf('l1');
+  expect(payments.isOk && payments.data.map((p) => [p.installmentNumber, p.amount.pesos])).toEqual([
+    [13, 620_000],
+  ]);
+});
+
+test('a payment that cannot be saved changes nothing', async () => {
+  await repository.add(loan);
+  await storage.run(
+    `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
+     VALUES ('before', 'Cuota #13', 1, 'expense', 'Préstamo', '', 'x', 1, 'l1', 13)`,
+  );
+
+  expect((await repository.recordPayment(paid(), movement('m1'), 13)).isOk).toBe(false);
+
+  expect((await stored())?.nextInstallment).toBe(13);
+  expect((await stored())?.pending.pesos).toBe(14_200_000);
+  expect(await movementCount()).toBe(1);
+});
+
+test('removes the loan and its payments, and no other movement', async () => {
+  await repository.add(loan);
+  await repository.recordPayment(paid(), movement('m1'), 13);
+  await storage.run(
+    `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at)
+     VALUES ('other', 'Luz', 1, 'expense', 'Mi Casa', '', 'bolt', 1)`,
+  );
+
+  expect((await repository.remove('l1')).isOk).toBe(true);
+
+  expect(await stored()).toBeUndefined();
+  expect(await movementCount()).toBe(1);
+});
+
+test('a removal that cannot complete keeps the loan and its payments', async () => {
+  await repository.add(loan);
+  await repository.recordPayment(paid(), movement('m1'), 13);
+  await storage.run("CREATE TRIGGER keep_loan BEFORE DELETE ON loan BEGIN SELECT RAISE(ABORT, 'no'); END");
+
+  expect((await repository.remove('l1')).isOk).toBe(false);
+
+  expect(await stored()).toBeDefined();
+  expect(await movementCount()).toBe(1);
+});

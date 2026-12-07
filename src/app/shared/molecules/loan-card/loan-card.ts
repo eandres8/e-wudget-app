@@ -1,16 +1,15 @@
 import { Component, computed, input } from '@angular/core';
 import { Text, View } from '@ng-native/components';
+import type { LoanStatus } from '@src/app/core/entities/loan.ts';
 import { StatusBadge, StatusTone } from '@src/app/shared/atoms/status-badge/status-badge.ts';
 import { IconBadge } from '@src/app/shared/molecules/icon-badge/icon-badge.ts';
-
-/** How far along the payments of a loan are, in the words the card shows. */
-export type LoanStatus = 'current' | 'pending' | 'overdue';
 
 /** The word and tone each state is shown with. */
 export const LOAN_STATUS: Record<LoanStatus, { label: string; tone: StatusTone }> = {
   current: { label: 'Al día', tone: 'success' },
   pending: { label: 'Pendiente', tone: 'warning' },
   overdue: { label: 'En mora', tone: 'danger' },
+  closed: { label: 'Cerrado', tone: 'neutral' },
 };
 
 /**

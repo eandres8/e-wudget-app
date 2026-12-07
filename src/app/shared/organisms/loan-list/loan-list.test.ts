@@ -55,3 +55,29 @@ test('emits open with the id of the pressed card', async () => {
   expect(open).toHaveBeenCalledTimes(1);
   expect(open).toHaveBeenCalledWith('b');
 });
+
+test('says there are no active loans, keeping both ways to add one', async () => {
+  await render(LoanList, { inputs: { rows: [] } });
+
+  expect(screen.getByText('No tienes préstamos activos')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Nuevo' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Registrar nuevo préstamo' })).toBeTruthy();
+});
+
+test('lists the closed loans in their own section, and opens them', async () => {
+  const open = vi.fn();
+  const closed: LoanRow = { ...rows[0], id: 'z', bank: 'BBVA', status: 'closed' };
+  await render(LoanList, { inputs: { rows: [], closedRows: [closed] }, on: { open } });
+
+  expect(screen.getByText('Cerrados')).toBeTruthy();
+  expect(screen.getByText('Cerrado')).toBeTruthy();
+  await userEvent.setup().press(screen.getByRole('button', { name: 'BBVA' }));
+  expect(open).toHaveBeenCalledWith('z');
+});
+
+test('draws no "Cerrados" section without closed loans', async () => {
+  await render(LoanList, { inputs: { rows } });
+
+  expect(screen.queryByText('Cerrados')).toBeNull();
+  expect(screen.queryByText('No tienes préstamos activos')).toBeNull();
+});

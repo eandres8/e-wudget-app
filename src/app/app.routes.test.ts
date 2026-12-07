@@ -4,6 +4,7 @@ import { NativeStackOutlet, provideNativeRouter } from '@ng-native/router';
 import { expect, test } from 'vitest';
 import { render, screen } from '@ng-native/testing';
 import { routes } from '@src/app/app.routes.ts';
+import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 
 @Component({
   selector: 'routes-probe',
@@ -24,10 +25,12 @@ test('loan/:id sits beside the tabs, not inside them', () => {
 });
 
 test('opens the detail of the id in the url, with no bottom bar', async () => {
-  await render(Probe, { providers: [provideNativeRouter(routes, withComponentInputBinding())] });
+  await render(Probe, {
+    providers: [provideCoreMocks(), provideNativeRouter(routes, withComponentInputBinding())],
+  });
 
   expect(await screen.findByRole('header', { name: 'Detalle del Préstamo' })).toBeTruthy();
-  expect(screen.getByText('Davivienda')).toBeTruthy();
+  expect(await screen.findByText('Davivienda')).toBeTruthy();
   expect(screen.getByText('Cuota #18')).toBeTruthy();
   expect(screen.queryByText('Inicio')).toBeNull();
   expect(screen.queryByText('Ajustes')).toBeNull();

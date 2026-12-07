@@ -51,7 +51,7 @@ test('an old install applies only the missing migrations', async () => {
   const db = await databaseAt(3, '');
   const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
   await openOn(db);
-  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1]);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1]);
   ups.forEach((up) => up.mockRestore());
   expect(await versionOf(db)).toBe(latest);
 });
@@ -130,4 +130,43 @@ test('a failing migration rolls back, keeps the version and reports the error', 
   expect(
     await db.getFirstAsync(`SELECT name FROM sqlite_master WHERE name = 'half_done'`),
   ).toBeNull();
+});
+
+const grouped = (id: string) =>
+  `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at)
+   VALUES ('${id}', 'Mercado', 5000, 'expense', 'Mi Casa', 'semana', 'cart', 1700000000000);`;
+
+test('upgrading a version 4 database keeps its movements, without a loan', async () => {
+  const db = await databaseAt(4, grouped('m1'));
+  await openOn(db);
+
+  expect(
+    await db.getFirstAsync(
+      `SELECT concept, amount, group_name, loan_id, installment_number FROM movement WHERE id = 'm1'`,
+    ),
+  ).toEqual({ concept: 'Mercado', amount: 5000, group_name: 'Mi Casa', loan_id: null, installment_number: null });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM loan')).toEqual({ total: 0 });
+});
+
+const payment = (id: string, number: number) =>
+  `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
+   VALUES ('${id}', 'Cuota', 100, 'expense', 'Préstamo', 'Banco', 'account_balance', 1, 'l1', ${number});`;
+
+test('an installment of a loan cannot be recorded twice', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  await db.execAsync(`INSERT INTO loan VALUES ('l1', 'Banco', '', 1000, 100, 5, 1, '2026-12-05', 1, NULL);`);
+  await db.execAsync(payment('p1', 1));
+
+  await expect(db.execAsync(payment('p2', 1))).rejects.toThrow(/UNIQUE/);
+  await db.execAsync(payment('p3', 2));
+});
+
+test('any number of movements can have no loan', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+
+  await db.execAsync(grouped('m1') + grouped('m2'));
+
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 2 });
 });

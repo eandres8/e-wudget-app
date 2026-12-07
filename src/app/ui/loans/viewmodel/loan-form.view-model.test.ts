@@ -1,81 +1,104 @@
-import { beforeEach, expect, test } from 'vitest';
+import { Injector } from '@angular/core';
+import { beforeEach, expect, test, vi } from 'vitest';
+import { provideCoreMocks } from '@src/app/core/core.providers.ts';
+import { LoanRepository } from '@src/app/core/repositories/loan/loan.repository.ts';
+import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { LoanFormViewModel } from '@src/app/ui/loans/viewmodel/loan-form.view-model.ts';
-import { findMockLoan } from '@src/app/ui/loans/viewmodel/loans.mock.ts';
 
 let form: LoanFormViewModel;
+let repository: LoanRepository;
 
-const fill = (bank: string, pending: string, installment: string, label = '') => {
+const fill = (bank: string, pending: string, installment: string, dueDay = '10', label = '') => {
   form.bank.set(bank);
   form.pending.set(pending);
   form.installment.set(installment);
+  form.dueDay.set(dueDay);
   form.label.set(label);
 };
 
+const fields = () => [
+  form.bank(),
+  form.label(),
+  form.pending(),
+  form.installment(),
+  form.dueDay(),
+  form.nextInstallment(),
+];
+
+const EMPTY = ['', '', '', '', '', ''];
+
+const stored = async () => {
+  const all = await repository.all();
+  return all.isOk ? all.data : [];
+};
+
+const bancolombia = async () => (await stored()).find((loan) => loan.id === 'bancolombia')!;
+
 beforeEach(() => {
-  form = new LoanFormViewModel();
+  const injector = Injector.create({ providers: [provideCoreMocks(), LoanFormViewModel] as never });
+  form = injector.get(LoanFormViewModel);
+  repository = injector.get(LoanRepository);
   form.open();
 });
 
-test('opens with every field empty and no error', () => {
+test('opens with every field empty, no error and its own wording', () => {
   expect(form.visible()).toBe(true);
-  expect([form.bank(), form.label(), form.pending(), form.installment(), form.error()]).toEqual(['', '', '', '', '']);
-});
-
-test('names what is missing and stays open', () => {
-  fill('', '', '');
-
-  expect(form.submit()).toBe(false);
-
-  expect(form.error()).toBe('Falta completar: banco, valor pendiente, cuota mensual');
-  expect(form.visible()).toBe(true);
-});
-
-test('asks only for the field that is missing', () => {
-  fill('Davivienda', '7850000', '');
-
-  expect(form.submit()).toBe(false);
-
-  expect(form.error()).toBe('Falta completar: cuota mensual');
-});
-
-test('treats a blank bank and a zero amount as missing', () => {
-  fill('   ', '0', '000');
-
-  expect(form.submit()).toBe(false);
-
-  expect(form.error()).toBe('Falta completar: banco, valor pendiente, cuota mensual');
-});
-
-test('does not ask for the label', () => {
-  fill('Davivienda', '7850000', '340000', '');
-
-  expect(form.submit()).toBe(true);
-
+  expect(fields()).toEqual(EMPTY);
   expect(form.error()).toBe('');
+  expect([form.eyebrow(), form.title(), form.submitLabel()]).toEqual([
+    'Crédito a mi nombre',
+    'Nuevo Préstamo',
+    'Guardar Préstamo',
+  ]);
 });
 
-test('closes and clears the fields after a valid submit', () => {
-  fill('Davivienda', '7850000', '340000', 'Crédito vehículo');
+test('names what is missing and stays open', async () => {
+  fill('', '', '', '');
 
-  expect(form.submit()).toBe(true);
+  expect(await form.submit()).toBe(false);
+
+  expect(form.error()).toBe('Falta completar: banco, valor pendiente, cuota mensual, día de pago');
+  expect(form.visible()).toBe(true);
+});
+
+test('a valid submit stores the loan, closes and clears the fields', async () => {
+  fill('BBVA', '5000000', '250000', '10');
+
+  expect(await form.submit()).toBe(true);
 
   expect(form.visible()).toBe(false);
-  expect([form.bank(), form.label(), form.pending(), form.installment()]).toEqual(['', '', '', '']);
+  expect(fields()).toEqual(EMPTY);
+  const added = (await stored()).at(-1)!;
+  expect([added.bank, added.label, added.pending.pesos, added.dueDay, added.nextInstallment]).toEqual([
+    'BBVA', '', 5_000_000, 10, 1,
+  ]);
 });
 
-test('closing leaves nothing to keep and the next opening starts clean', () => {
-  fill('Davivienda', '7850000', '340000');
-  form.submit();
-  form.close();
-  form.open();
+test('a failed save keeps the sheet open with what was typed', async () => {
+  vi.spyOn(repository, 'add').mockResolvedValue(Result.fail(new Error('disk')));
+  fill('BBVA', '5000000', '250000', '10', 'Vehículo');
+
+  expect(await form.submit()).toBe(false);
 
   expect(form.visible()).toBe(true);
-  expect(form.bank()).toBe('');
-  expect(form.error()).toBe('');
+  expect(form.error()).toBe('No se pudo guardar el préstamo. Intenta de nuevo.');
+  expect(fields()).toEqual(['BBVA', 'Vehículo', '5000000', '250000', '10', '']);
 });
 
-test('clears a stale error when it is opened again', () => {
-  form.submit();
+test('submitting twice at once stores one loan, and cannot be closed meanwhile', async () => {
+  fill('BBVA', '5000000', '250000');
+
+  const first = form.submit();
+  const second = form.submit();
+  form.close();
+  expect(form.visible()).toBe(true);
+
+  expect(await Promise.all([first, second])).toEqual([true, false]);
+  expect(await stored()).toHaveLength(4);
+});
+
+test('clears a stale error when it is opened again', async () => {
+  await form.submit();
   expect(form.error()).not.toBe('');
 
   form.close();
@@ -84,25 +107,18 @@ test('clears a stale error when it is opened again', () => {
   expect(form.error()).toBe('');
 });
 
-test('opens in register mode with its own wording', () => {
-  expect([form.eyebrow(), form.title(), form.submitLabel()]).toEqual([
-    'Crédito a mi nombre',
-    'Nuevo Préstamo',
-    'Guardar Préstamo',
-  ]);
-});
+test('edit preloads every field and words the sheet for editing', async () => {
+  const loan = await bancolombia();
 
-const bancolombia = findMockLoan('bancolombia')!;
+  form.edit(loan);
 
-test('edit preloads the four fields and words the sheet for editing', () => {
-  form.edit(bancolombia);
-
-  expect(form.visible()).toBe(true);
-  expect([form.bank(), form.label(), form.pending(), form.installment()]).toEqual([
+  expect(fields()).toEqual([
     'Bancolombia',
     'Crédito de libre inversión',
     '14200000',
     '620000',
+    '5',
+    '13',
   ]);
   expect([form.eyebrow(), form.title(), form.submitLabel()]).toEqual([
     'Actualizar información',
@@ -111,36 +127,34 @@ test('edit preloads the four fields and words the sheet for editing', () => {
   ]);
 });
 
-test('edit shares the validation: an emptied bank keeps the sheet open', () => {
-  form.edit(bancolombia);
+test('a valid edit changes that loan and adds none', async () => {
+  form.edit(await bancolombia());
+  form.installment.set('700000');
+
+  expect(await form.submit()).toBe(true);
+
+  expect((await bancolombia()).installment.pesos).toBe(700_000);
+  expect(await stored()).toHaveLength(3);
+});
+
+test('edit shares the validation: an emptied bank keeps the sheet open', async () => {
+  form.edit(await bancolombia());
   form.bank.set('');
 
-  expect(form.submit()).toBe(false);
+  expect(await form.submit()).toBe(false);
 
   expect(form.error()).toBe('Falta completar: banco');
   expect(form.visible()).toBe(true);
 });
 
-test('a valid edit closes the sheet', () => {
-  form.edit(bancolombia);
-  form.installment.set('700000');
-
-  expect(form.submit()).toBe(true);
-
-  expect(form.visible()).toBe(false);
-});
-
-test('closing an edit and opening to register starts empty again', () => {
-  form.edit(bancolombia);
+test('closing an edit and opening to register adds a new loan', async () => {
+  form.edit(await bancolombia());
   form.close();
-  expect(form.visible()).toBe(false);
-
   form.open();
+  expect(fields()).toEqual(EMPTY);
 
-  expect([form.bank(), form.pending(), form.title(), form.submitLabel()]).toEqual([
-    '',
-    '',
-    'Nuevo Préstamo',
-    'Guardar Préstamo',
-  ]);
+  fill('BBVA', '1', '1');
+  await form.submit();
+
+  expect(await stored()).toHaveLength(4);
 });

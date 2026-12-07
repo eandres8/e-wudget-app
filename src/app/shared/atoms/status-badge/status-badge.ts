@@ -1,12 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { Text, View } from '@ng-native/components';
 
-export type StatusTone = 'success' | 'warning' | 'danger';
+export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral';
 
 const LOOKS: Record<StatusTone, { box: string; text: string }> = {
   success: { box: 'bg-success/10', text: 'text-success' },
   warning: { box: 'bg-warning/10', text: 'text-warning' },
   danger: { box: 'bg-danger/10', text: 'text-danger' },
+  neutral: { box: 'bg-on-surface-variant/10', text: 'text-on-surface-variant' },
 };
 
 /**

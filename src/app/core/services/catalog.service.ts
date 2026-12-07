@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 
+import { RESERVED_GROUP_MESSAGE, isReservedGroupName } from '@src/app/core/constants/loan-payment.ts';
 import { Group } from '@src/app/core/entities/group.ts';
 import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
@@ -37,6 +38,11 @@ export class CatalogService {
 
     const current = draft.id ? all.data.find((group) => group.id === draft.id) : undefined;
     if (draft.id && !current) return Result.fail(new Error('El grupo ya no existe'));
+
+    // A group already called that way (from before the name was reserved) may keep it.
+    if (isReservedGroupName(draft.name) && current?.name !== draft.name.trim()) {
+      return Result.fail(new Error(RESERVED_GROUP_MESSAGE));
+    }
 
     const group = Group.create(
       current?.id ?? uniqueId(draft.name, all.data),

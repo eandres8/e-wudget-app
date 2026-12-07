@@ -22,6 +22,16 @@
           >
           <text class="font-body text-body-md text-on-surface-variant">{{ message() }}</text>
         </view>
+        @if (details().length > 0) {
+          <view class="gap-1.5 rounded-md border border-outline/40 bg-background p-3">
+            @for (detail of details(); track detail.label) {
+              <view class="flex-row justify-between gap-3">
+                <text class="font-body text-body-sm text-on-surface-variant">{{ detail.label }}</text>
+                <text class="shrink font-body-semibold text-body-sm text-on-surface">{{ detail.value }}</text>
+              </view>
+            }
+          </view>
+        }
         @if (confirmationText(); as required) {
           <view class="gap-2">
             <text class="font-body text-body-md text-on-surface-variant">

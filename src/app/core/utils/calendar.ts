@@ -75,3 +75,33 @@ export function monthAbbreviation(month: number): string {
   const name = format(moment({ year: 2000, month, day: 1 }), 'LLL', { locale: es }).replace('.', '');
   return `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 }
+
+/** The `day` of that month, or the month's last day when it has fewer. `month` is 1 to 12. */
+export function dayOfMonth(year: number, month: number, day: number): Moment {
+  const lastDay = new Date(year, month, 0).getDate();
+  return moment({ year, month, day: Math.min(day, lastDay) });
+}
+
+/** The first date on or after `from` that falls on `day`, clamped to the month's end. */
+export function nextDayOfMonth(day: number, from: Moment): Moment {
+  const thisMonth = dayOfMonth(from.getFullYear(), from.getMonth() + 1, day);
+  if (diffInCalendarDays(thisMonth, from) >= 0) return thisMonth;
+  const next = addMonthsTo(startOfMonthOf(from), 1);
+  return dayOfMonth(next.getFullYear(), next.getMonth() + 1, day);
+}
+
+/** `05 Dic 2026`. */
+export function formatDate(value: Moment): string {
+  return `${formatDayMonth(value)} ${value.getFullYear()}`;
+}
+
+/** `2026-12-05`: a date without a time, so it stays the same day in any time zone. */
+export function toIsoDate(value: Moment): string {
+  return format(value, 'yyyy-MM-dd');
+}
+
+/** Local midnight of a `2026-12-05` date. */
+export function fromIsoDate(value: string): Moment {
+  const [year, month, day] = value.split('-').map(Number);
+  return moment({ year, month, day });
+}

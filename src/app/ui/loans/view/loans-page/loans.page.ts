@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Text } from '@ng-native/components';
 import { BottomSheet } from '@src/app/shared/organisms/bottom-sheet/bottom-sheet.ts';
 import { LoanForm } from '@src/app/shared/organisms/loan-form/loan-form.ts';
 import { LoanList } from '@src/app/shared/organisms/loan-list/loan-list.ts';
@@ -11,7 +12,7 @@ import { LoansViewModel } from '@src/app/ui/loans/viewmodel/loans.view-model.ts'
 /** The loans in the user's name. Binds the loans view model to its organisms. */
 @Component({
   selector: 'loans-page',
-  imports: [BottomSheet, DashboardTemplate, LoanForm, LoanList, LoanSummary, PageHeader],
+  imports: [BottomSheet, DashboardTemplate, LoanForm, LoanList, LoanSummary, PageHeader, Text],
   providers: [LoanFormViewModel, LoansViewModel],
   host: { style: 'flex: 1' },
   templateUrl: './loans.page.html',

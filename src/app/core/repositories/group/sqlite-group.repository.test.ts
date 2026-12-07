@@ -74,3 +74,23 @@ test('forgets what it cached when the database is reset', async () => {
 
   expect(await namesOf(repo)).toEqual([]);
 });
+
+test('renaming a group called "Préstamo" leaves the loan payments there', async () => {
+  const storage = runInInjectionContext(injector(), () => new StorageService());
+  const repo = repository();
+  await repo.add(new Group('own', 'Préstamo', 'Grupo personalizado', 'cottage'));
+  await storage.run("INSERT INTO loan VALUES ('l1', 'Banco', '', 1000, 100, 5, 2, '2026-12-05', 1, NULL)");
+  await storage.run(
+    `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
+     VALUES ('payment', 'Cuota #1', 100, 'expense', 'Préstamo', 'Banco', 'account_balance', 1, 'l1', 1),
+            ('own', 'Luz', 10, 'expense', 'Préstamo', '', 'bolt', 1, NULL, NULL)`,
+  );
+
+  await repo.update(new Group('own', 'Deudas', 'Grupo personalizado', 'cottage'));
+
+  const rows = await storage.all('SELECT id, group_name FROM movement ORDER BY id');
+  expect(rows.isOk && rows.data).toEqual([
+    { id: 'own', group_name: 'Deudas' },
+    { id: 'payment', group_name: 'Préstamo' },
+  ]);
+});

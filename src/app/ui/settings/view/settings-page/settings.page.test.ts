@@ -218,3 +218,10 @@ test('pressing twice resets once', async () => {
   await waitFor(() => expect(generation.value()).toBe(1));
   expect(reset.calls).toBe(1);
 });
+
+test('warns that the loans are lost too, on the card and in the dialog', async () => {
+  await askToDelete();
+
+  expect(screen.getByText(/con tus movimientos y préstamos/)).toBeTruthy();
+  expect(screen.getByText(/grupos, servicios, movimientos y préstamos/)).toBeTruthy();
+});

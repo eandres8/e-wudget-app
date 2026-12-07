@@ -33,6 +33,33 @@ export function toMovement(model: MovementModel): Movement {
   });
 }
 
+/**
+ * The statement that stores a movement, for whoever needs it alone or inside a transaction.
+ * `payment` links it to the loan installment it paid.
+ */
+export function movementInsert(
+  movement: Movement,
+  payment?: { loanId: string; installmentNumber: number },
+): { sql: string; params: (string | number | null)[] } {
+  return {
+    sql: `INSERT INTO movement
+            (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    params: [
+      movement.id,
+      movement.concept,
+      movement.amount.pesos,
+      movement.kind,
+      movement.group,
+      movement.detail,
+      movement.icon,
+      movement.occurredAt.getTime(),
+      payment?.loanId ?? null,
+      payment?.installmentNumber ?? null,
+    ],
+  };
+}
+
 export function toBalanceSummary(model: BalanceModel | null): BalanceSummary {
   return new BalanceSummary(
     Money.of(model?.income ?? 0),

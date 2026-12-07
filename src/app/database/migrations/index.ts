@@ -4,6 +4,7 @@ import { initialSchema } from '@src/app/database/migrations/001-initial-schema.t
 import { seedPlaces } from '@src/app/database/migrations/002-seed-places.ts';
 import { servicesAndSettings } from '@src/app/database/migrations/003-services-and-settings.ts';
 import { placesToGroups } from '@src/app/database/migrations/004-places-to-groups.ts';
+import { loans } from '@src/app/database/migrations/005-loans.ts';
 
 /**
  * The schema, one step per version, in order. A step already applied on a device is never edited:
@@ -15,4 +16,5 @@ export const migrations: readonly Migration[] = [
   seedPlaces,
   servicesAndSettings,
   placesToGroups,
+  loans,
 ];

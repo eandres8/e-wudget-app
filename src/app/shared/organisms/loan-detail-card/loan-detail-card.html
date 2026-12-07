@@ -27,18 +27,31 @@
     </view>
   </view>
 
-  <view class="flex-row gap-2.5 border-t border-outline/40 pt-3">
-    <view class="flex-1">
-      <button label="Editar" icon="edit" [compact]="true" (press)="edit.emit()"></button>
+  <view class="gap-2.5 border-t border-outline/40 pt-3">
+    <view class="flex-row gap-2.5">
+      @if (!readOnly()) {
+      <view class="flex-1">
+        <button label="Editar" icon="edit" [compact]="true" (press)="edit.emit()"></button>
+      </view>
+      }
+      <view class="flex-1">
+        <button
+          label="Eliminar"
+          icon="delete"
+          variant="danger-soft"
+          [compact]="true"
+          (press)="remove.emit()"
+        ></button>
+      </view>
     </view>
-    <view class="flex-1">
-      <button
-        label="Eliminar"
-        icon="delete"
-        variant="danger-soft"
-        [compact]="true"
-        (press)="remove.emit()"
-      ></button>
-    </view>
+    @if (!readOnly()) {
+    <button
+      label="Cerrar préstamo"
+      icon="lock"
+      variant="ghost"
+      [compact]="true"
+      (press)="closeLoan.emit()"
+    ></button>
+    }
   </view>
 </view>

@@ -39,3 +39,21 @@ test('emits edit and remove from their actions', async () => {
   expect(edit).toHaveBeenCalledTimes(1);
   expect(remove).toHaveBeenCalledTimes(1);
 });
+
+test('emits closeLoan from "Cerrar préstamo"', async () => {
+  const closeLoan = vi.fn();
+  await render(LoanDetailCard, { inputs, on: { closeLoan } });
+
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Cerrar préstamo' }));
+
+  expect(closeLoan).toHaveBeenCalledTimes(1);
+});
+
+test('read only, it offers nothing but "Eliminar"', async () => {
+  await render(LoanDetailCard, { inputs: { ...inputs, status: 'closed' as const, readOnly: true } });
+
+  expect(screen.getByText('Cerrado')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Eliminar' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Editar' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Cerrar préstamo' })).toBeNull();
+});

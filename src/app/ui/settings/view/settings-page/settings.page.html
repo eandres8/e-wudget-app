@@ -83,7 +83,7 @@
 @if (vm.databaseInfo(); as info) {
   <confirm-dialog
     title="Eliminar base de datos"
-    message="Se borrarán todos tus grupos, servicios y movimientos de este dispositivo. Esta acción no se puede deshacer."
+    message="Se borrarán todos tus grupos, servicios, movimientos y préstamos de este dispositivo. Esta acción no se puede deshacer."
     confirmLabel="Eliminar"
     [confirmationText]="info.fileName"
     [busy]="vm.databaseRemovalBusy()"

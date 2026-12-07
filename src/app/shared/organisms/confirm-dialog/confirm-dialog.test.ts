@@ -106,3 +106,27 @@ test('shows the error as an alert', async () => {
   expect(screen.getByRole('alert')).toBeTruthy();
   expect(screen.getByText('No se pudo.')).toBeTruthy();
 });
+
+test('lists the details under the message', async () => {
+  const details = [
+    { label: 'Saldo pendiente', value: '$14.200.000' },
+    { label: 'Pagos', value: '4' },
+  ];
+  await render(ConfirmDialog, { inputs: { ...inputs, visible: true, details } });
+
+  for (const { label, value } of details) {
+    expect(screen.getByText(label)).toBeTruthy();
+    expect(screen.getByText(value)).toBeTruthy();
+  }
+});
+
+test('without details it draws only the title, the message and the actions', async () => {
+  await render(ConfirmDialog, { inputs: { ...inputs, visible: true } });
+
+  expect(screen.getAllByText(/./).map((node) => node.children[0].props.text)).toEqual([
+    'Eliminar préstamo',
+    '¿Eliminar el préstamo de Davivienda?',
+    'Eliminar',
+    'Cancelar',
+  ]);
+});

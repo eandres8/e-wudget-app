@@ -1,12 +1,25 @@
 <dashboard-template>
   <page-header title="Mis Préstamos" [hasNotifications]="true" />
+  @if (vm.status() === 'error') {
+  <text accessibilityRole="alert" class="text-center font-body text-body-md text-danger"
+    >No se pudieron cargar tus préstamos.</text
+  >
+  } @else {
   <loan-summary
     [pending]="vm.pendingTotal()"
     [installment]="vm.installmentTotal()"
     [activeLabel]="vm.activeLabel()"
     [entitiesLabel]="vm.entitiesLabel()"
   />
-  <loan-list [rows]="vm.rows()" (add)="form.open()" (open)="vm.open($event)" />
+  @if (vm.status() === 'ready') {
+  <loan-list
+    [rows]="vm.rows()"
+    [closedRows]="vm.closedRows()"
+    (add)="form.open()"
+    (open)="vm.open($event)"
+  />
+  }
+  }
 </dashboard-template>
 
 <bottom-sheet
@@ -22,6 +35,8 @@
     [(label)]="form.label"
     [(pending)]="form.pending"
     [(installment)]="form.installment"
+    [(dueDay)]="form.dueDay"
+    [(nextInstallment)]="form.nextInstallment"
     (submitted)="form.submit()"
     (cancelled)="form.close()"
   />

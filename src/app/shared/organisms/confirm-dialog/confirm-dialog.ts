@@ -3,9 +3,16 @@ import { Modal, Pressable, SafeAreaProvider, Text, View } from '@ng-native/compo
 import { Button } from '@src/app/shared/atoms/button/button.ts';
 import { TextField } from '@src/app/shared/atoms/text-field/text-field.ts';
 
+export interface ConfirmDetail {
+  readonly label: string;
+  readonly value: string;
+}
+
 /**
  * ConfirmDialog - a centred question over a dimmed backdrop, with "Cancelar" and a destructive
  * action. Pressing outside or the Android back button cancels. Nothing is drawn while hidden.
+ *
+ * `details` lists what the action touches, as label and value rows under the message.
  *
  * With `confirmationText` the action stays disabled until the user types that text exactly (case
  * matters, surrounding spaces do not): the confirmation for what cannot be undone. `busy` locks
@@ -24,6 +31,7 @@ import { TextField } from '@src/app/shared/atoms/text-field/text-field.ts';
 export class ConfirmDialog {
   readonly title = input.required<string>();
   readonly message = input.required<string>();
+  readonly details = input<readonly ConfirmDetail[]>([]);
   readonly visible = input(false);
   readonly confirmLabel = input('Eliminar');
   readonly cancelLabel = input('Cancelar');

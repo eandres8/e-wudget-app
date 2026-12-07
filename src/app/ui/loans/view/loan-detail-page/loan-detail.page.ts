@@ -16,7 +16,7 @@ import { LoanFormViewModel } from '@src/app/ui/loans/viewmodel/loan-form.view-mo
 
 /**
  * One loan opened: its figures, the installment to pay and the payments made, with the flows to
- * pay, edit and delete it. The route's `id` arrives as an input.
+ * pay, edit, close and delete it. The route's `id` arrives as an input.
  */
 @Component({
   selector: 'loan-detail-page',

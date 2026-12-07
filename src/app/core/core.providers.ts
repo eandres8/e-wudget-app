@@ -3,6 +3,10 @@ import type { Provider } from '@angular/core';
 import { DatabaseInfoRepository } from '@src/app/core/repositories/database-info/database-info.repository.ts';
 import { MockDatabaseInfoRepository } from '@src/app/core/repositories/database-info/mock-database-info.repository.ts';
 import { SqliteDatabaseInfoRepository } from '@src/app/core/repositories/database-info/sqlite-database-info.repository.ts';
+import { LoanRepository } from '@src/app/core/repositories/loan/loan.repository.ts';
+import { MockLoanRepository } from '@src/app/core/repositories/loan/mock-loan.repository.ts';
+import { SqliteLoanRepository } from '@src/app/core/repositories/loan/sqlite-loan.repository.ts';
+import { LoanService } from '@src/app/core/services/loan/loan.service.ts';
 import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
 import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
@@ -35,6 +39,7 @@ const services: Provider[] = [
   StorageService,
   LedgerService,
   CatalogService,
+  LoanService,
   DatabaseInfoService,
   DatabaseGeneration,
   DatabaseResetService,
@@ -49,6 +54,7 @@ const services: Provider[] = [
 export function provideCore(): Provider[] {
   return [
     { provide: MovementRepository, useClass: SqliteMovementRepository },
+    { provide: LoanRepository, useClass: SqliteLoanRepository },
     { provide: GroupRepository, useClass: SqliteGroupRepository },
     { provide: ServiceRepository, useClass: SqliteServiceRepository },
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
@@ -62,6 +68,7 @@ export function provideCore(): Provider[] {
 export function provideCoreMocks(): Provider[] {
   return [
     { provide: MovementRepository, useClass: MockMovementRepository },
+    { provide: LoanRepository, useClass: MockLoanRepository },
     { provide: GroupRepository, useClass: MockGroupRepository },
     { provide: ServiceRepository, useClass: MockServiceRepository },
     { provide: ProfileRepository, useClass: MockProfileRepository },

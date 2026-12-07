@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal, type WritableSignal } from '@angular/core';
+import { RESERVED_GROUP_MESSAGE, isReservedGroupName } from '@src/app/core/constants/loan-payment.ts';
 import {
   customGroup,
   customService,
@@ -47,6 +48,11 @@ export class OnboardingViewModel {
   }
 
   addGroup(name: string): void {
+    if (isReservedGroupName(name)) {
+      this.error.set(RESERVED_GROUP_MESSAGE);
+      return;
+    }
+    this.error.set('');
     this.addTo(this.groups, this.selectedGroupIds, name, customGroup);
   }
 

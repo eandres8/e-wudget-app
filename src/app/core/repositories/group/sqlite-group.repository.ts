@@ -38,11 +38,15 @@ export class SqliteGroupRepository extends GroupRepository {
     return this.refreshed(saved);
   }
 
-  /** Movements keep the group's name, so they are renamed in the same transaction. */
+  /**
+   * Movements keep the group's name, so they are renamed in the same transaction. Loan payments
+   * belong to the reserved group, even if the user once had one by the same name.
+   */
   async update(group: Group): Promise<Result<void>> {
     const saved = await this.storage.transaction([
       {
-        sql: 'UPDATE movement SET group_name = ? WHERE group_name = (SELECT name FROM movement_group WHERE id = ?)',
+        sql: `UPDATE movement SET group_name = ?
+              WHERE loan_id IS NULL AND group_name = (SELECT name FROM movement_group WHERE id = ?)`,
         params: [group.name, group.id],
       },
       {

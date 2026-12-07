@@ -1,8 +1,13 @@
 import { expect, test } from 'vitest';
 import {
   addMonths,
+  dayOfMonth,
   daysAgo,
   differenceInCalendarDays,
+  formatDate,
+  fromIsoDate,
+  nextDayOfMonth,
+  toIsoDate,
   formatDayMonth,
   formatTime12h,
   moment,
@@ -46,4 +51,26 @@ test('names the Spanish months', () => {
   expect(monthName(3)).toBe('Marzo');
   expect(monthAbbreviation(3)).toBe('Mar');
   expect(monthAbbreviation(9)).toBe('Sep');
+});
+
+test('the next day of the month counts today', () => {
+  const today = moment({ year: 2026, month: 12, day: 7, hours: 18 });
+
+  expect(toIsoDate(nextDayOfMonth(12, today))).toBe('2026-12-12');
+  expect(toIsoDate(nextDayOfMonth(7, today))).toBe('2026-12-07');
+});
+
+test('a day already gone moves to next month, across the year', () => {
+  expect(toIsoDate(nextDayOfMonth(5, moment({ year: 2026, month: 12, day: 7 })))).toBe('2027-01-05');
+});
+
+test('a month without that day ends on its last one', () => {
+  expect(toIsoDate(dayOfMonth(2027, 2, 31))).toBe('2027-02-28');
+  expect(toIsoDate(dayOfMonth(2028, 2, 30))).toBe('2028-02-29');
+  expect(toIsoDate(nextDayOfMonth(31, moment({ year: 2027, month: 2, day: 28 })))).toBe('2027-02-28');
+});
+
+test('formats a full date and round-trips the plain one', () => {
+  expect(formatDate(moment({ year: 2026, month: 12, day: 5 }))).toBe('05 Dic 2026');
+  expect(toIsoDate(fromIsoDate('2027-01-31'))).toBe('2027-01-31');
 });

@@ -1,7 +1,7 @@
 <detail-template>
   <detail-header
     title="Detalle del Préstamo"
-    [editable]="!!vm.loan()"
+    [editable]="vm.editable()"
     (back)="vm.back()"
     (edit)="vm.openEdit()"
   />
@@ -12,8 +12,10 @@
     [label]="loan.label"
     [pending]="vm.pending()"
     [installment]="vm.installment()"
-    [status]="loan.status"
+    [status]="vm.loanStatus()"
+    [readOnly]="loan.isClosed"
     (edit)="vm.openEdit()"
+    (closeLoan)="vm.openClose()"
     (remove)="vm.openRemove()"
   />
 
@@ -36,14 +38,22 @@
   }
 
   <payment-history [payments]="vm.payments()" />
+  } @else if (vm.status() === 'loading') {
+  <text class="py-section text-center font-body text-body-md text-on-surface-variant"
+    >Cargando préstamo…</text
+  >
   } @else {
   <view class="items-center gap-3 py-section">
     <icon-badge icon="search_off" tone="neutral" [diameter]="56" [iconSize]="26" />
     <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
-      >Préstamo no encontrado</text
+      >{{ vm.status() === 'error' ? 'No se pudo cargar el préstamo' : 'Préstamo no encontrado' }}</text
     >
     <text class="text-center font-body text-body-md text-on-surface-variant"
-      >Este préstamo no existe o ya no está disponible.</text
+      >{{
+        vm.status() === 'error'
+          ? 'Vuelve a intentarlo en un momento.'
+          : 'Este préstamo no existe o ya no está disponible.'
+      }}</text
     >
     <view class="w-full pt-2">
       <button label="Volver a préstamos" (press)="vm.back()"></button>
@@ -65,6 +75,8 @@
     [(label)]="form.label"
     [(pending)]="form.pending"
     [(installment)]="form.installment"
+    [(dueDay)]="form.dueDay"
+    [(nextInstallment)]="form.nextInstallment"
     (submitted)="form.submit()"
     (cancelled)="form.close()"
   />
@@ -81,6 +93,9 @@
     [title]="next.title"
     [due]="next.due"
     [amount]="next.amount"
+    [(balance)]="vm.balance"
+    [error]="vm.paymentError()"
+    [busy]="vm.busy()"
     (confirmed)="vm.confirmPayment()"
     (cancelled)="vm.closePayment()"
   />
@@ -88,8 +103,24 @@
 </bottom-sheet>
 
 <confirm-dialog
+  title="Cerrar préstamo"
+  confirmLabel="Cerrar préstamo"
+  busyLabel="Cerrando…"
+  [message]="vm.closeMessage()"
+  [details]="vm.closeDetails()"
+  [busy]="vm.busy()"
+  [error]="vm.closeError()"
+  [visible]="vm.closing()"
+  (confirmed)="vm.confirmClose()"
+  (cancelled)="vm.closeClose()"
+/>
+
+<confirm-dialog
   title="Eliminar préstamo"
   [message]="vm.removeMessage()"
+  [details]="vm.removeDetails()"
+  [busy]="vm.busy()"
+  [error]="vm.removeError()"
   [visible]="vm.removing()"
   (confirmed)="vm.confirmRemove()"
   (cancelled)="vm.closeRemove()"

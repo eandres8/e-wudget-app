@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 
+import { LOAN_GROUP } from '@src/app/core/constants/loan-payment.ts';
 import type { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementKind } from '@src/app/core/entities/movement.ts';
@@ -46,6 +47,14 @@ export class LedgerService {
 
   groups(): Promise<Result<readonly Group[]>> {
     return this.groupsRepository.all();
+  }
+
+  /** The group names the ledger can be filtered by: the user's, and the loan payments' own. */
+  async filterableGroups(): Promise<Result<readonly string[]>> {
+    const groups = await this.groupsRepository.all();
+    if (!groups.isOk) return groups;
+    const names = groups.data.map((group) => group.name);
+    return Result.ok(names.includes(LOAN_GROUP.name) ? names : [...names, LOAN_GROUP.name]);
   }
 
   /** Records a new income or expense. A failure carries a message fit to show. */
