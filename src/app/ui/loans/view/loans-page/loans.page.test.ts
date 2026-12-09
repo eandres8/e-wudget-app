@@ -74,7 +74,9 @@ test('says what is missing and keeps the sheet open', async () => {
 
   await waitFor(() =>
     expect(
-      screen.getByText('Falta completar: banco, valor pendiente, cuota mensual, día de pago'),
+      screen.getByText(
+        'Falta completar: banco, valor desembolsado, plazo, valor pendiente, cuota mensual, día de pago',
+      ),
     ).toBeTruthy(),
   );
   expect(screen.getByText('Nuevo Préstamo')).toBeTruthy();
@@ -87,6 +89,8 @@ test('saving a valid loan closes the sheet and adds it to the list and the total
   await press('Nuevo');
   await waitFor(() => expect(screen.getByText('Nuevo Préstamo')).toBeTruthy());
   await user.type(screen.getByLabelText('Banco o entidad'), 'BBVA');
+  await user.type(screen.getByLabelText('Valor desembolsado inicial'), '6000000');
+  await user.type(screen.getByLabelText('Plazo total en cuotas'), '36');
   await user.type(screen.getByLabelText('Valor pendiente'), '5000000');
   await user.type(screen.getByLabelText('Valor de la cuota mensual'), '250000');
   await user.type(screen.getByLabelText('Día de pago'), '10');

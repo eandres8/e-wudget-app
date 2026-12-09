@@ -1,3 +1,4 @@
+import { LoanAmortization, type LoanOrigin, type LoanOutlook } from '@src/app/core/entities/loan-amortization.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import {
   addMonths,
@@ -22,6 +23,8 @@ export interface LoanTerms {
   dueDay: number;
   /** The number of the next installment to pay, from 1. */
   nextInstallment: number;
+  /** What the loan started as; unknown for the loans stored before it was asked. */
+  origin?: LoanOrigin;
 }
 
 export interface LoanProps extends LoanTerms {
@@ -47,7 +50,16 @@ export interface LoanInstallmentPaid {
   amount: Money;
 }
 
+/** The estimated cost of an open loan. */
+export interface LoanProjection {
+  monthlyRate: number;
+  annualRate: number;
+  /** Undefined when the installment does not cover the interest of what is owed. */
+  outlook?: LoanOutlook;
+}
+
 const CLOSED = 'El préstamo está cerrado';
+const ORIGIN_REQUIRED = 'Ingresa el valor desembolsado y el plazo';
 
 /** Aggregate root: a loan in the user's name. Immutable: every change answers with a new loan. */
 export class Loan {
@@ -57,6 +69,7 @@ export class Loan {
   static register(terms: LoanTerms, id: string, at: Moment): Result<Loan> {
     const checked = check(terms);
     if (!checked.isOk) return checked;
+    if (!terms.origin) return fail(ORIGIN_REQUIRED);
     if (!terms.pending.isPositive) return fail('El valor pendiente debe ser mayor que cero');
 
     return Result.ok(
@@ -71,12 +84,13 @@ export class Loan {
 
   /**
    * Changes the terms. A new due day moves the pending installment within its month. The next
-   * installment must come after the last one paid.
+   * installment must come after the last one paid. The origin cannot be removed once known.
    */
   edit(terms: LoanTerms, lastPaidInstallment = 0): Result<Loan> {
     if (this.isClosed) return fail(CLOSED);
     const checked = check(terms);
     if (!checked.isOk) return checked;
+    if (this.origin && !terms.origin) return fail(ORIGIN_REQUIRED);
     if (terms.nextInstallment <= lastPaidInstallment) {
       return fail(`La próxima cuota debe ser mayor que la última pagada (#${lastPaidInstallment})`);
     }
@@ -114,6 +128,16 @@ export class Loan {
     return Result.ok(new Loan({ ...this.props, closedOn: at }));
   }
 
+  /** Nothing for a closed loan, or while its origin is unknown. */
+  projection(): LoanProjection | undefined {
+    if (this.isClosed || !this.origin) return undefined;
+    const amortization = LoanAmortization.of(this.origin, this.installment);
+    if (!amortization.isOk) return undefined;
+
+    const { monthlyRate, annualRate } = amortization.data;
+    return { monthlyRate, annualRate, outlook: amortization.data.outlookFor(this.pending) };
+  }
+
   statusOn(today: Moment): LoanStatus {
     if (this.isClosed) return 'closed';
     if (!this.pending.isPositive) return 'current';
@@ -143,6 +167,9 @@ export class Loan {
   }
   get installment(): Money {
     return this.props.installment;
+  }
+  get origin(): LoanOrigin | undefined {
+    return this.props.origin;
   }
   get dueDay(): number {
     return this.props.dueDay;
@@ -176,6 +203,10 @@ function check(terms: LoanTerms): Result<LoanTerms> {
   }
   if (!Number.isInteger(terms.nextInstallment) || terms.nextInstallment < 1) {
     return fail('La próxima cuota debe ser 1 o más');
+  }
+  if (terms.origin) {
+    const amortization = LoanAmortization.of(terms.origin, terms.installment);
+    if (!amortization.isOk) return amortization;
   }
   return Result.ok({ ...terms, bank, label: terms.label.trim() });
 }

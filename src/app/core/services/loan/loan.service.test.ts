@@ -31,6 +31,8 @@ beforeEach(() => {
 const draft = (changes: Partial<LoanDraft> = {}): LoanDraft => ({
   bank: 'BBVA',
   label: '',
+  principal: '6.000.000',
+  term: '36',
   pending: '5.000.000',
   installment: '250000',
   dueDay: '10',
@@ -88,10 +90,12 @@ test('registers with the first installment when none is given', async () => {
 });
 
 test('names every required field that is missing', async () => {
-  const saved = await service.register(draft({ bank: ' ', pending: '0', installment: '', dueDay: '' }));
+  const saved = await service.register(
+    draft({ bank: ' ', principal: '', term: '', pending: '0', installment: '', dueDay: '' }),
+  );
 
   expect(!saved.isOk && saved.error.message).toBe(
-    'Falta completar: banco, valor pendiente, cuota mensual, día de pago',
+    'Falta completar: banco, valor desembolsado, plazo, valor pendiente, cuota mensual, día de pago',
   );
 });
 
@@ -99,6 +103,9 @@ test.each([
   [{ dueDay: '32' }, 'El día de pago debe estar entre 1 y 31'],
   [{ dueDay: '1,5' }, 'El día de pago debe estar entre 1 y 31'],
   [{ nextInstallment: '0' }, 'La próxima cuota debe ser 1 o más'],
+  [{ term: '0' }, 'El plazo debe estar entre 1 y 600 cuotas'],
+  [{ term: '601' }, 'El plazo debe estar entre 1 y 600 cuotas'],
+  [{ term: '12', principal: '20000000' }, 'La cuota y el plazo no cubren el valor desembolsado'],
 ])('refuses %o', async (changes, message) => {
   const saved = await service.register(draft(changes));
 
@@ -121,4 +128,28 @@ test('closes keeping the payments, and removes with them', async () => {
   expect((await service.remove('bogota')).isOk).toBe(true);
   expect(await service.loan('bogota')).toEqual(Result.ok(undefined));
   expect(service.revision()).toBe(2);
+});
+
+test('keeps the disbursed value and the term of a new loan', async () => {
+  const saved = await service.register(draft());
+
+  expect(saved.isOk && [saved.data.origin?.principal.pesos, saved.data.origin?.term]).toEqual([6_000_000, 36]);
+});
+
+test.each([
+  ['bancolombia', { principal: '' }, 'Falta completar: valor desembolsado'],
+  ['bancolombia', { term: '' }, 'Falta completar: plazo'],
+  ['bancolombia', { principal: '', term: '' }, 'Falta completar: valor desembolsado, plazo'],
+  ['bogota', { term: '' }, 'Falta completar: plazo'],
+  ['bogota', { principal: '' }, 'Falta completar: valor desembolsado'],
+])('editing %s with %o names what is missing', async (id, changes, message) => {
+  const saved = await service.edit(id, draft({ nextInstallment: '20', ...changes }));
+
+  expect(!saved.isOk && saved.error.message).toBe(message);
+});
+
+test('a loan without origin can be edited without it', async () => {
+  const saved = await service.edit('bogota', draft({ principal: '', term: '', nextInstallment: '8' }));
+
+  expect(saved.isOk && saved.data.origin).toBeUndefined();
 });

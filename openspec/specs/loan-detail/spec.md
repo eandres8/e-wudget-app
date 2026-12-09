@@ -100,7 +100,7 @@ Al pulsar "Pagar", la app SHALL abrir un panel inferior con la cuota a pagar (n�
 - **THEN** el panel se cierra y la pantalla no cambia
 
 ### Requirement: Flujo de edición del préstamo
-La acción "Editar", en la tarjeta o en el encabezado, SHALL abrir un panel con banco, label, valor pendiente, cuota, día de pago y próxima cuota precargados. Aplican las reglas del formulario de alta, salvo que el pendiente admite cero. La próxima cuota SHALL ser mayor que la última pagada. Cambiar el día SHALL mover el vencimiento a ese día, en el mismo mes. "Guardar Cambios" SHALL guardar y reflejarse en el detalle y la lista.
+La acción "Editar", en la tarjeta o en el encabezado, SHALL abrir un panel con los campos del alta precargados. Aplican las reglas del formulario de alta, salvo que el pendiente admite cero y un préstamo sin desembolso ni plazo puede seguir así. La próxima cuota SHALL ser mayor que la última pagada. Cambiar el día SHALL mover el vencimiento a ese día, en el mismo mes. "Guardar Cambios" SHALL guardar y reflejarse en el detalle y la lista.
 
 #### Scenario: Abrir el panel con valores actuales
 - **WHEN** el usuario pulsa "Editar" en el préstamo "Bancolombia"
@@ -129,6 +129,20 @@ La acción "Editar", en la tarjeta o en el encabezado, SHALL abrir un panel con 
 #### Scenario: Cancelar la edición
 - **WHEN** el usuario pulsa "Cancelar" o fuera del panel
 - **THEN** el panel se cierra y la pantalla no cambia
+
+#### Scenario: Completar un préstamo anterior
+- **GIVEN** un préstamo sin desembolso ni plazo
+- **WHEN** el usuario escribe ambos y pulsa "Guardar Cambios"
+- **THEN** el detalle muestra la proyección del crédito
+
+#### Scenario: Editar un préstamo anterior sin completarlo
+- **GIVEN** un préstamo sin desembolso ni plazo
+- **WHEN** el usuario cambia la cuota y deja ambos vacíos
+- **THEN** el cambio se guarda
+
+#### Scenario: Datos a medias
+- **WHEN** el usuario escribe solo uno de los dos, o borra uno que el préstamo ya tenía, y guarda
+- **THEN** el panel sigue abierto con un mensaje de qué falta
 
 ### Requirement: Flujo de eliminación del préstamo
 La acción "Eliminar" SHALL abrir un diálogo que muestre el banco, el label si existe, el saldo pendiente, la cantidad de pagos que se borrarán y su total, avise que no se puede deshacer y ofrezca "Cancelar" y "Eliminar". Con pagos, SHALL avisar además que cambiarán los saldos de esos meses. Confirmar SHALL borrar y volver a la lista; cancelar SHALL NOT cambiar nada.
@@ -182,3 +196,30 @@ El detalle de un préstamo cerrado SHALL ser de solo lectura: muestra la insigni
 - **WHEN** el usuario abre un préstamo desde la sección "Cerrados"
 - **THEN** ve la insignia "Cerrado", el historial y "Eliminar"
 - **AND** no ve "Editar", "Pagar" ni "Cerrar préstamo"
+
+### Requirement: Proyección del crédito
+El detalle de un préstamo abierto con desembolso y plazo SHALL mostrar la sección "Proyección del crédito" con las cuotas pendientes, la tasa mensual, la efectiva anual, el interés por pagar y el reparto de la próxima cuota, y SHALL avisar que son estimados con cuota fija, sin seguros ni otros cargos. SHALL actualizarse al pagar o editar.
+
+#### Scenario: Préstamo con datos del crédito
+- **WHEN** el usuario abre el préstamo de ejemplo con deuda $14.200.000
+- **THEN** la sección muestra 27 cuotas, 1,09 %, 13,94 %, $2.234.557, $155.299 de interés y $464.701 de abono
+- **AND** muestra el aviso de que son valores estimados
+
+#### Scenario: Después de pagar
+- **WHEN** el usuario confirma un pago con un saldo menor
+- **THEN** la sección se recalcula con el nuevo saldo
+
+#### Scenario: Saldo en cero
+- **WHEN** la deuda es $0
+- **THEN** la sección muestra las tasas, 0 cuotas y $0 de interés, sin reparto
+
+### Requirement: Préstamo sin proyección
+Un préstamo abierto sin desembolso o plazo SHALL mostrar en el lugar de la proyección una invitación a completarlos editando el préstamo. Un préstamo cerrado SHALL NOT mostrar ni la sección ni la invitación.
+
+#### Scenario: Faltan datos
+- **WHEN** el usuario abre un préstamo guardado sin desembolso ni plazo
+- **THEN** ve la invitación a completarlos y ninguna cifra estimada
+
+#### Scenario: Préstamo cerrado
+- **WHEN** el usuario abre un préstamo cerrado
+- **THEN** no ve la proyección del crédito

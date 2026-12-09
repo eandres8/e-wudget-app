@@ -10,7 +10,8 @@ import { toIsoDate } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 const UPDATE = `UPDATE loan SET bank = ?, label = ?, pending = ?, installment = ?, due_day = ?,
-                  next_installment = ?, next_due_on = ?, closed_at = ? WHERE id = ?`;
+                  next_installment = ?, next_due_on = ?, closed_at = ?, principal = ?, term = ?
+                WHERE id = ?`;
 
 const updateParams = (loan: Loan) => [
   loan.bank,
@@ -21,6 +22,8 @@ const updateParams = (loan: Loan) => [
   loan.nextInstallment,
   toIsoDate(loan.nextDueOn),
   loan.closedOn?.getTime() ?? null,
+  loan.origin?.principal.pesos ?? null,
+  loan.origin?.term ?? null,
   loan.id,
 ];
 
@@ -55,8 +58,8 @@ export class SqliteLoanRepository extends LoanRepository {
   add(loan: Loan): Promise<Result<void>> {
     return this.storage.run(
       `INSERT INTO loan (id, bank, label, pending, installment, due_day, next_installment,
-                         next_due_on, created_at, closed_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                         next_due_on, created_at, closed_at, principal, term)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       loan.id,
       loan.bank,
       loan.label,
@@ -67,6 +70,8 @@ export class SqliteLoanRepository extends LoanRepository {
       toIsoDate(loan.nextDueOn),
       loan.createdAt.getTime(),
       loan.closedOn?.getTime() ?? null,
+      loan.origin?.principal.pesos ?? null,
+      loan.origin?.term ?? null,
     );
   }
 

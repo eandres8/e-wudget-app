@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@src/app/shared/organisms/confirm-dialog/confirm-
 import { DetailHeader } from '@src/app/shared/organisms/detail-header/detail-header.ts';
 import { LoanDetailCard } from '@src/app/shared/organisms/loan-detail-card/loan-detail-card.ts';
 import { LoanForm } from '@src/app/shared/organisms/loan-form/loan-form.ts';
+import { LoanProjection } from '@src/app/shared/organisms/loan-projection/loan-projection.ts';
 import { PaymentForm } from '@src/app/shared/organisms/payment-form/payment-form.ts';
 import { PaymentHistory } from '@src/app/shared/organisms/payment-history/payment-history.ts';
 import { DetailTemplate } from '@src/app/shared/templates/detail-template/detail-template.ts';
@@ -29,6 +30,7 @@ import { LoanFormViewModel } from '@src/app/ui/loans/viewmodel/loan-form.view-mo
     IconBadge,
     LoanDetailCard,
     LoanForm,
+    LoanProjection,
     PaymentForm,
     PaymentHistory,
     PendingInstallment,

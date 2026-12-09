@@ -20,6 +20,8 @@ export class LoanFormViewModel {
 
   readonly bank = signal('');
   readonly label = signal('');
+  readonly principal = signal('');
+  readonly term = signal('');
   readonly pending = signal('');
   readonly installment = signal('');
   readonly dueDay = signal('');
@@ -49,6 +51,8 @@ export class LoanFormViewModel {
     this.editing = loan.id;
     this.bank.set(loan.bank);
     this.label.set(loan.label);
+    this.principal.set(loan.origin ? String(loan.origin.principal.pesos) : '');
+    this.term.set(loan.origin ? String(loan.origin.term) : '');
     this.pending.set(String(loan.pending.pesos));
     this.installment.set(String(loan.installment.pesos));
     this.dueDay.set(String(loan.dueDay));
@@ -87,6 +91,8 @@ export class LoanFormViewModel {
     return {
       bank: this.bank(),
       label: this.label(),
+      principal: this.principal(),
+      term: this.term(),
       pending: this.pending(),
       installment: this.installment(),
       dueDay: this.dueDay(),
@@ -98,6 +104,8 @@ export class LoanFormViewModel {
     this.error.set('');
     this.bank.set('');
     this.label.set('');
+    this.principal.set('');
+    this.term.set('');
     this.pending.set('');
     this.installment.set('');
     this.dueDay.set('');

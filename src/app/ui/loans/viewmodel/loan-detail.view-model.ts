@@ -5,8 +5,10 @@ import { Money } from '@src/app/core/entities/money.ts';
 import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { LoanService, type LoanWithPayments } from '@src/app/core/services/loan/loan.service.ts';
 import { formatDate, now } from '@src/app/core/utils/calendar.ts';
+import { formatPercentage } from '@src/app/core/utils/percentage.ts';
 import type { Result } from '@src/app/core/utils/types/result.type.ts';
 import type { ConfirmDetail } from '@src/app/shared/organisms/confirm-dialog/confirm-dialog.ts';
+import type { ProjectionView } from '@src/app/shared/organisms/loan-projection/loan-projection.ts';
 import type { PaymentRow } from '@src/app/shared/organisms/payment-history/payment-history.ts';
 import { LoanFormViewModel } from '@src/app/ui/loans/viewmodel/loan-form.view-model.ts';
 
@@ -56,6 +58,25 @@ export class LoanDetailViewModel {
       title: `Cuota #${loan.nextInstallment}`,
       due: formatDate(loan.nextDueOn),
       amount: loan.installment.format(),
+    };
+  });
+
+  /** Undefined while the loan lacks the data to estimate it, or once it is closed. */
+  readonly projection = computed<ProjectionView | undefined>(() => {
+    const projection = this.loan()?.projection();
+    if (!projection) return undefined;
+    const { monthlyRate, annualRate, outlook } = projection;
+    return {
+      monthlyRate: formatPercentage(monthlyRate),
+      annualRate: formatPercentage(annualRate),
+      outlook: outlook && {
+        installments: String(outlook.installments),
+        interest: outlook.interest.format(),
+        next: outlook.next && {
+          interest: outlook.next.interest.format(),
+          principal: outlook.next.principal.format(),
+        },
+      },
     };
   });
 

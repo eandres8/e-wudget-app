@@ -13,6 +13,7 @@ const terms = (changes: Partial<LoanTerms> = {}): LoanTerms => ({
   installment: Money.of(620_000),
   dueDay: 12,
   nextInstallment: 13,
+  origin: { principal: Money.of(20_000_000), term: 40 },
   ...changes,
 });
 
@@ -128,4 +129,39 @@ test.each([
 ])('refuses %o', (changes) => {
   expect(Loan.register(terms(changes), 'l1', today).isOk).toBe(false);
   expect(register().edit(terms(changes)).isOk).toBe(false);
+});
+
+const unknownOrigin = () => new Loan({ ...terms({ origin: undefined }), id: 'l1', nextDueOn: today, createdAt: today });
+
+test('registering asks for the disbursed value and the term', () => {
+  const result = Loan.register(terms({ origin: undefined }), 'l1', today);
+
+  expect(!result.isOk && result.error.message).toBe('Ingresa el valor desembolsado y el plazo');
+});
+
+test('a loan without origin can stay so when edited, or be completed', () => {
+  expect(unknownOrigin().edit(terms({ origin: undefined })).isOk).toBe(true);
+  const completed = unknownOrigin().edit(terms());
+  expect(completed.isOk && completed.data.origin?.term).toBe(40);
+});
+
+test('the origin cannot be removed once known', () => {
+  expect(register().edit(terms({ origin: undefined })).isOk).toBe(false);
+});
+
+test('refuses an installment that does not cover the disbursed value', () => {
+  const changes = { origin: { principal: Money.of(20_000_000), term: 12 } };
+
+  expect(Loan.register(terms(changes), 'l1', today).isOk).toBe(false);
+  expect(register().edit(terms(changes)).isOk).toBe(false);
+});
+
+test('projects an open loan with an origin, following its balance', () => {
+  expect(register().projection()?.outlook?.installments).toBe(27);
+  expect(paid(register(), 0).projection()?.outlook?.installments).toBe(0);
+});
+
+test('a closed loan, or one without origin, has no projection', () => {
+  expect(closed(register()).projection()).toBeUndefined();
+  expect(unknownOrigin().projection()).toBeUndefined();
 });

@@ -17,7 +17,7 @@ interface Paid {
 }
 
 /**
- * Three demo loans, one per payment state, dated from today. Their payments are added to the mock
+ * Three demo loans, one per payment state, dated from today; the last one has no origin. Their payments are added to the mock
  * movements, so it must be bound together with `MockMovementRepository`.
  */
 @Injectable()
@@ -100,6 +100,7 @@ export class MockLoanRepository extends LoanRepository {
       nextDueOn: Moment,
       nextInstallment: number,
       payments: number,
+      origin?: { principal: number; term: number },
     ) => {
       const loan = new Loan({
         id,
@@ -111,6 +112,7 @@ export class MockLoanRepository extends LoanRepository {
         nextInstallment,
         nextDueOn,
         createdAt: addMonths(today, -payments),
+        origin: origin && { principal: Money.of(origin.principal), term: origin.term },
       });
       this.loans = [...this.loans, loan];
 
@@ -134,8 +136,14 @@ export class MockLoanRepository extends LoanRepository {
 
     // Up to date (due next month), due this month (today) and past due (yesterday).
     const upToDate = moment({ year: nextMonth.getFullYear(), month: nextMonth.getMonth() + 1, day: 5 });
-    demo('bancolombia', 'Bancolombia', 'Crédito de libre inversión', 14_200_000, 620_000, upToDate, 13, 4);
-    demo('davivienda', 'Davivienda', 'Crédito vehículo', 7_850_000, 340_000, today, 18, 3);
+    demo('bancolombia', 'Bancolombia', 'Crédito de libre inversión', 14_200_000, 620_000, upToDate, 13, 4, {
+      principal: 20_000_000,
+      term: 40,
+    });
+    demo('davivienda', 'Davivienda', 'Crédito vehículo', 7_850_000, 340_000, today, 18, 3, {
+      principal: 12_000_000,
+      term: 48,
+    });
     demo('bogota', 'Banco de Bogotá', 'Préstamo personal', 2_600_000, 160_000, daysAgo(1, { hours: 0, minutes: 0 }), 8, 2);
   }
 }

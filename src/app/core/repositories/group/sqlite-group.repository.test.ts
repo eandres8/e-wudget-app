@@ -79,7 +79,10 @@ test('renaming a group called "Préstamo" leaves the loan payments there', async
   const storage = runInInjectionContext(injector(), () => new StorageService());
   const repo = repository();
   await repo.add(new Group('own', 'Préstamo', 'Grupo personalizado', 'cottage'));
-  await storage.run("INSERT INTO loan VALUES ('l1', 'Banco', '', 1000, 100, 5, 2, '2026-12-05', 1, NULL)");
+  await storage.run(
+    `INSERT INTO loan (id, bank, label, pending, installment, due_day, next_installment, next_due_on, created_at)
+     VALUES ('l1', 'Banco', '', 1000, 100, 5, 2, '2026-12-05', 1)`,
+  );
   await storage.run(
     `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
      VALUES ('payment', 'Cuota #1', 100, 'expense', 'Préstamo', 'Banco', 'account_balance', 1, 'l1', 1),

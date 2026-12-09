@@ -51,7 +51,7 @@ test('an old install applies only the missing migrations', async () => {
   const db = await databaseAt(3, '');
   const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
   await openOn(db);
-  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1]);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1]);
   ups.forEach((up) => up.mockRestore());
   expect(await versionOf(db)).toBe(latest);
 });
@@ -148,6 +148,9 @@ test('upgrading a version 4 database keeps its movements, without a loan', async
   expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM loan')).toEqual({ total: 0 });
 });
 
+const loan = `INSERT INTO loan (id, bank, label, pending, installment, due_day, next_installment, next_due_on, created_at, closed_at)
+   VALUES ('l1', 'Banco', '', 1000, 100, 5, 1, '2026-12-05', 1, NULL);`;
+
 const payment = (id: string, number: number) =>
   `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
    VALUES ('${id}', 'Cuota', 100, 'expense', 'Préstamo', 'Banco', 'account_balance', 1, 'l1', ${number});`;
@@ -155,7 +158,7 @@ const payment = (id: string, number: number) =>
 test('an installment of a loan cannot be recorded twice', async () => {
   const db = memoryDatabase();
   await openOn(db);
-  await db.execAsync(`INSERT INTO loan VALUES ('l1', 'Banco', '', 1000, 100, 5, 1, '2026-12-05', 1, NULL);`);
+  await db.execAsync(loan);
   await db.execAsync(payment('p1', 1));
 
   await expect(db.execAsync(payment('p2', 1))).rejects.toThrow(/UNIQUE/);
@@ -169,4 +172,18 @@ test('any number of movements can have no loan', async () => {
   await db.execAsync(grouped('m1') + grouped('m2'));
 
   expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 2 });
+});
+
+test('upgrading a version 5 database keeps its loans, without disbursed value or term', async () => {
+  const db = await databaseAt(5, loan + payment('p1', 1));
+  await openOn(db);
+
+  expect(await db.getFirstAsync(`SELECT bank, pending, installment, principal, term FROM loan`)).toEqual({
+    bank: 'Banco',
+    pending: 1000,
+    installment: 100,
+    principal: null,
+    term: null,
+  });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 1 });
 });

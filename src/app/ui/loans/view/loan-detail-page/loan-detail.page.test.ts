@@ -175,3 +175,69 @@ test('says the loan was not found and offers no loan actions', async () => {
   await press('Volver a préstamos');
   expect(back).toHaveBeenCalledTimes(1);
 });
+
+const INVITATION = /completa el valor desembolsado y el plazo/;
+
+test('shows the projection of the credit', async () => {
+  await open('bancolombia');
+
+  expect(screen.getByText('Proyección del crédito')).toBeTruthy();
+  for (const figure of ['27', '1,09 %', '13,94 %', '$2.234.557', '$155.299', '$464.701']) {
+    expect(screen.getByText(figure)).toBeTruthy();
+  }
+  expect(screen.getByText(/^Valores estimados/)).toBeTruthy();
+});
+
+test('recalculates the projection after paying', async () => {
+  await open('bancolombia');
+
+  await press('Pagar');
+  await waitFor(() => expect(screen.getByText('Pagar Cuota')).toBeTruthy());
+  await press('Confirmar pago');
+
+  await waitFor(() => expect(screen.queryByText('27')).toBeNull());
+  expect(screen.queryByText('$155.299')).toBeNull();
+  expect(screen.getByText('1,09 %')).toBeTruthy();
+});
+
+test('invites to complete a loan without origin, and projects it once saved', async () => {
+  await open('bogota');
+  const user = userEvent.setup();
+  expect(screen.getByText(INVITATION)).toBeTruthy();
+  expect(screen.queryByText('Tasa mensual')).toBeNull();
+
+  await press('Editar');
+  await waitFor(() => expect(screen.getByText('Editar Préstamo')).toBeTruthy());
+  await user.type(screen.getByLabelText('Valor desembolsado inicial'), '3500000');
+  await user.type(screen.getByLabelText('Plazo total en cuotas'), '30');
+  await press('Guardar Cambios');
+
+  await waitFor(() => expect(screen.getByText('Tasa mensual')).toBeTruthy());
+  expect(screen.queryByText(INVITATION)).toBeNull();
+});
+
+test('saves an edit of a loan without origin leaving it so', async () => {
+  await open('bogota');
+  const user = userEvent.setup();
+
+  await press('Editar');
+  await waitFor(() => expect(screen.getByText('Editar Préstamo')).toBeTruthy());
+  const installment = screen.getByLabelText('Valor de la cuota mensual');
+  await user.clear(installment);
+  await user.type(installment, '170000');
+  await press('Guardar Cambios');
+
+  await waitFor(() => expect(screen.queryByText('Editar Préstamo')).toBeNull());
+  await waitFor(() => expect(screen.getAllByText('$170.000').length).toBeGreaterThan(0));
+  expect(screen.getByText(INVITATION)).toBeTruthy();
+});
+
+test.each(['bancolombia', 'bogota'])('a closed loan (%s) shows no projection nor invitation', async (id) => {
+  const injector = await open(id);
+
+  await injector.get(LoanService).close(id);
+
+  await waitFor(() => expect(screen.getByText('Cerrado')).toBeTruthy());
+  expect(screen.queryByText('Proyección del crédito')).toBeNull();
+  expect(screen.queryByText(INVITATION)).toBeNull();
+});

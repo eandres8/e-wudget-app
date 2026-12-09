@@ -37,6 +37,10 @@
   </view>
   }
 
+  @if (!loan.isClosed) {
+  <loan-projection [projection]="vm.projection()" />
+  }
+
   <payment-history [payments]="vm.payments()" />
   } @else if (vm.status() === 'loading') {
   <text class="py-section text-center font-body text-body-md text-on-surface-variant"
@@ -73,6 +77,8 @@
     [submitLabel]="form.submitLabel()"
     [(bank)]="form.bank"
     [(label)]="form.label"
+    [(principal)]="form.principal"
+    [(term)]="form.term"
     [(pending)]="form.pending"
     [(installment)]="form.installment"
     [(dueDay)]="form.dueDay"

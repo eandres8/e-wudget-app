@@ -132,3 +132,37 @@ test('a removal that cannot complete keeps the loan and its payments', async () 
   expect(await stored()).toBeDefined();
   expect(await movementCount()).toBe(1);
 });
+
+const originOf = async () => {
+  const origin = (await stored())?.origin;
+  return origin && [origin.principal.pesos, origin.term];
+};
+
+const withOrigin = () => {
+  const result = loan.edit({
+    bank: loan.bank,
+    label: loan.label,
+    pending: loan.pending,
+    installment: loan.installment,
+    dueDay: loan.dueDay,
+    nextInstallment: loan.nextInstallment,
+    origin: { principal: Money.of(20_000_000), term: 40 },
+  });
+  if (!result.isOk) throw result.error;
+  return result.data;
+};
+
+test('keeps the disbursed value and the term when adding', async () => {
+  await repository.add(withOrigin());
+
+  expect(await originOf()).toEqual([20_000_000, 40]);
+});
+
+test('a loan without origin is read back without one, and takes it on update', async () => {
+  await repository.add(loan);
+  expect((await stored())?.origin).toBeUndefined();
+
+  expect((await repository.update(withOrigin())).isOk).toBe(true);
+
+  expect(await originOf()).toEqual([20_000_000, 40]);
+});

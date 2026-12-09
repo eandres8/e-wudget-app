@@ -7,7 +7,7 @@ Define las reglas de un préstamo guardado en la app: cómo se calculan sus cuot
 ## Requirements
 
 ### Requirement: Persistencia de préstamos
-La app SHALL guardar cada préstamo en la base de datos local con banco, label, valor pendiente, cuota mensual, día de pago, número de la próxima cuota y su vencimiento. Los préstamos SHALL seguir disponibles al reabrir la app.
+La app SHALL guardar cada préstamo en la base de datos local con banco, label, valor pendiente, cuota mensual, día de pago, número de la próxima cuota y su vencimiento, y con el valor desembolsado y el plazo total cuando se conocen. Los préstamos SHALL seguir disponibles al reabrir la app.
 
 #### Scenario: Reinicio de la app
 - **WHEN** el usuario crea un préstamo, cierra la app por completo y la vuelve a abrir
@@ -18,6 +18,11 @@ La app SHALL guardar cada préstamo en la base de datos local con banco, label, 
 - **WHEN** se actualiza la app
 - **THEN** los movimientos y grupos se conservan sin cambios
 - **AND** no hay ningún préstamo registrado
+
+#### Scenario: Préstamo anterior sin datos del crédito
+- **GIVEN** un préstamo guardado antes de que existieran el desembolso y el plazo
+- **WHEN** se actualiza la app
+- **THEN** el préstamo conserva sus datos y pagos, sin desembolso ni plazo
 
 ### Requirement: Calendario de cuotas
 Al crear un préstamo, la primera cuota SHALL vencer en la próxima fecha que coincida con el día de pago, contando el día de hoy. En un mes sin ese día, SHALL vencer el último día del mes. Cada pago SHALL avanzar el número de cuota en uno y el vencimiento al mes siguiente, conservando el día de pago original.

@@ -80,7 +80,7 @@ Cada tarjeta SHALL mostrar una insignia con uno de tres estados: "Al día", "Pen
 - **AND** las tres insignias se distinguen entre sí por texto y color
 
 ### Requirement: Formulario de nuevo préstamo
-La vista SHALL ofrecer abrir un panel inferior "Nuevo Préstamo" desde el botón de agregar de la lista y desde el acceso rápido al final de ella. El panel SHALL tener, en este orden: banco o entidad, label, valor pendiente, valor de la cuota mensual, día de pago y próxima cuota número. Label y próxima cuota SHALL ser opcionales; los demás, obligatorios. Guardar SHALL agregar el préstamo a la lista.
+La vista SHALL ofrecer abrir un panel inferior "Nuevo Préstamo" desde el botón de agregar de la lista y desde el acceso rápido al final de ella. El panel SHALL tener, en este orden: banco o entidad, label, valor desembolsado inicial, plazo total en cuotas, valor pendiente, valor de la cuota mensual, día de pago y próxima cuota número. Label y próxima cuota SHALL ser opcionales; los demás, obligatorios. Guardar SHALL agregar el préstamo a la lista.
 
 #### Scenario: Abrir el panel
 - **WHEN** el usuario pulsa "Nuevo" en la cabecera de la lista
@@ -93,7 +93,7 @@ La vista SHALL ofrecer abrir un panel inferior "Nuevo Préstamo" desde el botón
 - **AND** la lista y los totales no cambian
 
 #### Scenario: Campos obligatorios vacíos
-- **WHEN** el usuario pulsa "Guardar Préstamo" con el banco, el valor pendiente, la cuota o el día de pago vacíos
+- **WHEN** el usuario pulsa "Guardar Préstamo" con el banco, el valor desembolsado, el plazo, el valor pendiente, la cuota o el día de pago vacíos
 - **THEN** el panel muestra un mensaje de error indicando qué falta
 - **AND** el panel sigue abierto
 

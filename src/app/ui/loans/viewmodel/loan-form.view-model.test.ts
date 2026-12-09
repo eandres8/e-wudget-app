@@ -10,6 +10,8 @@ let repository: LoanRepository;
 
 const fill = (bank: string, pending: string, installment: string, dueDay = '10', label = '') => {
   form.bank.set(bank);
+  form.principal.set(bank && '6000000');
+  form.term.set(bank && '36');
   form.pending.set(pending);
   form.installment.set(installment);
   form.dueDay.set(dueDay);
@@ -19,13 +21,15 @@ const fill = (bank: string, pending: string, installment: string, dueDay = '10',
 const fields = () => [
   form.bank(),
   form.label(),
+  form.principal(),
+  form.term(),
   form.pending(),
   form.installment(),
   form.dueDay(),
   form.nextInstallment(),
 ];
 
-const EMPTY = ['', '', '', '', '', ''];
+const EMPTY = ['', '', '', '', '', '', '', ''];
 
 const stored = async () => {
   const all = await repository.all();
@@ -57,7 +61,7 @@ test('names what is missing and stays open', async () => {
 
   expect(await form.submit()).toBe(false);
 
-  expect(form.error()).toBe('Falta completar: banco, valor pendiente, cuota mensual, día de pago');
+  expect(form.error()).toBe('Falta completar: banco, valor desembolsado, plazo, valor pendiente, cuota mensual, día de pago');
   expect(form.visible()).toBe(true);
 });
 
@@ -82,7 +86,7 @@ test('a failed save keeps the sheet open with what was typed', async () => {
 
   expect(form.visible()).toBe(true);
   expect(form.error()).toBe('No se pudo guardar el préstamo. Intenta de nuevo.');
-  expect(fields()).toEqual(['BBVA', 'Vehículo', '5000000', '250000', '10', '']);
+  expect(fields()).toEqual(['BBVA', 'Vehículo', '6000000', '36', '5000000', '250000', '10', '']);
 });
 
 test('submitting twice at once stores one loan, and cannot be closed meanwhile', async () => {
@@ -115,6 +119,8 @@ test('edit preloads every field and words the sheet for editing', async () => {
   expect(fields()).toEqual([
     'Bancolombia',
     'Crédito de libre inversión',
+    '20000000',
+    '40',
     '14200000',
     '620000',
     '5',
@@ -153,8 +159,16 @@ test('closing an edit and opening to register adds a new loan', async () => {
   form.open();
   expect(fields()).toEqual(EMPTY);
 
-  fill('BBVA', '1', '1');
+  fill('BBVA', '1', '250000');
   await form.submit();
 
   expect(await stored()).toHaveLength(4);
+});
+
+test('edit leaves disbursed value and term empty for a loan without them', async () => {
+  const loan = (await stored()).find((item) => item.id === 'bogota')!;
+
+  form.edit(loan);
+
+  expect([form.principal(), form.term()]).toEqual(['', '']);
 });

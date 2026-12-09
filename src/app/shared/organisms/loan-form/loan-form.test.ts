@@ -2,17 +2,19 @@ import { expect, test, vi } from 'vitest';
 import { render, screen, userEvent } from '@ng-native/testing';
 import { LoanForm } from '@src/app/shared/organisms/loan-form/loan-form.ts';
 
-test('draws the six fields in order, marking the optional ones', async () => {
+test('draws the eight fields in order, marking the optional ones', async () => {
   await render(LoanForm);
 
   const order = screen
     .getAllByText(
-      /^(Banco o entidad|Label|Valor pendiente|Valor de la cuota mensual|Día de pago|Próxima cuota número)$/,
+      /^(Banco o entidad|Label|Valor desembolsado inicial|Plazo total en cuotas|Valor pendiente|Valor de la cuota mensual|Día de pago|Próxima cuota número)$/,
     )
     .map((node) => node.children[0].props.text);
   expect(order).toEqual([
     'Banco o entidad',
     'Label',
+    'Valor desembolsado inicial',
+    'Plazo total en cuotas',
     'Valor pendiente',
     'Valor de la cuota mensual',
     'Día de pago',
@@ -34,6 +36,20 @@ test('binds the day and the next installment, with a number pad', async () => {
   expect(dueDayChange).toHaveBeenLastCalledWith('5');
   expect(nextInstallmentChange).toHaveBeenLastCalledWith('7');
   expect(screen.getByLabelText('Día de pago').props['keyboardType']).toBe('number-pad');
+});
+
+test('binds the disbursed value and the term', async () => {
+  const principalChange = vi.fn();
+  const termChange = vi.fn();
+  await render(LoanForm, { on: { principalChange, termChange } });
+  const user = userEvent.setup();
+
+  await user.type(screen.getByLabelText('Valor desembolsado inicial'), '5');
+  await user.type(screen.getByLabelText('Plazo total en cuotas'), '8');
+
+  expect(principalChange).toHaveBeenLastCalledWith('5');
+  expect(termChange).toHaveBeenLastCalledWith('8');
+  expect(screen.getByLabelText('Plazo total en cuotas').props['keyboardType']).toBe('number-pad');
 });
 
 test('shows the error as an alert', async () => {

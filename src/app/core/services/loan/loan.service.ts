@@ -14,6 +14,8 @@ import { Result } from '@src/app/core/utils/types/result.type.ts';
 export interface LoanDraft {
   bank: string;
   label: string;
+  principal: string;
+  term: string;
   pending: string;
   installment: string;
   dueDay: string;
@@ -57,7 +59,7 @@ export class LoanService {
   }
 
   async register(draft: LoanDraft): Promise<Result<Loan>> {
-    const terms = termsOf(draft, { zeroPending: false });
+    const terms = termsOf(draft, { registering: true });
     if (!terms.isOk) return terms;
     const loan = Loan.register(terms.data, this.loansRepository.nextId(), now());
     if (!loan.isOk) return loan;
@@ -65,12 +67,12 @@ export class LoanService {
   }
 
   async edit(id: string, draft: LoanDraft): Promise<Result<Loan>> {
-    const terms = termsOf(draft, { zeroPending: true });
-    if (!terms.isOk) return terms;
     const current = await this.existing(id);
     if (!current.isOk) return current;
-
     const { loan, payments } = current.data;
+
+    const terms = termsOf(draft, { registering: false, hasOrigin: loan.origin !== undefined });
+    if (!terms.isOk) return terms;
     const edited = loan.edit(terms.data, payments[0]?.installmentNumber);
     if (!edited.isOk) return edited;
     return this.written(edited.data, await this.loansRepository.update(edited.data), 'No se pudo guardar el préstamo');
@@ -137,14 +139,26 @@ const digitsOf = (text: string): string => text.replace(/\D/g, '');
 /** A whole number typed as such; anything else is NaN, which the entity refuses. */
 const integerOf = (text: string): number => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : Number.NaN);
 
-/** Names what is missing; the ranges are the entity's to check. */
-function termsOf(draft: LoanDraft, { zeroPending }: { zeroPending: boolean }): Result<LoanTerms> {
+/**
+ * Names what is missing; the ranges are the entity's to check. Disbursed value and term go
+ * together: both are asked when registering, when the loan already had them or when one is typed.
+ * Only an edit admits a balance of zero.
+ */
+function termsOf(
+  draft: LoanDraft,
+  { registering, hasOrigin = false }: { registering: boolean; hasOrigin?: boolean },
+): Result<LoanTerms> {
+  const principal = digitsOf(draft.principal);
+  const term = draft.term.trim();
   const pending = digitsOf(draft.pending);
   const installment = digitsOf(draft.installment);
-  const hasPending = pending !== '' && (zeroPending || Number(pending) > 0);
+  const hasPending = pending !== '' && (!registering || Number(pending) > 0);
+  const asksOrigin = registering || hasOrigin || principal !== '' || term !== '';
 
   const missing = [
     draft.bank.trim() === '' ? 'banco' : '',
+    asksOrigin && !(Number(principal) > 0) ? 'valor desembolsado' : '',
+    asksOrigin && term === '' ? 'plazo' : '',
     hasPending ? '' : 'valor pendiente',
     Number(installment) > 0 ? '' : 'cuota mensual',
     draft.dueDay.trim() === '' ? 'día de pago' : '',
@@ -158,5 +172,6 @@ function termsOf(draft: LoanDraft, { zeroPending }: { zeroPending: boolean }): R
     installment: Money.of(installment),
     dueDay: integerOf(draft.dueDay),
     nextInstallment: draft.nextInstallment.trim() === '' ? 1 : integerOf(draft.nextInstallment),
+    origin: asksOrigin ? { principal: Money.of(principal), term: integerOf(term) } : undefined,
   });
 }

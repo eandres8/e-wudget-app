@@ -93,7 +93,7 @@ test('suggests the balance after paying and records what the user states', async
 test('never suggests a balance below zero', async () => {
   const { vm, service } = await open();
   await service.edit('bancolombia', {
-    bank: 'Bancolombia', label: '', pending: '100', installment: '620000', dueDay: '5', nextInstallment: '13',
+    bank: 'Bancolombia', label: '', principal: '20000000', term: '40', pending: '100', installment: '620000', dueDay: '5', nextInstallment: '13',
   });
   await waitFor(() => expect(vm.pending()).toBe('$100'));
 
@@ -207,7 +207,7 @@ test('the delete dialog says what will be lost', async () => {
 test('without payments it does not mention other months', async () => {
   const { vm, service } = await open();
   const added = await service.register({
-    bank: 'BBVA', label: '', pending: '1000', installment: '100', dueDay: '10', nextInstallment: '',
+    bank: 'BBVA', label: '', principal: '1000', term: '12', pending: '1000', installment: '100', dueDay: '10', nextInstallment: '',
   });
   vm.id.set(added.isOk ? added.data.id : '');
   await waitFor(() => expect(vm.loan()?.bank).toBe('BBVA'));

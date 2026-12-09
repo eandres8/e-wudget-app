@@ -14,6 +14,8 @@ export interface LoanModel {
   next_due_on: string;
   created_at: number;
   closed_at: number | null;
+  principal: number | null;
+  term: number | null;
 }
 
 /** The columns of a movement that describe a loan payment. */
@@ -33,6 +35,10 @@ export function toLoan(model: LoanModel): Loan {
     dueDay: model.due_day,
     nextInstallment: model.next_installment,
     nextDueOn: fromIsoDate(model.next_due_on),
+    origin:
+      model.principal === null || model.term === null
+        ? undefined
+        : { principal: Money.of(model.principal), term: model.term },
     createdAt: new Date(model.created_at),
     closedOn: model.closed_at === null ? undefined : new Date(model.closed_at),
   });

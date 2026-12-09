@@ -44,6 +44,8 @@ const removeDemo = async (service: LoanService) => {
 const draft = (bank: string, pending = '1000', installment = '100') => ({
   bank,
   label: '',
+  principal: '1000',
+  term: '12',
   pending,
   installment,
   dueDay: '10',

@@ -17,6 +17,20 @@
     />
   </form-field>
 
+  <form-field label="Valor desembolsado inicial">
+    <amount-field label="Valor desembolsado inicial" [(value)]="principal" />
+  </form-field>
+
+  <form-field label="Plazo total en cuotas" hint="De 1 a 600">
+    <text-field
+      label="Plazo total en cuotas"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 48"
+      [(value)]="term"
+    />
+  </form-field>
+
   <form-field label="Valor pendiente">
     <amount-field label="Valor pendiente" [(value)]="pending" />
   </form-field>

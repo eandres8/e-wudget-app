@@ -1,0 +1,44 @@
+<view class="gap-2.5">
+  <text class="px-1 font-body-semibold text-label-sm uppercase tracking-wider text-on-surface-variant"
+    >Proyección del crédito</text
+  >
+  <view class="gap-3 rounded-xl border border-outline/50 bg-surface p-4">
+    @if (projection(); as data) {
+    <view class="flex-row justify-around">
+      <stat-cell label="Tasa mensual" [value]="data.monthlyRate" />
+      <stat-cell label="Efectiva anual" [value]="data.annualRate" />
+    </view>
+
+    @if (data.outlook; as outlook) {
+    <view class="flex-row justify-around border-t border-outline/40 pt-3">
+      <stat-cell label="Cuotas pendientes" [value]="outlook.installments" />
+      <stat-cell label="Interés por pagar" [value]="outlook.interest" />
+    </view>
+
+    @if (outlook.next; as next) {
+    <view class="gap-2 border-t border-outline/40 pt-3">
+      <text class="text-center font-body-semibold text-label-sm text-on-surface"
+        >Tu próxima cuota</text
+      >
+      <view class="flex-row justify-around">
+        <stat-cell label="Interés" [value]="next.interest" />
+        <stat-cell label="Abono a la deuda" [value]="next.principal" />
+      </view>
+    </view>
+    }
+    } @else {
+    <text class="border-t border-outline/40 pt-3 font-body text-body-sm text-danger"
+      >La cuota no cubre el interés de la deuda, así que el saldo no baja.</text
+    >
+    }
+
+    <text class="font-body text-label-sm text-on-surface-variant"
+      >Valores estimados con cuota fija, sin seguros ni otros cargos.</text
+    >
+    } @else {
+    <text class="font-body text-body-sm text-on-surface-variant"
+      >Edita el préstamo y completa el valor desembolsado y el plazo para ver la proyección.</text
+    >
+    }
+  </view>
+</view>
