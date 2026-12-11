@@ -9,6 +9,8 @@
   (back)="vm.back()"
 >
   @if (vm.step() === 1) {
+    <welcome-step [(userName)]="vm.userName" [(databaseAlias)]="vm.databaseAlias" />
+  } @else if (vm.step() === 2) {
     <groups-step
       [groups]="vm.groups()"
       [selectedIds]="vm.selectedGroupIds()"

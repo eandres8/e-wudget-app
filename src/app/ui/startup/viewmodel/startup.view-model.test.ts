@@ -2,6 +2,8 @@ import { Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { expect, test, vi } from 'vitest';
 
+import { DatabaseAlias } from '@src/app/core/entities/database-alias.ts';
+import { UserProfile } from '@src/app/core/entities/user-profile.ts';
 import { Group } from '@src/app/core/entities/group.ts';
 import { InitialSetup } from '@src/app/core/entities/initial-setup.ts';
 import { MockSetupRepository } from '@src/app/core/repositories/setup/mock-setup.repository.ts';
@@ -15,7 +17,7 @@ import { StartupViewModel } from '@src/app/ui/startup/viewmodel/startup.view-mod
 const create = async (completed: boolean) => {
   const setups = new MockSetupRepository();
   if (completed) {
-    const setup = InitialSetup.create([new Group('casa', 'Casa', '', 'home')], []);
+    const setup = InitialSetup.create(new UserProfile('Ana'), DatabaseAlias.default, [new Group('casa', 'Casa', '', 'home')], []);
     if (setup.isOk) await setups.complete(setup.data);
   }
   const navigateByUrl = vi.fn(async () => true);

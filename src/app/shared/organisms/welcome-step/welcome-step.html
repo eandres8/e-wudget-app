@@ -1,0 +1,24 @@
+<view class="gap-4">
+  <step-hero
+    icon="waving_hand"
+    title="¡Bienvenido a E-Wudget!"
+    description="Cuéntanos quién eres y cómo quieres llamar a tu base de datos. Después elegirás tus grupos y servicios."
+  />
+  <form-field label="¿Cómo te llamas?">
+    <text-field
+      label="¿Cómo te llamas?"
+      placeholder="Ej. Ana"
+      autoCapitalize="words"
+      [(value)]="userName"
+    />
+  </form-field>
+  <form-field label="Nombre de la base de datos" [hint]="aliasHint()">
+    <text-field
+      label="Nombre de la base de datos"
+      placeholder="Ej. Mi Casa"
+      autoCapitalize="none"
+      [autoCorrect]="false"
+      [(value)]="databaseAlias"
+    />
+  </form-field>
+</view>

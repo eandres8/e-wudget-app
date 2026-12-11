@@ -1,8 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 
-import { DATABASE_NAME } from '@src/app/database/app.database.ts';
+import { DatabaseAlias } from '@src/app/core/entities/database-alias.ts';
 import { DatabaseInfo } from '@src/app/core/entities/database-info.ts';
 import { DatabaseInfoRepository } from '@src/app/core/repositories/database-info/database-info.repository.ts';
+import { DATABASE_ALIAS_KEY } from '@src/app/core/repositories/setup/sqlite-setup.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 
@@ -12,6 +13,7 @@ interface Summary {
   services: number;
   movements: number;
   schema_version: number;
+  alias: string | null;
 }
 
 /** The summary of the app's SQLite database, read on every call: the counts change with each movement. */
@@ -26,12 +28,15 @@ export class SqliteDatabaseInfoRepository extends DatabaseInfoRepository {
         (SELECT COUNT(*) FROM movement_group) AS groups,
         (SELECT COUNT(*) FROM monthly_service) AS services,
         (SELECT COUNT(*) FROM movement) AS movements,
-        (SELECT user_version FROM pragma_user_version) AS schema_version`,
+        (SELECT user_version FROM pragma_user_version) AS schema_version,
+        (SELECT value FROM app_setting WHERE key = ?) AS alias`,
+      DATABASE_ALIAS_KEY,
     );
     if (!row.isOk) return row;
     if (!row.data) return Result.fail(new Error('No se pudo leer la base de datos'));
 
-    const { size_bytes, groups, services, movements, schema_version } = row.data;
-    return Result.ok(new DatabaseInfo(DATABASE_NAME, size_bytes, groups, services, movements, schema_version));
+    const { size_bytes, groups, services, movements, schema_version, alias } = row.data;
+    const fileName = alias ? `${alias}.db` : DatabaseAlias.default.fileName;
+    return Result.ok(new DatabaseInfo(fileName, size_bytes, groups, services, movements, schema_version));
   }
 }

@@ -1,6 +1,6 @@
 # Documentos de diseño
 
-Decisiones de arquitectura de FinanzApp. Se escriben en español; los identificadores técnicos (tablas, clases, carpetas) van en inglés, como en el código.
+Decisiones de arquitectura de eWudget. Se escriben en español; los identificadores técnicos (tablas, clases, carpetas) van en inglés, como en el código.
 
 | Documento | Contenido |
 |---|---|

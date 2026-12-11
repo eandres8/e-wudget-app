@@ -16,7 +16,7 @@ afterEach(async () => {
 
 const injector = () => Injector.create({ providers: [StorageService] });
 
-test('counts what each table holds and reports the file', async () => {
+test('counts what each table holds and falls back to ewudget.db without an alias', async () => {
   const storage = runInInjectionContext(injector(), () => new StorageService());
   const repo = runInInjectionContext(injector(), () => new SqliteDatabaseInfoRepository());
   await storage.run("INSERT INTO movement_group (id, name, description, icon) VALUES ('a', 'Casa', '', 'home')");
@@ -30,4 +30,14 @@ test('counts what each table holds and reports the file', async () => {
   expect(info.data.fileName).toBe('ewudget.db');
   expect([info.data.groups, info.data.services, info.data.movements]).toEqual([1, 2, 0]);
   expect(info.data.sizeBytes).toBeGreaterThanOrEqual(0);
+});
+
+test('reports the alias the user chose, plus .db', async () => {
+  const storage = runInInjectionContext(injector(), () => new StorageService());
+  const repo = runInInjectionContext(injector(), () => new SqliteDatabaseInfoRepository());
+  await storage.run("INSERT INTO app_setting (key, value) VALUES ('database_alias', 'Mi-Casa')");
+
+  const info = await repo.read();
+
+  expect(info.isOk && info.data.fileName).toBe('Mi-Casa.db');
 });

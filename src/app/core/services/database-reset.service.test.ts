@@ -69,3 +69,17 @@ test('when the file cannot be removed the result fails, the generation stays and
   // The in-memory database is new on every open, so only the reopened handle answers; what matters here is that it does.
   expect((await addGroup(storage)).isOk).toBe(true);
 });
+
+test('a reset leaves no alias and no profile behind', async () => {
+  const { reset, storage } = setup();
+  await storage.run("INSERT INTO app_setting (key, value) VALUES ('database_alias', 'Mi-Casa')");
+  await storage.run("INSERT OR REPLACE INTO profile (id, full_name) VALUES (1, 'Ana')");
+
+  const result = await reset.reset();
+
+  expect(result.isOk).toBe(true);
+  const alias = await storage.first("SELECT value FROM app_setting WHERE key = 'database_alias'");
+  const profile = await storage.first('SELECT full_name FROM profile');
+  expect(alias.isOk && alias.data).toBeFalsy();
+  expect(profile.isOk && profile.data).toBeFalsy();
+});

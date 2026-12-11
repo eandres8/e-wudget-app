@@ -6,6 +6,7 @@ import { StorageService } from '@src/app/core/services/storage.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 const ONBOARDED = 'onboarded';
+export const DATABASE_ALIAS_KEY = 'database_alias';
 
 /** The setup kept in the app's SQLite database: its rows, plus an `app_setting` flag. */
 @Injectable()
@@ -22,6 +23,14 @@ export class SqliteSetupRepository extends SetupRepository {
 
   complete(setup: InitialSetup): Promise<Result<void>> {
     return this.storage.transaction([
+      {
+        sql: 'INSERT OR REPLACE INTO profile (id, full_name) VALUES (1, ?)',
+        params: [setup.profile.fullName],
+      },
+      {
+        sql: 'INSERT OR REPLACE INTO app_setting (key, value) VALUES (?, ?)',
+        params: [DATABASE_ALIAS_KEY, setup.alias.value],
+      },
       ...setup.groups.map((group) => ({
         sql: 'INSERT INTO movement_group (id, name, description, icon) VALUES (?, ?, ?, ?)',
         params: [group.id, group.name, group.description, group.icon],

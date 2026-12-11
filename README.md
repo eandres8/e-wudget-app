@@ -1,4 +1,4 @@
-# e-wudget (FinanzApp)
+# e-wudget
 
 App móvil de finanzas personales para iOS y Android: controla ingresos, gastos,
 servicios mensuales y préstamos, organizados por inmueble o grupo.

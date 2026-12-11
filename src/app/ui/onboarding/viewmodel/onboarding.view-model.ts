@@ -7,13 +7,18 @@ import {
   servicePresets,
   unselectedServiceIds,
 } from '@src/app/core/constants/setup-presets.ts';
+import { DatabaseAlias } from '@src/app/core/entities/database-alias.ts';
 import { InitialSetup } from '@src/app/core/entities/initial-setup.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import type { Group } from '@src/app/core/entities/group.ts';
+import { UserProfile } from '@src/app/core/entities/user-profile.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
 import { uniqueId } from '@src/app/core/utils/unique-id.ts';
 
-export const SETUP_STEPS = 2;
+export const SETUP_STEPS = 3;
+
+const PRIMARY_LABELS = ['Continuar a Grupos', 'Continuar a Servicios', 'Comenzar a Usar E-Wudget'];
+const BACK_LABELS = ['', 'Volver a Bienvenida', 'Volver a Grupos'];
 
 /** The state and actions of the initial setup. The view only binds to it. */
 @Injectable()
@@ -21,6 +26,8 @@ export class OnboardingViewModel {
   private readonly setup = inject(SetupService);
 
   readonly step = signal(1);
+  readonly userName = signal('');
+  readonly databaseAlias = signal('');
   readonly groups = signal<readonly Group[]>(groupPresets);
   readonly services = signal<readonly MonthlyService[]>(servicePresets);
   readonly selectedGroupIds = signal<ReadonlySet<string>>(new Set(groupPresets.map((p) => p.id)));
@@ -31,10 +38,8 @@ export class OnboardingViewModel {
   readonly error = signal('');
 
   readonly total = SETUP_STEPS;
-  readonly primaryLabel = computed(() =>
-    this.step() < SETUP_STEPS ? 'Continuar a Servicios' : 'Comenzar a Usar FinanzApp',
-  );
-  readonly backLabel = computed(() => (this.step() > 1 ? 'Volver a Grupos' : ''));
+  readonly primaryLabel = computed(() => PRIMARY_LABELS[this.step() - 1]);
+  readonly backLabel = computed(() => BACK_LABELS[this.step() - 1]);
 
   /** Runs after the setup is stored. Set by the page. */
   onCompleted: () => void = () => undefined;
@@ -62,25 +67,41 @@ export class OnboardingViewModel {
 
   back(): void {
     this.error.set('');
-    this.step.set(1);
+    this.step.update((step) => Math.max(1, step - 1));
   }
 
-  /** Moves to the services, or, on the last step, stores the setup. */
+  /** Moves one step on after validating the current one, or, on the last step, stores the setup. */
   async next(): Promise<void> {
-    if (this.step() < SETUP_STEPS) {
-      if (this.selectedGroupIds().size === 0) {
-        this.error.set('Elige al menos un grupo');
-        return;
-      }
-      this.error.set('');
-      this.step.set(SETUP_STEPS);
+    if (this.step() === SETUP_STEPS) {
+      await this.finish();
       return;
     }
-    await this.finish();
+    const problem = this.step() === 1 ? this.welcomeProblem() : this.groupsProblem();
+    this.error.set(problem);
+    if (!problem) this.step.update((step) => step + 1);
+  }
+
+  private welcomeProblem(): string {
+    const profile = UserProfile.create(this.userName());
+    if (!profile.isOk) return profile.error.message;
+    const alias = DatabaseAlias.create(this.databaseAlias());
+    return alias.isOk ? '' : alias.error.message;
+  }
+
+  private groupsProblem(): string {
+    return this.selectedGroupIds().size === 0 ? 'Elige al menos un grupo' : '';
   }
 
   private async finish(): Promise<void> {
+    const profile = UserProfile.create(this.userName());
+    const alias = DatabaseAlias.create(this.databaseAlias());
+    if (!profile.isOk || !alias.isOk) {
+      this.error.set(this.welcomeProblem());
+      return;
+    }
     const setup = InitialSetup.create(
+      profile.data,
+      alias.data,
       this.groups().filter((group) => this.selectedGroupIds().has(group.id)),
       this.services().filter((service) => this.selectedServiceIds().has(service.id)),
     );

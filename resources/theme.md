@@ -1,11 +1,11 @@
 ---
-name: "FinanzApp Clean Slate"
+name: "E-Wudget Clean Slate"
 description: "Sistema de diseño minimalista, moderno y luminoso para finanzas personales y gestión de servicios domésticos con esquinas redondeadas y micro-sombras suaves."
 ---
 
 ## Overview
 
-FinanzApp es un sistema de finanzas personales enfocado en la claridad, la paz mental y la eficiencia del usuario para el control de ingresos, egresos y pagos mensuales de servicios clasificados por inmueble o residencia. La estética está inspirada en una interfaz limpia, luminosa, de fondos blancos y grises tenues casi monocromáticos (`#F8F9FA` a `#F2F4F7`), con sutiles acentos oscuros contrastados y tipografía geométrica pulida. El diseño utiliza tarjetas suaves con bordes sutiles y esquinas redondeadas generosas (`24px` a `32px`), botones circulares para acciones rápidas e íconos direccionales claros.
+E-Wudget es un sistema de finanzas personales enfocado en la claridad, la paz mental y la eficiencia del usuario para el control de ingresos, egresos y pagos mensuales de servicios clasificados por inmueble o residencia. La estética está inspirada en una interfaz limpia, luminosa, de fondos blancos y grises tenues casi monocromáticos (`#F8F9FA` a `#F2F4F7`), con sutiles acentos oscuros contrastados y tipografía geométrica pulida. El diseño utiliza tarjetas suaves con bordes sutiles y esquinas redondeadas generosas (`24px` a `32px`), botones circulares para acciones rápidas e íconos direccionales claros.
 
 ## Colors
 
