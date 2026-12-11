@@ -10,7 +10,7 @@ import {
   PlusJakartaSans_700Bold,
 } from '@expo-google-fonts/plus-jakarta-sans';
 import { preventAutoHideAsync } from 'expo-splash-screen';
-import { AppRegistry, Image, Platform, processColor } from 'react-native';
+import { AppRegistry, Appearance, Image, Platform, processColor } from 'react-native';
 import { withComponentInputBinding } from '@angular/router';
 import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
@@ -20,12 +20,17 @@ import tailwind from '../.angular-native/app.tailwind.js';
 import { App } from '@src/app/app.ts';
 import { routes } from '@src/app/app.routes.ts';
 import { provideCore } from '@src/app/core/core.providers.ts';
+import { forceLightScheme } from '@src/app/core/utils/appearance/force-light-scheme.ts';
 import { DatabaseFileService } from '@src/app/core/services/database-file/database-file.service.ts';
 import { ExpoDatabaseFileService } from '@src/app/core/services/database-file/expo-database-file.service.ts';
 import { ExpoSplashService } from '@src/app/core/services/splash/expo-splash.service.ts';
 import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
 registerPlatformComponents(Platform.OS);
+
+// Light by default, set before `mount` and `watchConditions` read the scheme: Expo Go applies
+// app.json's `userInterfaceStyle` only after a reload, so a cold start followed a dark system.
+forceLightScheme(Appearance);
 
 // Keeps the native splash up until `StartupViewModel` knows whether to show the setup or the app.
 preventAutoHideAsync().catch(() => undefined);
