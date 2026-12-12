@@ -69,7 +69,7 @@ test('pays the installment from the sheet, and cancelling changes nothing', asyn
 
   await press('Pagar');
   await waitFor(() => expect(screen.getByText('Pagar Cuota')).toBeTruthy());
-  expect(screen.getByLabelText('Saldo después del pago').props['text']).toBe('7510000');
+  expect(screen.getByLabelText('Saldo después del pago').props['text']).toBe('7.510.000');
   await press('Cancelar');
   await waitFor(() => expect(screen.queryByText('Pagar Cuota')).toBeNull());
   expect(screen.getByText('3 cuotas')).toBeTruthy();

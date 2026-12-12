@@ -1,0 +1,16 @@
+<view class="justify-center">
+  <text-input
+    class="rounded-md border border-outline bg-background py-3 pl-10 pr-4 font-display text-headline-md text-primary"
+    placeholderTextColor="#667085"
+    placeholder="0"
+    keyboardType="numeric"
+    [accessibilityLabel]="label()"
+    [value]="shown()"
+    (changeText)="type($event)"
+  />
+  <text
+    class="absolute left-4 font-display text-headline-md text-on-surface-variant"
+    pointerEvents="none"
+    >$</text
+  >
+</view>

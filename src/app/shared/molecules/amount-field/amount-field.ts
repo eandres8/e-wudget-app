@@ -1,35 +1,27 @@
-import { Component, input, model } from '@angular/core';
-import { Text, View } from '@ng-native/components';
-import { TextField } from '@src/app/shared/atoms/text-field/text-field.ts';
+import { Component, computed, input, model } from '@angular/core';
+import { Text, TextInput, View } from '@ng-native/components';
+import { groupThousands, stripToDigits } from '@src/app/core/utils/mask/mask.ts';
 
 /**
- * AmountField - a numeric text field led by a currency sign.
+ * AmountField - a numeric text field led by a currency sign. It shows the amount
+ * with a dot per thousand, while `value` holds only the digits.
  *
  * @level Molecule
- * @composition TextField, Text
+ * @composition Text, TextInput
  * @example <amount-field [(value)]="amount" />
  */
 @Component({
   selector: 'amount-field',
-  imports: [Text, TextField, View],
-  template: `
-    <view class="justify-center">
-      <text-field
-        placeholder="0"
-        keyboardType="numeric"
-        variant="amount"
-        [label]="label()"
-        [(value)]="value"
-      />
-      <text
-        class="absolute left-4 font-display text-headline-md text-on-surface-variant"
-        pointerEvents="none"
-        >$</text
-      >
-    </view>
-  `,
+  imports: [Text, TextInput, View],
+  templateUrl: './amount-field.html',
 })
 export class AmountField {
   readonly value = model('');
   readonly label = input('Monto');
+
+  protected readonly shown = computed(() => groupThousands(this.value()));
+
+  protected type(text: string): void {
+    this.value.set(stripToDigits(text));
+  }
 }

@@ -32,7 +32,7 @@ test('shows the suggested balance, lets it be changed and shows the error', asyn
     on: { balanceChange },
   });
   const field = screen.getByLabelText('Saldo después del pago');
-  expect(field.props['text']).toBe('13580000');
+  expect(field.props['text']).toBe('13.580.000');
 
   await userEvent.setup().type(field, '1');
 
