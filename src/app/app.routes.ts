@@ -10,6 +10,14 @@ export const routes: Routes = [
         (m) => m.LoanDetailPage,
       ),
   },
+  // Same shape for a credit card: pushed over the tabs, so the bottom bar is not drawn.
+  {
+    path: 'tarjeta/:id',
+    loadComponent: () =>
+      import('@src/app/ui/credit-cards/view/credit-card-detail-page/credit-card-detail.page.ts').then(
+        (m) => m.CreditCardDetailPage,
+      ),
+  },
   {
     path: '',
     loadComponent: () =>

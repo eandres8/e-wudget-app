@@ -42,10 +42,13 @@ test('says there are no cards, keeping both ways to add one', async () => {
   expect(screen.getByRole('button', { name: 'Agregar tarjeta de crédito' })).toBeTruthy();
 });
 
-test('the rows are not pressable', async () => {
-  await render(CreditCardList, { inputs: { rows } });
+test('emits open with the id of the row pressed', async () => {
+  const open = vi.fn();
+  await render(CreditCardList, { inputs: { rows }, on: { open } });
 
-  expect(screen.queryByRole('button', { name: 'Bancolombia Black' })).toBeNull();
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Nu Mastercard' }));
+
+  expect(open).toHaveBeenCalledExactlyOnceWith('b');
 });
 
 test('shows no empty message when there are cards', async () => {

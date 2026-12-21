@@ -17,7 +17,7 @@ const card = (id: string) =>
     network: 'visa',
     last4: '0042',
     limit: Money.of(1000),
-    used: Money.zero,
+    manualBalance: Money.zero,
     cutoffDay: 15,
     dueDay: 2,
     createdAt: new Date(),
@@ -35,4 +35,30 @@ test('starts with demo cards and adds new ones at the end', async () => {
 
 test('hands out a different id each time', () => {
   expect(repository.nextId()).not.toBe(repository.nextId());
+});
+
+test('finds a card by id, updates it and removes it', async () => {
+  await repository.add(card('new'));
+  const found = await repository.byId('new');
+  const missing = await repository.byId('nope');
+  expect(found.isOk && found.data?.id).toBe('new');
+  expect(missing.isOk && missing.data).toBeUndefined();
+
+  const edited = card('new').update({
+    name: 'Otro',
+    network: 'visa',
+    last4: '0042',
+    limit: Money.of(1000),
+    manualBalance: Money.zero,
+    cutoffDay: 15,
+    dueDay: 2,
+  });
+  if (!edited.isOk) throw edited.error;
+  await repository.update(edited.data);
+  const renamed = await repository.byId('new');
+  expect(renamed.isOk && renamed.data?.name).toBe('Otro');
+
+  await repository.remove('new');
+  const gone = await repository.byId('new');
+  expect(gone.isOk && gone.data).toBeUndefined();
 });

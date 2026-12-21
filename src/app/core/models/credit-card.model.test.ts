@@ -11,7 +11,7 @@ test('a card survives the round trip with the zeros of its last digits', () => {
     network: 'mastercard',
     last4: '0042',
     limit: Money.of(6_000_000),
-    used: Money.of(1_180_000),
+    manualBalance: Money.of(1_180_000),
     cutoffDay: 10,
     dueDay: 2,
     createdAt: new Date(5000),
@@ -22,6 +22,6 @@ test('a card survives the round trip with the zeros of its last digits', () => {
 
   expect(model.last4).toBe('0042');
   expect([back.id, back.name, back.network, back.last4]).toEqual(['c1', 'Nu', 'mastercard', '0042']);
-  expect([back.limit.pesos, back.used.pesos, back.cutoffDay, back.dueDay]).toEqual([6_000_000, 1_180_000, 10, 2]);
+  expect([back.limit.pesos, back.manualBalance.pesos, back.cutoffDay, back.dueDay]).toEqual([6_000_000, 1_180_000, 10, 2]);
   expect(back.createdAt.getTime()).toBe(5000);
 });

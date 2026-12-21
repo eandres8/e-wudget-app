@@ -61,15 +61,15 @@ test('binds the text fields, with a number pad for the digits and the days', asy
 
 test('binds the limit and the balance', async () => {
   const limitChange = vi.fn();
-  const usedChange = vi.fn();
-  await render(CreditCardForm, { on: { limitChange, usedChange } });
+  const manualBalanceChange = vi.fn();
+  await render(CreditCardForm, { on: { limitChange, manualBalanceChange } });
   const user = userEvent.setup();
 
   await user.type(screen.getByLabelText('Cupo total'), '5');
   await user.type(screen.getByLabelText('Saldo actual'), '7');
 
   expect(limitChange).toHaveBeenLastCalledWith('5');
-  expect(usedChange).toHaveBeenLastCalledWith('7');
+  expect(manualBalanceChange).toHaveBeenLastCalledWith('7');
 });
 
 test('shows the error as an alert', async () => {
@@ -90,4 +90,20 @@ test('emits submitted and cancelled from its actions', async () => {
 
   expect(submitted).toHaveBeenCalledTimes(1);
   expect(cancelled).toHaveBeenCalledTimes(1);
+});
+
+test('while editing, the balance is the manual one with the total owed beneath it', async () => {
+  await render(CreditCardForm, { inputs: { editing: true, usedTotal: '$3.280.000', submitLabel: 'Guardar Cambios' } });
+
+  expect(screen.getByText('Saldo manual')).toBeTruthy();
+  expect(screen.queryByText('Saldo actual')).toBeNull();
+  expect(screen.getByText('Saldo utilizado total: $3.280.000')).toBeTruthy();
+  expect(screen.getByText('Del 1 al 31. Cambiarlo recalcula las cuotas de tus compras')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Guardar Cambios' })).toBeTruthy();
+});
+
+test('registering shows no total line', async () => {
+  await render(CreditCardForm);
+
+  expect(screen.queryByText(/Saldo utilizado total/)).toBeNull();
 });

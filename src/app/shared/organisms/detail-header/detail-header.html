@@ -7,7 +7,7 @@
   >
   <view class="w-10 items-end">
     @if (editable()) {
-    <icon-button icon="edit" label="Editar préstamo" (press)="edit.emit()" />
+    <icon-button icon="edit" [label]="editLabel()" (press)="edit.emit()" />
     }
   </view>
 </view>

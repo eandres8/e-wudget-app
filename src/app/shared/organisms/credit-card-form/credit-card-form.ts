@@ -8,8 +8,9 @@ import { ChoiceChip } from '@src/app/shared/molecules/choice-chip/choice-chip.ts
 import { FormField } from '@src/app/shared/molecules/form-field/form-field.ts';
 
 /**
- * CreditCardForm - the fields to register a credit card: name, network, last four digits, limit,
- * current balance, cut-off day and payment day. State lives in the view model.
+ * CreditCardForm - the fields to register or edit a credit card: name, network, last four digits,
+ * limit, balance, cut-off day and payment day. While editing the balance is the manual one, with a
+ * line that shows the total owed. State lives in the view model.
  *
  * @level Organism
  * @composition FormField, TextField, AmountField, ChoiceChip, Button
@@ -23,12 +24,16 @@ import { FormField } from '@src/app/shared/molecules/form-field/form-field.ts';
 export class CreditCardForm {
   readonly error = input('');
   readonly submitLabel = input('Guardar Tarjeta');
+  /** Editing a card: the balance is the manual one and a line says what is owed in total. */
+  readonly editing = input(false);
+  /** The balance owed with the purchases, formatted; shown only while editing. */
+  readonly usedTotal = input('');
 
   readonly name = model('');
   readonly network = model<CardNetwork>('visa');
   readonly last4 = model('');
   readonly limit = model('');
-  readonly used = model('');
+  readonly manualBalance = model('');
   readonly cutoffDay = model('');
   readonly dueDay = model('');
 

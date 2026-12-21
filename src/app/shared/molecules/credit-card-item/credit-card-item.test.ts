@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest';
-import { render, screen } from '@ng-native/testing';
+import { expect, test, vi } from 'vitest';
+import { render, screen, userEvent } from '@ng-native/testing';
 import { CreditCardItem } from '@src/app/shared/molecules/credit-card-item/credit-card-item.ts';
 
 const inputs = {
@@ -37,9 +37,18 @@ test('abbreviates American Express to Amex', async () => {
   expect(screen.getByText('Amex •••• 4821')).toBeTruthy();
 });
 
-test('is not a button and shows no chevron', async () => {
+test('is a button named after the card, with a chevron', async () => {
   await render(CreditCardItem, { inputs });
 
-  expect(screen.queryByRole('button')).toBeNull();
-  expect(screen.queryByText('chevron_right')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Bancolombia Black' })).toBeTruthy();
+  expect(screen.getByText('chevron_right', { includeHiddenElements: true })).toBeTruthy();
+});
+
+test('emits press when it is pressed', async () => {
+  const press = vi.fn();
+  await render(CreditCardItem, { inputs, on: { press } });
+
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Bancolombia Black' }));
+
+  expect(press).toHaveBeenCalledTimes(1);
 });

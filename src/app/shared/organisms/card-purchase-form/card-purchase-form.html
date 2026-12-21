@@ -1,0 +1,39 @@
+<view class="gap-4">
+  <form-field label="Comercio o descripción">
+    <text-field
+      label="Comercio o descripción"
+      variant="background"
+      placeholder="Ej. Tiquetes Avianca"
+      [(value)]="description"
+    />
+  </form-field>
+
+  <form-field label="Cuotas" hint="1 si la pagas de contado">
+    <text-field
+      label="Cuotas"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 12"
+      [(value)]="installments"
+    />
+  </form-field>
+
+  <form-field label="Valor total">
+    <amount-field label="Valor total" [(value)]="total" />
+  </form-field>
+
+  @if (error()) {
+  <text class="text-body-sm text-danger" accessibilityRole="alert">{{ error() }}</text>
+  }
+
+  <view class="gap-1 pt-1">
+    <button
+      [label]="submitLabel()"
+      icon="check_circle"
+      elevated
+      [disabled]="busy()"
+      (press)="submitted.emit()"
+    ></button>
+    <button label="Cancelar" variant="ghost" [disabled]="busy()" (press)="cancelled.emit()"></button>
+  </view>
+</view>

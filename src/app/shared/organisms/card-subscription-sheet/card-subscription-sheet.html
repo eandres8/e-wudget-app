@@ -1,0 +1,45 @@
+<view class="gap-4">
+  <view class="flex-row items-start justify-between gap-3">
+    <view class="flex-1">
+      <text class="font-display-semibold text-headline-sm text-on-surface">{{ name() }}</text>
+      <text class="font-body text-body-sm text-on-surface-variant">{{ stateTitle() }}</text>
+    </view>
+    <status-badge [label]="badge().label" [tone]="badge().tone" />
+  </view>
+
+  <view class="gap-2 rounded-lg border border-outline/40 bg-surface p-4">
+    <view class="flex-row justify-between">
+      <text class="font-body text-body-sm text-on-surface-variant">Valor recurrente</text>
+      <text class="font-display-semibold text-body-md text-primary">{{ amount() }}</text>
+    </view>
+    <view class="flex-row justify-between">
+      <text class="font-body text-body-sm text-on-surface-variant">Frecuencia</text>
+      <text class="font-body-semibold text-body-md text-on-surface">{{ frequency() }}</text>
+    </view>
+    <view class="flex-row justify-between">
+      <text class="font-body text-body-sm text-on-surface-variant">Fecha de cobro</text>
+      <text class="font-body-semibold text-body-md text-on-surface">{{ charge() }}</text>
+    </view>
+  </view>
+
+  @if (error()) {
+  <text class="text-body-sm text-danger" accessibilityRole="alert">{{ error() }}</text>
+  }
+
+  <view class="gap-2">
+    <button label="Modificar" icon="edit" variant="outline" [disabled]="busy()" (press)="modify.emit()"></button>
+    @switch (status()) {
+    @case ('active') {
+    <button label="Suspender" icon="pause_circle" variant="outline" [disabled]="busy()" (press)="suspend.emit()"></button>
+    <button label="Cancelar" icon="cancel" variant="danger-soft" [disabled]="busy()" (press)="cancel.emit()"></button>
+    }
+    @case ('suspended') {
+    <button label="Reanudar" icon="play_circle" variant="outline" [disabled]="busy()" (press)="resume.emit()"></button>
+    <button label="Cancelar" icon="cancel" variant="danger-soft" [disabled]="busy()" (press)="cancel.emit()"></button>
+    }
+    @case ('cancelled') {
+    <button label="Reactivar" icon="restart_alt" variant="outline" [disabled]="busy()" (press)="reactivate.emit()"></button>
+    }
+    }
+  </view>
+</view>

@@ -25,6 +25,7 @@
       [dueDay]="row.dueDay"
       [used]="row.used"
       [available]="row.available"
+      (press)="open.emit(row.id)"
     />
     } @empty {
     <text class="px-1 font-body text-body-sm text-on-surface-variant"

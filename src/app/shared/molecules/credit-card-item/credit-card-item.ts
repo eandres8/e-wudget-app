@@ -1,5 +1,5 @@
-import { Component, computed, input } from '@angular/core';
-import { Text, View } from '@ng-native/components';
+import { Component, computed, input, output } from '@angular/core';
+import { Pressable, Text, View } from '@ng-native/components';
 import { networkShortLabel, type CardNetwork } from '@src/app/core/entities/credit-card.ts';
 import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
 
@@ -14,8 +14,8 @@ const twoDigits = (day: number): string => String(day).padStart(2, '0');
 
 /**
  * CreditCardItem - one credit card: its name, network with the last four digits, the cut-off and
- * payment days, what is used and what is left of the limit. It is not pressable: there is no
- * detail to go to yet. Figures arrive already formatted.
+ * payment days, what is used and what is left of the limit. The whole row is a button, with a
+ * chevron, that emits `press`. Figures arrive already formatted.
  *
  * @level Molecule
  * @composition Icon
@@ -23,7 +23,7 @@ const twoDigits = (day: number): string => String(day).padStart(2, '0');
  */
 @Component({
   selector: 'credit-card-item',
-  imports: [Icon, Text, View],
+  imports: [Icon, Pressable, Text, View],
   templateUrl: './credit-card-item.html',
 })
 export class CreditCardItem {
@@ -34,6 +34,8 @@ export class CreditCardItem {
   readonly dueDay = input.required<number>();
   readonly used = input.required<string>();
   readonly available = input.required<string>();
+
+  readonly press = output<void>();
 
   protected readonly tone = computed(() => NETWORK_TONES[this.network()]);
   protected readonly tileClass = computed(

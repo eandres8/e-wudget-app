@@ -19,6 +19,8 @@ export class DetailHeader {
   readonly title = input.required<string>();
   /** Hides the edit action, for a page that has nothing to edit. */
   readonly editable = input(true);
+  /** The accessible name of the edit action. */
+  readonly editLabel = input('Editar préstamo');
 
   readonly back = output<void>();
   readonly edit = output<void>();

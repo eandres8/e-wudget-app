@@ -13,25 +13,27 @@
     [limit]="vm.limitTotal()"
   />
   @if (vm.status() === 'ready') {
-  <credit-card-list [rows]="vm.rows()" (add)="form.open()" />
+  <credit-card-list [rows]="vm.rows()" (add)="form.open()" (open)="vm.open($event)" />
   }
   }
 </dashboard-template>
 
 <bottom-sheet
-  [eyebrow]="form.eyebrow"
-  [title]="form.title"
+  [eyebrow]="form.eyebrow()"
+  [title]="form.title()"
   [visible]="form.visible()"
   (closed)="form.close()"
 >
   <credit-card-form
     [error]="form.error()"
-    [submitLabel]="form.submitLabel"
+    [editing]="form.editing()"
+    [usedTotal]="form.usedTotal()"
+    [submitLabel]="form.submitLabel()"
     [(name)]="form.name"
     [(network)]="form.network"
     [(last4)]="form.last4"
     [(limit)]="form.limit"
-    [(used)]="form.used"
+    [(manualBalance)]="form.manualBalance"
     [(cutoffDay)]="form.cutoffDay"
     [(dueDay)]="form.dueDay"
     (submitted)="form.submit()"

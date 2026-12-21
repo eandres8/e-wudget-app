@@ -19,8 +19,22 @@ export class MockCreditCardRepository extends CreditCardRepository {
     return Result.ok(this.cards);
   }
 
+  async byId(id: string): Promise<Result<CreditCard | undefined>> {
+    return Result.ok(this.cards.find((card) => card.id === id));
+  }
+
   async add(card: CreditCard): Promise<Result<void>> {
     this.cards = [...this.cards, card];
+    return Result.ok(undefined);
+  }
+
+  async update(card: CreditCard): Promise<Result<void>> {
+    this.cards = this.cards.map((current) => (current.id === card.id ? card : current));
+    return Result.ok(undefined);
+  }
+
+  async remove(id: string): Promise<Result<void>> {
+    this.cards = this.cards.filter((card) => card.id !== id);
     return Result.ok(undefined);
   }
 
@@ -46,7 +60,7 @@ function demo(
     network,
     last4,
     limit: Money.of(limit),
-    used: Money.of(used),
+    manualBalance: Money.of(used),
     cutoffDay,
     dueDay,
     createdAt: new Date(created),

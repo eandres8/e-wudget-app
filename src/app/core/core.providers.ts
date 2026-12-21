@@ -6,6 +6,14 @@ import { SqliteDatabaseInfoRepository } from '@src/app/core/repositories/databas
 import { LoanRepository } from '@src/app/core/repositories/loan/loan.repository.ts';
 import { MockLoanRepository } from '@src/app/core/repositories/loan/mock-loan.repository.ts';
 import { SqliteLoanRepository } from '@src/app/core/repositories/loan/sqlite-loan.repository.ts';
+import { CardPurchaseRepository } from '@src/app/core/repositories/card-purchase/card-purchase.repository.ts';
+import { MockCardPurchaseRepository } from '@src/app/core/repositories/card-purchase/mock-card-purchase.repository.ts';
+import { SqliteCardPurchaseRepository } from '@src/app/core/repositories/card-purchase/sqlite-card-purchase.repository.ts';
+import { CardSubscriptionRepository } from '@src/app/core/repositories/card-subscription/card-subscription.repository.ts';
+import { MockCardSubscriptionRepository } from '@src/app/core/repositories/card-subscription/mock-card-subscription.repository.ts';
+import { SqliteCardSubscriptionRepository } from '@src/app/core/repositories/card-subscription/sqlite-card-subscription.repository.ts';
+import { CardPurchaseService } from '@src/app/core/services/card-purchase/card-purchase.service.ts';
+import { CardSubscriptionService } from '@src/app/core/services/card-subscription/card-subscription.service.ts';
 import { CreditCardRepository } from '@src/app/core/repositories/credit-card/credit-card.repository.ts';
 import { MockCreditCardRepository } from '@src/app/core/repositories/credit-card/mock-credit-card.repository.ts';
 import { SqliteCreditCardRepository } from '@src/app/core/repositories/credit-card/sqlite-credit-card.repository.ts';
@@ -45,6 +53,8 @@ const services: Provider[] = [
   CatalogService,
   LoanService,
   CreditCardService,
+  CardPurchaseService,
+  CardSubscriptionService,
   DatabaseInfoService,
   DatabaseGeneration,
   DatabaseResetService,
@@ -61,6 +71,8 @@ export function provideCore(): Provider[] {
     { provide: MovementRepository, useClass: SqliteMovementRepository },
     { provide: LoanRepository, useClass: SqliteLoanRepository },
     { provide: CreditCardRepository, useClass: SqliteCreditCardRepository },
+    { provide: CardPurchaseRepository, useClass: SqliteCardPurchaseRepository },
+    { provide: CardSubscriptionRepository, useClass: SqliteCardSubscriptionRepository },
     { provide: GroupRepository, useClass: SqliteGroupRepository },
     { provide: ServiceRepository, useClass: SqliteServiceRepository },
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
@@ -76,6 +88,8 @@ export function provideCoreMocks(): Provider[] {
     { provide: MovementRepository, useClass: MockMovementRepository },
     { provide: LoanRepository, useClass: MockLoanRepository },
     { provide: CreditCardRepository, useClass: MockCreditCardRepository },
+    { provide: CardPurchaseRepository, useClass: MockCardPurchaseRepository },
+    { provide: CardSubscriptionRepository, useClass: MockCardSubscriptionRepository },
     { provide: GroupRepository, useClass: MockGroupRepository },
     { provide: ServiceRepository, useClass: MockServiceRepository },
     { provide: ProfileRepository, useClass: MockProfileRepository },

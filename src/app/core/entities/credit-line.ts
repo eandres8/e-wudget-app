@@ -1,7 +1,7 @@
-import type { CreditCard } from '@src/app/core/entities/credit-card.ts';
+import type { CardAccount } from '@src/app/core/entities/card-account.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 
-/** Value object: what a list of credit cards add up to. */
+/** Value object: what a list of card accounts add up to. */
 export class CreditLine {
   private constructor(
     readonly count: number,
@@ -9,13 +9,13 @@ export class CreditLine {
     readonly limit: Money,
   ) {}
 
-  static of(cards: readonly CreditCard[]): CreditLine {
-    const sum = (pick: (card: CreditCard) => Money) =>
-      cards.reduce((total, card) => total.plus(pick(card)), Money.zero);
+  static of(accounts: readonly CardAccount[]): CreditLine {
+    const sum = (pick: (account: CardAccount) => Money) =>
+      accounts.reduce((total, account) => total.plus(pick(account)), Money.zero);
     return new CreditLine(
-      cards.length,
-      sum((card) => card.used),
-      sum((card) => card.limit),
+      accounts.length,
+      sum((account) => account.used),
+      sum((account) => account.card.limit),
     );
   }
 

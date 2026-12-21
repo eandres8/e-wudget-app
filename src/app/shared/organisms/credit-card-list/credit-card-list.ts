@@ -19,8 +19,8 @@ export interface CreditCardRow {
 
 /**
  * CreditCardList - the heading "Mis tarjetas registradas" with its "Nueva" action, one row per
- * card (or a line saying there is none) and the dashed shortcut to add another. The rows are not
- * pressable.
+ * card (or a line saying there is none) and the dashed shortcut to add another. Pressing a row
+ * emits `open` with the card's id.
  *
  * @level Organism
  * @composition CreditCardItem, AddLoanBanner, Icon
@@ -34,4 +34,6 @@ export interface CreditCardRow {
 export class CreditCardList {
   readonly rows = input.required<readonly CreditCardRow[]>();
   readonly add = output<void>();
+  /** The id of the card whose row was pressed. */
+  readonly open = output<string>();
 }

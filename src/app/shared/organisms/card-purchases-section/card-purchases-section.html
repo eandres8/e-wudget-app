@@ -1,0 +1,40 @@
+<view class="gap-3">
+  <view class="flex-row items-center justify-between px-1">
+    <text
+      class="font-body-semibold text-label-sm uppercase tracking-wider text-on-surface-variant"
+      >Compras y Cuotas · {{ rows().length }}</text
+    >
+    <pressable
+      accessibilityRole="button"
+      accessibilityLabel="Agregar compra"
+      class="flex-row items-center gap-1"
+      (press)="add.emit()"
+    >
+      <icon name="add" [size]="16" colorClass="text-primary" />
+      <text class="font-body-semibold text-label-sm text-primary">Agregar</text>
+    </pressable>
+  </view>
+
+  @if (failed()) {
+  <text accessibilityRole="alert" class="px-1 font-body text-body-sm text-danger"
+    >No se pudieron cargar las compras.</text
+  >
+  } @else {
+  @for (row of rows(); track row.id) {
+  <card-purchase-item
+    [description]="row.description"
+    [date]="row.date"
+    [progress]="row.progress"
+    [total]="row.total"
+    [installment]="row.installment"
+    [paid]="row.paid"
+    (edit)="edit.emit(row.id)"
+    (remove)="remove.emit(row.id)"
+  />
+  } @empty {
+  <text class="px-1 font-body text-body-sm text-on-surface-variant"
+    >No hay compras en esta tarjeta</text
+  >
+  }
+  }
+</view>

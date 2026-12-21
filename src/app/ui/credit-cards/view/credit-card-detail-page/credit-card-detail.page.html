@@ -1,0 +1,184 @@
+<detail-template>
+  <detail-header
+    title="Detalle de Tarjeta"
+    editLabel="Editar tarjeta"
+    [editable]="vm.card() !== undefined"
+    (back)="vm.back()"
+    (edit)="vm.openEdit()"
+  />
+
+  @if (vm.card(); as card) {
+  <credit-card-detail-card
+    [name]="card.name"
+    [network]="card.network"
+    [last4]="card.last4"
+    [cutoffDay]="card.cutoffDay"
+    [dueDay]="card.dueDay"
+    [used]="vm.used()"
+    [available]="vm.available()"
+    (edit)="vm.openEdit()"
+    (remove)="vm.openRemove()"
+  />
+
+  @if (vm.purchasesStatus() !== 'loading') {
+  <card-purchases-section
+    [rows]="vm.purchaseRows()"
+    [failed]="vm.purchasesStatus() === 'error'"
+    (add)="vm.openAddPurchase()"
+    (edit)="vm.openEditPurchase($event)"
+    (remove)="vm.openRemovePurchase($event)"
+  />
+  }
+
+  @if (vm.subscriptionsStatus() !== 'loading') {
+  <card-subscriptions-section
+    [rows]="vm.subscriptionRows()"
+    [activeCount]="vm.activeSubscriptions()"
+    [failed]="vm.subscriptionsStatus() === 'error'"
+    (add)="vm.openAddSubscription()"
+    (open)="vm.openSubscription($event)"
+  />
+  }
+  } @else if (vm.status() === 'loading') {
+  <text class="py-section text-center font-body text-body-md text-on-surface-variant"
+    >Cargando tarjeta…</text
+  >
+  } @else {
+  <view class="items-center gap-3 py-section">
+    <icon-badge icon="search_off" tone="neutral" [diameter]="56" [iconSize]="26" />
+    <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
+      >{{ vm.status() === 'error' ? 'No se pudo cargar la tarjeta' : 'Tarjeta no encontrada' }}</text
+    >
+    <text class="text-center font-body text-body-md text-on-surface-variant"
+      >{{
+        vm.status() === 'error'
+          ? 'Vuelve a intentarlo en un momento.'
+          : 'Esta tarjeta no existe o ya no está disponible.'
+      }}</text
+    >
+    <view class="w-full pt-2">
+      <button label="Volver a tarjetas" (press)="vm.back()"></button>
+    </view>
+  </view>
+  }
+</detail-template>
+
+<bottom-sheet
+  [eyebrow]="form.eyebrow()"
+  [title]="form.title()"
+  [visible]="form.visible()"
+  (closed)="form.close()"
+>
+  <credit-card-form
+    [error]="form.error()"
+    [submitLabel]="form.submitLabel()"
+    [editing]="form.editing()"
+    [usedTotal]="form.usedTotal()"
+    [(name)]="form.name"
+    [(network)]="form.network"
+    [(last4)]="form.last4"
+    [(limit)]="form.limit"
+    [(manualBalance)]="form.manualBalance"
+    [(cutoffDay)]="form.cutoffDay"
+    [(dueDay)]="form.dueDay"
+    (submitted)="form.submit()"
+    (cancelled)="form.close()"
+  />
+</bottom-sheet>
+
+<bottom-sheet
+  [eyebrow]="purchaseForm.eyebrow()"
+  [title]="purchaseForm.title()"
+  [visible]="purchaseForm.visible()"
+  (closed)="purchaseForm.close()"
+>
+  <card-purchase-form
+    [error]="purchaseForm.error()"
+    [submitLabel]="purchaseForm.submitLabel()"
+    [busy]="purchaseForm.submitting()"
+    [(description)]="purchaseForm.description"
+    [(installments)]="purchaseForm.installments"
+    [(total)]="purchaseForm.total"
+    (submitted)="purchaseForm.submit()"
+    (cancelled)="purchaseForm.close()"
+  />
+</bottom-sheet>
+
+<bottom-sheet
+  [eyebrow]="subscriptionForm.eyebrow()"
+  [title]="subscriptionForm.title()"
+  [visible]="subscriptionForm.visible()"
+  (closed)="subscriptionForm.close()"
+>
+  <card-subscription-form
+    [error]="subscriptionForm.error()"
+    [submitLabel]="subscriptionForm.submitLabel()"
+    [busy]="subscriptionForm.submitting()"
+    [(name)]="subscriptionForm.name"
+    [(frequency)]="subscriptionForm.frequency"
+    [(amount)]="subscriptionForm.amount"
+    [(chargeDay)]="subscriptionForm.chargeDay"
+    [(chargeMonth)]="subscriptionForm.chargeMonth"
+    (submitted)="subscriptionForm.submit()"
+    (cancelled)="subscriptionForm.close()"
+  />
+</bottom-sheet>
+
+<bottom-sheet
+  eyebrow="Suscripción"
+  title="Detalle de Suscripción"
+  [visible]="vm.subscription() !== undefined"
+  (closed)="vm.closeSubscription()"
+>
+  @if (vm.subscription(); as subscription) {
+  <card-subscription-sheet
+    [name]="subscription.name"
+    [status]="subscription.status"
+    [amount]="vm.subscriptionAmount()"
+    [frequency]="vm.subscriptionFrequency()"
+    [charge]="vm.subscriptionCharge()"
+    [busy]="vm.busy()"
+    [error]="vm.subscriptionError()"
+    (modify)="vm.modifySubscription()"
+    (suspend)="vm.suspendSubscription()"
+    (resume)="vm.resumeSubscription()"
+    (cancel)="vm.openCancelSubscription()"
+    (reactivate)="vm.reactivateSubscription()"
+  />
+  }
+</bottom-sheet>
+
+<confirm-dialog
+  title="Eliminar tarjeta"
+  [message]="vm.removeMessage()"
+  [details]="vm.removeDetails()"
+  [busy]="vm.busy()"
+  [error]="vm.removeError()"
+  [visible]="vm.removing()"
+  (confirmed)="vm.confirmRemove()"
+  (cancelled)="vm.closeRemove()"
+/>
+
+<confirm-dialog
+  title="Eliminar compra"
+  [message]="vm.removePurchaseMessage()"
+  [details]="vm.removePurchaseDetails()"
+  [busy]="vm.busy()"
+  [error]="vm.removePurchaseError()"
+  [visible]="vm.removingPurchase()"
+  (confirmed)="vm.confirmRemovePurchase()"
+  (cancelled)="vm.closeRemovePurchase()"
+/>
+
+<confirm-dialog
+  title="Cancelar suscripción"
+  confirmLabel="Cancelar suscripción"
+  busyLabel="Cancelando…"
+  cancelLabel="Volver"
+  [message]="vm.cancelSubscriptionMessage()"
+  [busy]="vm.busy()"
+  [error]="vm.cancelSubscriptionError()"
+  [visible]="vm.cancellingSubscription()"
+  (confirmed)="vm.confirmCancelSubscription()"
+  (cancelled)="vm.closeCancelSubscription()"
+/>

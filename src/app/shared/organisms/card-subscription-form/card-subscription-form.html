@@ -1,0 +1,55 @@
+<view class="gap-4">
+  <form-field label="Servicio">
+    <text-field
+      label="Servicio"
+      variant="background"
+      placeholder="Ej. Netflix Plan Estándar"
+      [(value)]="name"
+    />
+  </form-field>
+
+  <form-field label="Frecuencia">
+    <segmented-toggle [options]="frequencies" [selected]="frequency()" (selectedChange)="chooseFrequency($event)" />
+  </form-field>
+
+  <form-field label="Valor">
+    <amount-field label="Valor" [(value)]="amount" />
+  </form-field>
+
+  <form-field label="Día de cobro" hint="Del 1 al 31">
+    <text-field
+      label="Día de cobro"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 10"
+      [(value)]="chargeDay"
+    />
+  </form-field>
+
+  @if (frequency() === 'yearly') {
+  <form-field label="Mes de cobro" hint="Del 1 al 12">
+    <text-field
+      label="Mes de cobro"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 3"
+      [(value)]="chargeMonth"
+    />
+  </form-field>
+  }
+
+  @if (error()) {
+  <text class="text-body-sm text-danger" accessibilityRole="alert">{{ error() }}</text>
+  }
+
+  <view class="gap-1 pt-1">
+    <button
+      [label]="submitLabel()"
+      icon="check_circle"
+      elevated
+      [disabled]="busy()"
+      (press)="submitted.emit()"
+    ></button>
+    <button label="Cancelar" variant="ghost" [disabled]="busy()" (press)="cancelled.emit()"></button>
+  </view>
+</view>

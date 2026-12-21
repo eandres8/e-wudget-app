@@ -1,34 +1,41 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
-import type { CreditCard } from '@src/app/core/entities/credit-card.ts';
+import { NativeNavigation } from '@ng-native/router';
+import type { CardAccount } from '@src/app/core/entities/card-account.ts';
 import { CreditLine } from '@src/app/core/entities/credit-line.ts';
+import { CardPurchaseService } from '@src/app/core/services/card-purchase/card-purchase.service.ts';
 import { CreditCardService } from '@src/app/core/services/credit-card/credit-card.service.ts';
 import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import type { CreditCardRow } from '@src/app/shared/organisms/credit-card-list/credit-card-list.ts';
 import { CreditCardFormViewModel } from '@src/app/ui/credit-cards/viewmodel/credit-card-form.view-model.ts';
 
-const toRow = (card: CreditCard): CreditCardRow => ({
+const toRow = ({ card, used, available }: CardAccount): CreditCardRow => ({
   id: card.id,
   name: card.name,
   network: card.network,
   last4: card.last4,
   cutoffDay: card.cutoffDay,
   dueDay: card.dueDay,
-  used: card.used.format(),
-  available: card.available.format(),
+  used: used.format(),
+  available: available.format(),
 });
 
-/** What the credit cards view shows: one row per card, in the order registered, and the totals. */
+/**
+ * What the credit cards view shows: one row per card, in the order registered, and the totals. The
+ * balances are derived: the manual balance plus what the purchases in installments still owe.
+ */
 @Injectable()
 export class CreditCardsViewModel {
   readonly form = inject(CreditCardFormViewModel);
+  private readonly navigation = inject(NativeNavigation);
   private readonly service = inject(CreditCardService);
+  private readonly purchases = inject(CardPurchaseService);
   private readonly generation = inject(DatabaseGeneration);
 
   readonly status = signal<'loading' | 'ready' | 'error'>('loading');
-  private readonly cards = signal<readonly CreditCard[]>([]);
-  private readonly line = computed(() => CreditLine.of(this.cards()));
+  private readonly accounts = signal<readonly CardAccount[]>([]);
+  private readonly line = computed(() => CreditLine.of(this.accounts()));
 
-  readonly rows = computed<readonly CreditCardRow[]>(() => this.cards().map(toRow));
+  readonly rows = computed<readonly CreditCardRow[]>(() => this.accounts().map(toRow));
   readonly usedTotal = computed(() => this.line().used.format());
   readonly availableTotal = computed(() => this.line().available.format());
   readonly limitTotal = computed(() => this.line().limit.format());
@@ -44,17 +51,23 @@ export class CreditCardsViewModel {
   constructor() {
     effect(() => {
       this.service.revision();
+      this.purchases.revision();
       this.generation.value();
       untracked(() => void this.load());
     });
   }
 
+  /** Pushes the detail of a card over the tabs. */
+  open(id: string): void {
+    void this.navigation.push(['/tarjeta', id]);
+  }
+
   private async load(): Promise<void> {
     const read = ++this.reads;
-    const cards = await this.service.cards();
+    const accounts = await this.service.accounts();
     if (read !== this.reads) return;
 
-    if (cards.isOk) this.cards.set(cards.data);
-    this.status.set(cards.isOk ? 'ready' : 'error');
+    if (accounts.isOk) this.accounts.set(accounts.data);
+    this.status.set(accounts.isOk ? 'ready' : 'error');
   }
 }

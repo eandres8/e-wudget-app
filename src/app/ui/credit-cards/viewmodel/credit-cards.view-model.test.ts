@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { render, waitFor } from '@ng-native/testing';
-import { expect, test } from 'vitest';
+import { NativeNavigation } from '@ng-native/router';
+import { expect, test, vi } from 'vitest';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { CreditCardRepository } from '@src/app/core/repositories/credit-card/credit-card.repository.ts';
 import { MockCreditCardRepository } from '@src/app/core/repositories/credit-card/mock-credit-card.repository.ts';
+import { CardPurchaseService } from '@src/app/core/services/card-purchase/card-purchase.service.ts';
 import { CreditCardService } from '@src/app/core/services/credit-card/credit-card.service.ts';
 import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
@@ -20,12 +22,15 @@ class Probe {
 }
 
 const open = async (providers: unknown[] = []) => {
-  const view = await render(Probe, { providers: [provideCoreMocks(), ...providers] as never });
+  const view = await render(Probe, {
+    providers: [provideCoreMocks(), { provide: NativeNavigation, useValue: { push: vi.fn() } }, ...providers] as never,
+  });
   const vm = view.componentRef.instance.vm;
   await waitFor(() => expect(vm.status()).not.toBe('loading'));
   return {
     vm,
     service: view.componentRef.injector.get(CreditCardService),
+    purchases: view.componentRef.injector.get(CardPurchaseService),
     generation: view.componentRef.injector.get(DatabaseGeneration),
   };
 };
@@ -67,7 +72,7 @@ test('a new card goes to the end and the totals follow, without leaving the view
     network: 'visa',
     last4: '1111',
     limit: '2000000',
-    used: '',
+    manualBalance: '',
     cutoffDay: '5',
     dueDay: '20',
   });
@@ -121,8 +126,8 @@ test('reads again when the database is replaced', async () => {
   const { vm, generation } = await open();
   let reads = 0;
   const repository = (vm as unknown as { service: CreditCardService }).service;
-  const all = repository.cards.bind(repository);
-  repository.cards = () => {
+  const all = repository.accounts.bind(repository);
+  repository.accounts = () => {
     reads++;
     return all();
   };
@@ -130,4 +135,22 @@ test('reads again when the database is replaced', async () => {
   generation.bump();
 
   await waitFor(() => expect(reads).toBe(1));
+});
+
+test('adds what the purchases still owe to each card, in the rows and the totals', async () => {
+  const { vm, purchases } = await open();
+  await purchases.add('bancolombia', { description: 'TV', installments: '12', total: '1.200.000' });
+
+  await waitFor(() => expect(vm.rows()[0].used).toBe('$3.650.000'));
+  expect(vm.rows()[0].available).toBe('$4.350.000');
+  expect(summary(vm)).toEqual(['$5.490.000', '$12.510.000', '$18.000.000', 31, '3 tarjetas']);
+});
+
+test('pushes the detail of the card pressed', async () => {
+  const push = vi.fn(() => Promise.resolve(true));
+  const { vm } = await open([{ provide: NativeNavigation, useValue: { push } }]);
+
+  vm.open('nu');
+
+  expect(push).toHaveBeenCalledExactlyOnceWith(['/tarjeta', 'nu']);
 });

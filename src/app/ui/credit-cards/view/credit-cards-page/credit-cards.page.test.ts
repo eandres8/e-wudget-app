@@ -1,18 +1,30 @@
-import { expect, test } from 'vitest';
+import { NativeNavigation } from '@ng-native/router';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { CreditCardRepository } from '@src/app/core/repositories/credit-card/credit-card.repository.ts';
 import { MockCreditCardRepository } from '@src/app/core/repositories/credit-card/mock-credit-card.repository.ts';
+import { CardPurchaseService } from '@src/app/core/services/card-purchase/card-purchase.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { CreditCardsPage } from '@src/app/ui/credit-cards/view/credit-cards-page/credit-cards.page.ts';
 
+let push: ReturnType<typeof vi.fn>;
+
+beforeEach(() => {
+  push = vi.fn(() => Promise.resolve(true));
+});
+
 const renderPage = async (providers: unknown[] = []) => {
-  await render(CreditCardsPage, { providers: [provideCoreMocks(), ...providers] as never });
+  const view = await render(CreditCardsPage, {
+    providers: [provideCoreMocks(), { provide: NativeNavigation, useValue: { push } }, ...providers] as never,
+  });
+  return view.componentRef.injector;
 };
 
 const renderCards = async () => {
-  await renderPage();
+  const injector = await renderPage();
   await waitFor(() => expect(screen.getByText('Bancolombia Black')).toBeTruthy());
+  return injector;
 };
 
 const press = (name: string) => userEvent.setup().press(screen.getByRole('button', { name }));
@@ -127,8 +139,28 @@ test('says it could not read the cards, in place of the summary and the list', a
   expect(screen.queryByText('Saldo utilizado total')).toBeNull();
 });
 
-test('pressing a card goes nowhere', async () => {
+test('every row is a button named after its card', async () => {
   await renderCards();
 
-  expect(screen.queryByRole('button', { name: 'Bancolombia Black' })).toBeNull();
+  for (const name of ['Bancolombia Black', 'Nu Mastercard', 'Amex Gold']) {
+    expect(screen.getByRole('button', { name })).toBeTruthy();
+  }
+  expect(screen.getAllByText('chevron_right', { includeHiddenElements: true })).toHaveLength(3);
+});
+
+test('pressing a card pushes its detail over the tabs', async () => {
+  await renderCards();
+
+  await press('Nu Mastercard');
+
+  expect(push).toHaveBeenCalledExactlyOnceWith(['/tarjeta', 'nu']);
+});
+
+test('the rows show the balance with the purchases in installments', async () => {
+  const injector = await renderCards();
+  await injector.get(CardPurchaseService).add('nu', { description: 'TV', installments: '6', total: '600.000' });
+
+  await waitFor(() => expect(screen.getByText('$1.780.000')).toBeTruthy());
+  expect(screen.getByText('$4.220.000')).toBeTruthy();
+  expect(screen.getByText('$4.890.000')).toBeTruthy();
 });

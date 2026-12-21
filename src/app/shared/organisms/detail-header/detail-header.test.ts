@@ -26,3 +26,10 @@ test('hides the edit button when not editable', async () => {
 
   expect(screen.queryByRole('button', { name: 'Editar préstamo' })).toBeNull();
 });
+
+test('names the edit action after what is edited', async () => {
+  await render(DetailHeader, { inputs: { title: 'Detalle de Tarjeta', editLabel: 'Editar tarjeta' } });
+
+  expect(screen.getByRole('button', { name: 'Editar tarjeta' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Editar préstamo' })).toBeNull();
+});

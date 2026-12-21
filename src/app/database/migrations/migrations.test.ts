@@ -51,7 +51,7 @@ test('an old install applies only the missing migrations', async () => {
   const db = await databaseAt(3, '');
   const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
   await openOn(db);
-  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1]);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1, 1]);
   ups.forEach((up) => up.mockRestore());
   expect(await versionOf(db)).toBe(latest);
 });
@@ -235,4 +235,77 @@ test.each([
   await openOn(db);
 
   await expect(db.execAsync(card(changes))).rejects.toThrow();
+});
+
+test('upgrading a version 7 database adds purchases and subscriptions and keeps its cards', async () => {
+  const db = await databaseAt(7, card());
+  await openOn(db);
+
+  expect(await versionOf(db)).toBe(latest);
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM credit_card')).toEqual({ total: 1 });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM card_purchase')).toEqual({ total: 0 });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM card_subscription')).toEqual({ total: 0 });
+});
+
+const insert = (table: string, row: Record<string, string | number | null>) => {
+  const values = Object.values(row).map((value) =>
+    value === null ? 'NULL' : typeof value === 'string' ? `'${value}'` : value,
+  );
+  return `INSERT INTO ${table} (${Object.keys(row).join(', ')}) VALUES (${values.join(', ')})`;
+};
+
+const purchase = (changes: Record<string, string | number> = {}) =>
+  insert('card_purchase', {
+    id: 'p1',
+    card_id: 'c1',
+    name: 'MacBook',
+    total: 4_560_000,
+    installments: 12,
+    purchased_at: 1,
+    created_at: 1,
+    ...changes,
+  });
+
+const subscription = (changes: Record<string, string | number | null> = {}) =>
+  insert('card_subscription', {
+    id: 's1',
+    card_id: 'c1',
+    name: 'Netflix',
+    amount: 44_900,
+    frequency: 'monthly',
+    charge_day: 10,
+    charge_month: null,
+    status: 'active',
+    created_at: 1,
+    ...changes,
+  });
+
+test('a purchase and a subscription of an existing card are accepted', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  await db.execAsync(card());
+  await db.execAsync(purchase());
+  await db.execAsync(subscription());
+  await db.execAsync(subscription({ id: 's2', frequency: 'yearly', charge_month: 3 }));
+
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM card_subscription')).toEqual({ total: 2 });
+});
+
+test.each([
+  ['a zero total', purchase({ total: 0 })],
+  ['zero installments', purchase({ installments: 0 })],
+  ['a card that does not exist', purchase({ card_id: 'missing' })],
+  ['a zero amount', subscription({ amount: 0 })],
+  ['an unknown frequency', subscription({ frequency: 'weekly' })],
+  ['a charge day of 32', subscription({ charge_day: 32 })],
+  ['a charge month of 13', subscription({ charge_month: 13 })],
+  ['an unknown status', subscription({ status: 'paused' })],
+  ['a subscription of a card that does not exist', subscription({ card_id: 'missing' })],
+])('purchases and subscriptions refuse %s', async (_, statement) => {
+  const db = memoryDatabase();
+  await openOn(db);
+  await db.execAsync('PRAGMA foreign_keys = ON;');
+  await db.execAsync(card());
+
+  await expect(db.execAsync(statement)).rejects.toThrow();
 });

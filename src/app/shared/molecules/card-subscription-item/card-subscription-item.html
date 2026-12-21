@@ -1,0 +1,17 @@
+<pressable
+  accessibilityRole="button"
+  [accessibilityLabel]="name()"
+  class="flex-row items-center justify-between gap-3 rounded-lg border border-outline/40 bg-surface p-3.5"
+  (press)="press.emit()"
+>
+  <view class="flex-1 gap-1">
+    <text class="font-display-semibold text-body-md text-on-surface" numberOfLines="1"
+      >{{ name() }}</text
+    >
+    <text class="font-body text-body-sm text-on-surface-variant">{{ charge() }}</text>
+  </view>
+  <view class="items-end gap-1">
+    <text class="font-display-semibold text-body-md text-on-surface">{{ amount() }}</text>
+    <status-badge [label]="badge().label" [tone]="badge().tone" />
+  </view>
+</pressable>

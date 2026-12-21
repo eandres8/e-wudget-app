@@ -37,11 +37,26 @@
     <amount-field label="Cupo total" [(value)]="limit" />
   </form-field>
 
-  <form-field label="Saldo actual" hint="Opcional. Si lo dejas vacío es $0">
-    <amount-field label="Saldo actual" [(value)]="used" />
+  @if (editing()) {
+  <form-field
+    label="Saldo manual"
+    hint="Opcional. La parte del saldo que no está en tus compras en cuotas"
+  >
+    <amount-field label="Saldo manual" [(value)]="manualBalance" />
   </form-field>
+  <text class="font-body text-body-sm text-on-surface-variant"
+    >Saldo utilizado total: {{ usedTotal() }}</text
+  >
+  } @else {
+  <form-field label="Saldo actual" hint="Opcional. Si lo dejas vacío es $0">
+    <amount-field label="Saldo actual" [(value)]="manualBalance" />
+  </form-field>
+  }
 
-  <form-field label="Día de corte" hint="Del 1 al 31">
+  <form-field
+    label="Día de corte"
+    [hint]="editing() ? 'Del 1 al 31. Cambiarlo recalcula las cuotas de tus compras' : 'Del 1 al 31'"
+  >
     <text-field
       label="Día de corte"
       variant="background"

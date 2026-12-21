@@ -1,0 +1,37 @@
+<view class="gap-4 rounded-xl border border-outline/50 bg-surface p-5 shadow-sm">
+  <view class="flex-row items-center gap-3">
+    <icon-badge icon="credit_card" tone="primary" [diameter]="48" [iconSize]="22" />
+    <view class="flex-1">
+      <text class="font-display-semibold text-headline-md text-on-surface" numberOfLines="1"
+        >{{ name() }}</text
+      >
+      <text class="font-body text-body-sm text-on-surface-variant">{{ summary() }}</text>
+    </view>
+  </view>
+
+  <view class="flex-row justify-between border-t border-outline/40 pt-3">
+    <view>
+      <text class="font-body text-label-sm text-on-surface-variant">Saldo utilizado</text>
+      <text class="font-display-semibold text-headline-sm text-primary">{{ used() }}</text>
+    </view>
+    <view class="items-end">
+      <text class="font-body text-label-sm text-on-surface-variant">Cupo disponible</text>
+      <text class="font-display-semibold text-headline-sm text-success">{{ available() }}</text>
+    </view>
+  </view>
+
+  <view class="flex-row gap-2.5 border-t border-outline/40 pt-3">
+    <view class="flex-1">
+      <button label="Editar" icon="edit" [compact]="true" (press)="edit.emit()"></button>
+    </view>
+    <view class="flex-1">
+      <button
+        label="Eliminar"
+        icon="delete"
+        variant="danger-soft"
+        [compact]="true"
+        (press)="remove.emit()"
+      ></button>
+    </view>
+  </view>
+</view>

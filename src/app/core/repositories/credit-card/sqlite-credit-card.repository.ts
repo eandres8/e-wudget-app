@@ -16,6 +16,12 @@ export class SqliteCreditCardRepository extends CreditCardRepository {
     return rows.isOk ? Result.ok(rows.data.map(toCreditCard)) : rows;
   }
 
+  async byId(id: string): Promise<Result<CreditCard | undefined>> {
+    const row = await this.storage.first<CreditCardModel>('SELECT * FROM credit_card WHERE id = ?', id);
+    if (!row.isOk) return row;
+    return Result.ok(row.data ? toCreditCard(row.data) : undefined);
+  }
+
   add(card: CreditCard): Promise<Result<void>> {
     return this.storage.run(
       `INSERT INTO credit_card (id, name, network, last4, credit_limit, used, cutoff_day, due_day, created_at)
@@ -25,11 +31,35 @@ export class SqliteCreditCardRepository extends CreditCardRepository {
       card.network,
       card.last4,
       card.limit.pesos,
-      card.used.pesos,
+      card.manualBalance.pesos,
       card.cutoffDay,
       card.dueDay,
       card.createdAt.getTime(),
     );
+  }
+
+  update(card: CreditCard): Promise<Result<void>> {
+    return this.storage.run(
+      `UPDATE credit_card SET name = ?, network = ?, last4 = ?, credit_limit = ?, used = ?,
+                              cutoff_day = ?, due_day = ?
+       WHERE id = ?`,
+      card.name,
+      card.network,
+      card.last4,
+      card.limit.pesos,
+      card.manualBalance.pesos,
+      card.cutoffDay,
+      card.dueDay,
+      card.id,
+    );
+  }
+
+  remove(id: string): Promise<Result<void>> {
+    return this.storage.transaction([
+      { sql: 'DELETE FROM card_subscription WHERE card_id = ?', params: [id] },
+      { sql: 'DELETE FROM card_purchase WHERE card_id = ?', params: [id] },
+      { sql: 'DELETE FROM credit_card WHERE id = ?', params: [id] },
+    ]);
   }
 
   nextId(): string {
