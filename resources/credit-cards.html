@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarjetas de Crédito — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Top Navigation Header -->
+      <div class="px-6 py-2 flex items-center justify-between">
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <h1
+          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
+          data-design-text-token="headline-sm"
+        >
+          Tarjetas de Crédito
+        </h1>
+        <button
+          type="button"
+          onclick="openCardSheet()"
+          class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all shadow-sm"
+          aria-label="Agregar tarjeta de crédito"
+          title="Agregar tarjeta de crédito"
+        >
+          <span class="material-symbols-outlined text-[20px]">add</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-2 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Nivel Superior: Servicios por Pagar | Tarjetas de Crédito -->
+        <div
+          class="bg-light-surface-variant p-1 rounded-full border border-outline/60 grid grid-cols-2 gap-1"
+        >
+          <a
+            href="../servicios-mensuales/ServiciosMensuales.html"
+            class="py-2 px-3 rounded-full text-light-on-surface hover:bg-light-surface/60 font-label text-label-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <span class="material-symbols-outlined text-[16px]"
+              >receipt_long</span
+            >
+            <span>Servicios</span>
+          </a>
+          <a
+            href="../tarjetas-credito/TarjetasCredito.html"
+            class="py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold shadow-sm flex items-center justify-center gap-1.5"
+          >
+            <span class="material-symbols-outlined text-[16px]"
+              >credit_card</span
+            >
+            <span>Tarjetas</span>
+          </a>
+        </div>
+
+        <!-- Resumen Consolidado de Tarjetas -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-outline/50 flex flex-col"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant"
+              data-design-text-token="body-sm"
+              >Saldo utilizado total</span
+            >
+            <span
+              id="badge-tarjetas-activas"
+              class="px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-on-surface font-label text-[11px] font-semibold"
+            >
+              3 tarjetas
+            </span>
+          </div>
+
+          <h2
+            id="total-usado"
+            class="font-headline text-[32px] leading-tight font-bold text-light-primary tabular-nums tracking-tight"
+            data-design-text-token="display-lg-mobile"
+          >
+            $4,290,000
+          </h2>
+
+          <div
+            class="w-full bg-light-surface-variant h-2 rounded-full mt-3 overflow-hidden"
+          >
+            <div
+              id="barra-uso-total"
+              class="bg-light-primary h-full rounded-full transition-all duration-300"
+              style="width: 24%"
+            ></div>
+          </div>
+
+          <div
+            class="flex items-center justify-between mt-2 text-label-sm font-label text-light-on-surface-variant"
+          >
+            <span id="total-disponible" class="text-emerald-800 font-semibold"
+              >Disponible: $13,710,000</span
+            >
+            <span id="total-cupo">Cupo: $18,000,000</span>
+          </div>
+        </article>
+
+        <!-- Encabezado de Lista -->
+        <div class="flex items-center justify-between px-1">
+          <span
+            class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+            >Mis tarjetas registradas</span
+          >
+          <button
+            type="button"
+            onclick="openCardSheet()"
+            class="font-label text-label-sm font-semibold text-light-primary hover:underline flex items-center gap-1"
+          >
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>Nueva</span>
+          </button>
+        </div>
+
+        <!-- Listado de Tarjetas de Crédito -->
+        <section id="lista-tarjetas" class="flex flex-col gap-3">
+          <!-- Tarjeta 1: Bancolombia Black -->
+          <a
+            href="../tarjeta-detalle/TarjetaDetalle.html?id=bancolombia"
+            class="tarjeta-card block bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-light-primary/40 active:scale-[0.99] transition-all"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-11 h-11 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >credit_card</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug truncate"
+                  >
+                    Bancolombia Black
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-on-surface font-label text-[11px] font-semibold"
+                    >
+                      Visa •••• 4821
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Corte 15 · Pago 02</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="material-symbols-outlined text-[20px] text-light-on-surface-variant flex-shrink-0 mt-1"
+                >chevron_right</span
+              >
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-3 pt-3 mt-3 border-t border-outline/40"
+            >
+              <div class="min-w-0">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Saldo utilizado</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                  >$2,450,000</span
+                >
+              </div>
+              <div class="text-right min-w-0">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Cupo disponible</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-emerald-800 tabular-nums"
+                  >$5,550,000</span
+                >
+              </div>
+            </div>
+          </a>
+
+          <!-- Tarjeta 2: Nu Crédito -->
+          <a
+            href="../tarjeta-detalle/TarjetaDetalle.html?id=nu"
+            class="tarjeta-card block bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-light-primary/40 active:scale-[0.99] transition-all"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >credit_card</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug truncate"
+                  >
+                    Nu Crédito
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-on-surface font-label text-[11px] font-semibold"
+                    >
+                      Mastercard •••• 9034
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Corte 22 · Pago 08</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="material-symbols-outlined text-[20px] text-light-on-surface-variant flex-shrink-0 mt-1"
+                >chevron_right</span
+              >
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-3 pt-3 mt-3 border-t border-outline/40"
+            >
+              <div class="min-w-0">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Saldo utilizado</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                  >$1,180,000</span
+                >
+              </div>
+              <div class="text-right min-w-0">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Cupo disponible</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-emerald-800 tabular-nums"
+                  >$4,820,000</span
+                >
+              </div>
+            </div>
+          </a>
+
+          <!-- Tarjeta 3: Davivienda Clásica -->
+          <a
+            href="../tarjeta-detalle/TarjetaDetalle.html?id=davivienda"
+            class="tarjeta-card block bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-light-primary/40 active:scale-[0.99] transition-all"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >credit_card</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <h3
+                    class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug truncate"
+                  >
+                    Davivienda Clásica
+                  </h3>
+                  <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-on-surface font-label text-[11px] font-semibold"
+                    >
+                      Visa •••• 1157
+                    </span>
+                    <span
+                      class="text-body-sm text-light-on-surface-variant font-body"
+                      >Corte 05 · Pago 20</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <span
+                class="material-symbols-outlined text-[20px] text-light-on-surface-variant flex-shrink-0 mt-1"
+                >chevron_right</span
+              >
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-3 pt-3 mt-3 border-t border-outline/40"
+            >
+              <div class="min-w-0">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Saldo utilizado</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                  >$660,000</span
+                >
+              </div>
+              <div class="text-right min-w-0">
+                <span
+                  class="text-label-sm text-light-on-surface-variant font-body block"
+                  >Cupo disponible</span
+                >
+                <span
+                  class="font-headline text-body-lg font-bold text-emerald-800 tabular-nums"
+                  >$3,340,000</span
+                >
+              </div>
+            </div>
+          </a>
+        </section>
+
+        <!-- Acceso rápido para agregar tarjeta -->
+        <section>
+          <button
+            type="button"
+            onclick="openCardSheet()"
+            class="w-full border-2 border-dashed border-outline hover:border-light-primary/60 rounded-xl p-4 flex items-center justify-center gap-2 text-light-secondary hover:text-light-primary bg-light-surface/40 hover:bg-light-surface transition-all group"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </div>
+            <span class="font-label text-label-md font-semibold"
+              >Agregar tarjeta de crédito</span
+            >
+          </button>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav
+        class="fixed bottom-0 w-full max-w-[390px] bg-light-surface/95 backdrop-blur-md border-t border-outline/60 px-6 py-2.5 flex items-center justify-between z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]"
+      >
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Inicio</span>
+        </a>
+
+        <a
+          href="../servicios-mensuales/ServiciosMensuales.html"
+          class="flex flex-col items-center gap-1 text-light-primary"
+        >
+          <div
+            class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >receipt_long</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-semibold">Servicios</span>
+        </a>
+
+        <a
+          href="../bottomsheet-movimiento/BottomSheetMovimiento.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+          title="Registrar movimiento"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]"
+              >add_circle</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Registrar</span>
+        </a>
+
+        <a
+          href="../prestamos/Prestamos.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]"
+              >account_balance</span
+            >
+          </div>
+          <span class="font-label text-[11px] font-medium">Préstamos</span>
+        </a>
+
+        <a
+          href="../configuracion-opciones/ConfiguracionOpciones.html"
+          class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">settings</span>
+          </div>
+          <span class="font-label text-[11px] font-medium">Ajustes</span>
+        </a>
+      </nav>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET MODAL: AGREGAR TARJETA DE CRÉDITO -->
+      <!-- ======================================================== -->
+      <div
+        id="card-bottomsheet-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="card-bottomsheet-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col max-h-[751px] overflow-y-auto"
+          data-stitch-vh="max-h-[751px]===max-h-[85vh]"
+        >
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeCardSheet()"
+          ></div>
+
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span
+                class="text-label-sm font-label text-light-on-surface-variant"
+                >Nueva línea de crédito</span
+              >
+              <h3
+                class="font-headline text-headline-sm font-bold text-light-on-surface"
+              >
+                Agregar Tarjeta
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="closeCardSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center"
+              aria-label="Cerrar"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="mb-3.5">
+            <label
+              for="input-card-alias"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+              >Banco / Nombre de la tarjeta</label
+            >
+            <input
+              type="text"
+              id="input-card-alias"
+              placeholder="Ej. Bancolombia Black, Nu Crédito..."
+              class="w-full bg-light-background border border-outline rounded-md px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3.5">
+            <div>
+              <label
+                for="input-card-red"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Franquicia</label
+              >
+              <select
+                id="input-card-red"
+                class="w-full bg-light-background border border-outline rounded-md px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all"
+              >
+                <option value="Visa">Visa</option>
+                <option value="Mastercard">Mastercard</option>
+                <option value="Amex">American Express</option>
+              </select>
+            </div>
+            <div>
+              <label
+                for="input-card-last4"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Últimos 4 dígitos</label
+              >
+              <input
+                type="text"
+                id="input-card-last4"
+                maxlength="4"
+                placeholder="4821"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3.5">
+            <div>
+              <label
+                for="input-card-cupo"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Cupo total</label
+              >
+              <input
+                type="number"
+                id="input-card-cupo"
+                placeholder="8000000"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+            <div>
+              <label
+                for="input-card-saldo"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Saldo actual</label
+              >
+              <input
+                type="number"
+                id="input-card-saldo"
+                placeholder="0"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div>
+              <label
+                for="input-card-corte"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Día de corte</label
+              >
+              <input
+                type="number"
+                id="input-card-corte"
+                placeholder="15"
+                min="1"
+                max="31"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+            <div>
+              <label
+                for="input-card-pago"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Día de pago</label
+              >
+              <input
+                type="number"
+                id="input-card-pago"
+                placeholder="02"
+                min="1"
+                max="31"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none transition-all tabular-nums"
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="guardarTarjeta()"
+            class="w-full bg-light-primary text-light-on-primary py-3.5 rounded-full font-label text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mb-2"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >check_circle</span
+            >
+            <span>Guardar Tarjeta</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="closeCardSheet()"
+            class="w-full py-2.5 rounded-full font-label text-label-md text-light-secondary hover:text-light-on-surface text-center"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const backdrop = document.getElementById("card-bottomsheet-backdrop");
+      const sheet = document.getElementById("card-bottomsheet-card");
+
+      let tarjetas = [
+        {
+          id: "bancolombia",
+          alias: "Bancolombia Black",
+          red: "Visa",
+          last4: "4821",
+          corte: "15",
+          pago: "02",
+          usado: 2450000,
+          cupo: 8000000,
+          color: "bg-light-primary text-light-on-primary",
+        },
+        {
+          id: "nu",
+          alias: "Nu Crédito",
+          red: "Mastercard",
+          last4: "9034",
+          corte: "22",
+          pago: "08",
+          usado: 1180000,
+          cupo: 6000000,
+          color: "bg-purple-600 text-white",
+        },
+        {
+          id: "davivienda",
+          alias: "Davivienda Clásica",
+          red: "Visa",
+          last4: "1157",
+          corte: "05",
+          pago: "20",
+          usado: 660000,
+          cupo: 4000000,
+          color: "bg-red-600 text-white",
+        },
+      ];
+
+      function formatCOP(val) {
+        return "$" + Number(val).toLocaleString("en-US");
+      }
+
+      function openCardSheet() {
+        backdrop.classList.remove("hidden");
+        setTimeout(() => {
+          backdrop.classList.remove("opacity-0");
+          sheet.classList.remove("translate-y-full");
+        }, 10);
+      }
+
+      function closeCardSheet() {
+        backdrop.classList.add("opacity-0");
+        sheet.classList.add("translate-y-full");
+        setTimeout(() => {
+          backdrop.classList.add("hidden");
+        }, 250);
+      }
+
+      backdrop?.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeCardSheet();
+      });
+
+      function guardarTarjeta() {
+        const alias = document.getElementById("input-card-alias").value.trim();
+        const red = document.getElementById("input-card-red").value;
+        const last4 =
+          document.getElementById("input-card-last4").value.trim() || "0000";
+        const cupo =
+          parseFloat(document.getElementById("input-card-cupo").value) || 0;
+        const usado =
+          parseFloat(document.getElementById("input-card-saldo").value) || 0;
+        const corte =
+          document.getElementById("input-card-corte").value.trim() || "15";
+        const pago =
+          document.getElementById("input-card-pago").value.trim() || "01";
+
+        if (!alias || cupo <= 0) {
+          alert("Ingresa el nombre de la tarjeta y su cupo total.");
+          return;
+        }
+
+        tarjetas.unshift({
+          id: "bancolombia",
+          alias,
+          red,
+          last4,
+          corte,
+          pago,
+          usado,
+          cupo,
+          color: "bg-light-primary text-light-on-primary",
+        });
+        renderTarjetas();
+        closeCardSheet();
+      }
+
+      function renderTarjetas() {
+        const lista = document.getElementById("lista-tarjetas");
+        const totalUsado = tarjetas.reduce((s, t) => s + t.usado, 0);
+        const totalCupo = tarjetas.reduce((s, t) => s + t.cupo, 0);
+        const totalDisponible = Math.max(0, totalCupo - totalUsado);
+        const pct =
+          totalCupo > 0
+            ? Math.min(100, Math.round((totalUsado / totalCupo) * 100))
+            : 0;
+
+        document.getElementById("total-usado").textContent =
+          formatCOP(totalUsado);
+        document.getElementById("total-disponible").textContent =
+          `Disponible: ${formatCOP(totalDisponible)}`;
+        document.getElementById("total-cupo").textContent =
+          `Cupo: ${formatCOP(totalCupo)}`;
+        document.getElementById("barra-uso-total").style.width = `${pct}%`;
+        document.getElementById("badge-tarjetas-activas").textContent =
+          `${tarjetas.length} tarjeta${tarjetas.length === 1 ? "" : "s"}`;
+
+        lista.innerHTML = tarjetas
+          .map((t) => {
+            const disp = Math.max(0, t.cupo - t.usado);
+            return `
+          <a href="../tarjeta-detalle/TarjetaDetalle.html?id=${t.id}" class="tarjeta-card block bg-light-surface p-4 rounded-xl shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border border-outline/40 hover:border-light-primary/40 active:scale-[0.99] transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl ${t.color} flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">credit_card</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-headline-sm font-bold text-light-on-surface leading-snug truncate">${t.alias}</h3>
+                  <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 text-light-on-surface font-label text-[11px] font-semibold">
+                      ${t.red} •••• ${t.last4}
+                    </span>
+                    <span class="text-body-sm text-light-on-surface-variant font-body">Corte ${t.corte} · Pago ${t.pago}</span>
+                  </div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant flex-shrink-0 mt-1">chevron_right</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-3 mt-3 border-t border-outline/40">
+              <div class="min-w-0">
+                <span class="text-label-sm text-light-on-surface-variant font-body block">Saldo utilizado</span>
+                <span class="font-headline text-body-lg font-bold text-light-primary tabular-nums">${formatCOP(t.usado)}</span>
+              </div>
+              <div class="text-right min-w-0">
+                <span class="text-label-sm text-light-on-surface-variant font-body block">Cupo disponible</span>
+                <span class="font-headline text-body-lg font-bold text-emerald-800 tabular-nums">${formatCOP(disp)}</span>
+              </div>
+            </div>
+          </a>
+        `;
+          })
+          .join("");
+      }
+    </script>
+  </body>
+</html>

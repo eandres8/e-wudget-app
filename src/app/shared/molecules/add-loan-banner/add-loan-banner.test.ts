@@ -10,3 +10,10 @@ test('emits press when the banner is pressed', async () => {
 
   expect(press).toHaveBeenCalledTimes(1);
 });
+
+test('says what it is given, for the list it closes', async () => {
+  await render(AddLoanBanner, { inputs: { label: 'Agregar tarjeta de crédito' } });
+
+  expect(screen.getByRole('button', { name: 'Agregar tarjeta de crédito' })).toBeTruthy();
+  expect(screen.queryByText('Registrar nuevo préstamo')).toBeNull();
+});

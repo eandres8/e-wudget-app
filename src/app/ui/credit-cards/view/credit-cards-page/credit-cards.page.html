@@ -1,0 +1,40 @@
+<dashboard-template>
+  <page-header title="Mis Tarjetas" [hasNotifications]="true" />
+  @if (vm.status() === 'error') {
+  <text accessibilityRole="alert" class="text-center font-body text-body-md text-danger"
+    >No se pudieron cargar tus tarjetas.</text
+  >
+  } @else {
+  <credit-card-summary
+    [used]="vm.usedTotal()"
+    [countLabel]="vm.countLabel()"
+    [usagePercent]="vm.usagePercent()"
+    [available]="vm.availableTotal()"
+    [limit]="vm.limitTotal()"
+  />
+  @if (vm.status() === 'ready') {
+  <credit-card-list [rows]="vm.rows()" (add)="form.open()" />
+  }
+  }
+</dashboard-template>
+
+<bottom-sheet
+  [eyebrow]="form.eyebrow"
+  [title]="form.title"
+  [visible]="form.visible()"
+  (closed)="form.close()"
+>
+  <credit-card-form
+    [error]="form.error()"
+    [submitLabel]="form.submitLabel"
+    [(name)]="form.name"
+    [(network)]="form.network"
+    [(last4)]="form.last4"
+    [(limit)]="form.limit"
+    [(used)]="form.used"
+    [(cutoffDay)]="form.cutoffDay"
+    [(dueDay)]="form.dueDay"
+    (submitted)="form.submit()"
+    (cancelled)="form.close()"
+  />
+</bottom-sheet>

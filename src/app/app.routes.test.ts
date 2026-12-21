@@ -35,3 +35,9 @@ test('opens the detail of the id in the url, with no bottom bar', async () => {
   expect(screen.queryByText('Inicio')).toBeNull();
   expect(screen.queryByText('Ajustes')).toBeNull();
 });
+
+test('tarjetas is a tab inside the shell, between prestamos and ajustes', () => {
+  const tabs = routes.find((route) => route.path === '')?.children?.map((child) => child.path);
+
+  expect(tabs).toEqual(['inicio', 'prestamos', 'tarjetas', 'ajustes', '']);
+});

@@ -18,12 +18,17 @@ test("draws one tab per destination and marks the active one", async () => {
   ).toBeTruthy();
 });
 
-test("orders the tabs Inicio, Préstamos, Ajustes", () => {
+test("orders the tabs Inicio, Préstamos, Tarjetas, Ajustes", () => {
   expect(NAV_ITEMS.map((item) => item.label)).toEqual([
     "Inicio",
     "Préstamos",
+    "Tarjetas",
     "Ajustes",
   ]);
+  expect(NAV_ITEMS[2]).toMatchObject({
+    path: "/tarjetas",
+    icon: "credit_card",
+  });
   expect(NAV_ITEMS[1]).toMatchObject({
     path: "/prestamos",
     icon: "account_balance",
@@ -40,6 +45,19 @@ test("marks Préstamos as the active tab and no other", async () => {
   ).toBeTruthy();
   expect(
     screen.getByRole("tab", { name: "Inicio", selected: false }),
+  ).toBeTruthy();
+});
+
+test("marks Tarjetas as the active tab and no other", async () => {
+  await render(BottomNav, {
+    inputs: { items: NAV_ITEMS, activePath: "/tarjetas" },
+  });
+
+  expect(
+    screen.getByRole("tab", { name: "Tarjetas", selected: true }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("tab", { name: "Préstamos", selected: false }),
   ).toBeTruthy();
 });
 

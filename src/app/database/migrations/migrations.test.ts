@@ -51,7 +51,7 @@ test('an old install applies only the missing migrations', async () => {
   const db = await databaseAt(3, '');
   const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
   await openOn(db);
-  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1]);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1]);
   ups.forEach((up) => up.mockRestore());
   expect(await versionOf(db)).toBe(latest);
 });
@@ -186,4 +186,53 @@ test('upgrading a version 5 database keeps its loans, without disbursed value or
     term: null,
   });
   expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 1 });
+});
+
+test('upgrading a version 6 database adds credit cards and keeps loans and movements', async () => {
+  const db = await databaseAt(6, loan + payment('p1', 1));
+  await openOn(db);
+
+  expect(await versionOf(db)).toBe(latest);
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM loan')).toEqual({ total: 1 });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 1 });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM credit_card')).toEqual({ total: 0 });
+});
+
+const card = (changes: Record<string, string | number> = {}) => {
+  const row = {
+    id: 'c1',
+    name: 'Nu',
+    network: 'visa',
+    last4: '0042',
+    credit_limit: 1000,
+    used: 0,
+    cutoff_day: 15,
+    due_day: 2,
+    created_at: 1,
+    ...changes,
+  };
+  const values = Object.values(row).map((value) => (typeof value === 'string' ? `'${value}'` : value));
+  return `INSERT INTO credit_card (${Object.keys(row).join(', ')}) VALUES (${values.join(', ')})`;
+};
+
+test('credit cards keep the leading zeros of the last digits', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  await db.execAsync(card());
+
+  expect(await db.getFirstAsync('SELECT last4 FROM credit_card')).toEqual({ last4: '0042' });
+});
+
+test.each([
+  ['an unknown network', { network: 'diners' }],
+  ['three digits', { last4: '123' }],
+  ['a zero limit', { credit_limit: 0 }],
+  ['a negative balance', { used: -1 }],
+  ['a cutoff day of 32', { cutoff_day: 32 }],
+  ['a due day of 0', { due_day: 0 }],
+])('credit cards refuse %s', async (_, changes) => {
+  const db = memoryDatabase();
+  await openOn(db);
+
+  await expect(db.execAsync(card(changes))).rejects.toThrow();
 });

@@ -1,0 +1,83 @@
+<view class="gap-4">
+  <form-field label="Nombre de la tarjeta">
+    <text-field
+      label="Nombre de la tarjeta"
+      variant="background"
+      placeholder="Ej. Bancolombia Black"
+      [(value)]="name"
+    />
+  </form-field>
+
+  <form-field label="Franquicia">
+    <view class="flex-row gap-2">
+      @for (option of networks; track option.value) {
+      <view class="flex-1">
+        <choice-chip
+          fill
+          [label]="option.label"
+          [selected]="network() === option.value"
+          (press)="network.set(option.value)"
+        />
+      </view>
+      }
+    </view>
+  </form-field>
+
+  <form-field label="Últimos 4 dígitos">
+    <text-field
+      label="Últimos 4 dígitos"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 4821"
+      [(value)]="last4"
+    />
+  </form-field>
+
+  <form-field label="Cupo total">
+    <amount-field label="Cupo total" [(value)]="limit" />
+  </form-field>
+
+  <form-field label="Saldo actual" hint="Opcional. Si lo dejas vacío es $0">
+    <amount-field label="Saldo actual" [(value)]="used" />
+  </form-field>
+
+  <form-field label="Día de corte" hint="Del 1 al 31">
+    <text-field
+      label="Día de corte"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 15"
+      [(value)]="cutoffDay"
+    />
+  </form-field>
+
+  <form-field label="Día de pago" hint="Del 1 al 31">
+    <text-field
+      label="Día de pago"
+      variant="background"
+      keyboardType="number-pad"
+      placeholder="Ej. 2"
+      [(value)]="dueDay"
+    />
+  </form-field>
+
+  @if (error()) {
+  <text class="text-body-sm text-danger" accessibilityRole="alert"
+    >{{ error() }}</text
+  >
+  }
+
+  <view class="gap-1 pt-1">
+    <button
+      [label]="submitLabel()"
+      icon="check_circle"
+      elevated
+      (press)="submitted.emit()"
+    ></button>
+    <button
+      label="Cancelar"
+      variant="ghost"
+      (press)="cancelled.emit()"
+    ></button>
+  </view>
+</view>

@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle de Tarjeta de Crédito — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-10 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Contextual Push Header -->
+      <div
+        class="px-6 py-2 flex items-center justify-between border-b border-outline/30 pb-3 bg-light-background/90 backdrop-blur-sm sticky top-0 z-20"
+      >
+        <a
+          href="../tarjetas-credito/TarjetasCredito.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver a tarjetas"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <h1
+          class="font-headline text-headline-sm font-bold text-light-on-surface text-center"
+          data-design-text-token="headline-sm"
+        >
+          Detalle de Tarjeta
+        </h1>
+        <button
+          type="button"
+          onclick="openCardEditSheet()"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Editar tarjeta"
+          title="Editar tarjeta"
+        >
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-3 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Información de la Tarjeta -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-outline/50 flex flex-col gap-3.5"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-12 h-12 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0 shadow-sm"
+              >
+                <span class="material-symbols-outlined text-[24px]"
+                  >credit_card</span
+                >
+              </div>
+              <div class="min-w-0">
+                <h2
+                  id="detail-alias"
+                  class="font-headline text-headline-md font-bold text-light-on-surface leading-tight truncate"
+                >
+                  Bancolombia Black
+                </h2>
+                <span
+                  id="detail-meta"
+                  class="font-body text-body-sm text-light-on-surface-variant block"
+                  >Visa •••• 4821 · Corte 15 · Pago 02</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Saldos -->
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-outline/40">
+            <div class="min-w-0">
+              <span
+                class="text-label-sm text-light-on-surface-variant font-label block"
+                >Saldo utilizado</span
+              >
+              <span
+                id="detail-usado"
+                class="font-headline text-[20px] leading-tight font-bold text-light-primary tabular-nums block"
+                >$2,450,000</span
+              >
+            </div>
+            <div class="text-right min-w-0">
+              <span
+                class="text-label-sm text-light-on-surface-variant font-label block"
+                >Cupo disponible</span
+              >
+              <span
+                id="detail-disponible"
+                class="font-headline text-[20px] leading-tight font-bold text-emerald-800 tabular-nums block"
+                >$5,550,000</span
+              >
+            </div>
+          </div>
+
+          <!-- Editar y Eliminar Tarjeta -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-outline/40">
+            <button
+              type="button"
+              onclick="openCardEditSheet()"
+              class="py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+              <span>Editar</span>
+            </button>
+            <button
+              type="button"
+              onclick="eliminarTarjeta()"
+              class="py-2.5 px-3 rounded-full bg-red-50 text-red-700 border border-red-200 font-label text-label-md font-semibold hover:bg-danger hover:text-white active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <span>Eliminar</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- ======================================================== -->
+        <!-- SECCIÓN 1: SUSCRIPCIONES REGISTRADAS (Detalle en BottomSheet) -->
+        <!-- ======================================================== -->
+        <section class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span
+                class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+                >Suscripciones</span
+              >
+              <span
+                id="contador-subs"
+                class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-on-surface"
+                >3</span
+              >
+            </div>
+            <button
+              type="button"
+              onclick="openSubFormSheet()"
+              class="font-label text-label-sm font-semibold text-light-primary hover:underline flex items-center gap-1"
+            >
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Agregar</span>
+            </button>
+          </div>
+
+          <div id="lista-suscripciones" class="flex flex-col gap-2">
+            <!-- Suscripción 1 -->
+            <button
+              type="button"
+              onclick="openSubDetailSheet(0)"
+              class="w-full text-left bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs hover:border-light-primary/40 active:scale-[0.99] transition-all flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-red-50 text-red-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >subscriptions</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+                  >
+                    Netflix Plan Estándar
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Cobro día 10 · Mensual</span
+                  >
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span
+                  class="font-headline text-body-md font-bold text-light-primary tabular-nums"
+                  >$44,900</span
+                >
+                <span
+                  class="material-symbols-outlined text-[18px] text-light-on-surface-variant"
+                  >chevron_right</span
+                >
+              </div>
+            </button>
+
+            <!-- Suscripción 2 -->
+            <button
+              type="button"
+              onclick="openSubDetailSheet(1)"
+              class="w-full text-left bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs hover:border-light-primary/40 active:scale-[0.99] transition-all flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >music_note</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+                  >
+                    Spotify Duo
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Cobro día 18 · Mensual</span
+                  >
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span
+                  class="font-headline text-body-md font-bold text-light-primary tabular-nums"
+                  >$21,900</span
+                >
+                <span
+                  class="material-symbols-outlined text-[18px] text-light-on-surface-variant"
+                  >chevron_right</span
+                >
+              </div>
+            </button>
+
+            <!-- Suscripción 3 -->
+            <button
+              type="button"
+              onclick="openSubDetailSheet(2)"
+              class="w-full text-left bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs hover:border-light-primary/40 active:scale-[0.99] transition-all flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >cloud</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <h4
+                    class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+                  >
+                    iCloud+ 200GB
+                  </h4>
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Cobro día 25 · Mensual</span
+                  >
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span
+                  class="font-headline text-body-md font-bold text-light-primary tabular-nums"
+                  >$12,900</span
+                >
+                <span
+                  class="material-symbols-outlined text-[18px] text-light-on-surface-variant"
+                  >chevron_right</span
+                >
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SECCIÓN 2: COMPRAS HECHAS CON CUOTAS / PLAZOS -->
+        <!-- ======================================================== -->
+        <section class="flex flex-col gap-2.5 pb-4">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span
+                class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+                >Compras y Cuotas</span
+              >
+              <span
+                id="contador-compras"
+                class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-outline/50 font-label text-[11px] font-semibold text-light-on-surface"
+                >3</span
+              >
+            </div>
+            <button
+              type="button"
+              onclick="openPurchaseFormSheet()"
+              class="font-label text-label-sm font-semibold text-light-primary hover:underline flex items-center gap-1"
+            >
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Agregar</span>
+            </button>
+          </div>
+
+          <div id="lista-compras" class="flex flex-col gap-2.5">
+            <!-- Compra 1 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs flex flex-col gap-2.5"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >shopping_bag</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+                    >
+                      MacBook Air M3
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >12 Jun 2026 · Cuota 6 de 12</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 flex-shrink-0">
+                  <button
+                    type="button"
+                    onclick="openPurchaseFormSheet(0)"
+                    class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 flex items-center justify-center"
+                    aria-label="Editar compra"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >edit</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    onclick="eliminarCompra(0)"
+                    class="w-8 h-8 rounded-full bg-red-50 text-red-700 hover:bg-danger hover:text-white flex items-center justify-center transition-colors"
+                    aria-label="Eliminar compra"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >delete</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-between pt-2 border-t border-outline/40 text-body-sm"
+              >
+                <span class="text-light-on-surface-variant"
+                  >Total:
+                  <strong class="text-light-on-surface tabular-nums"
+                    >$4,560,000</strong
+                  ></span
+                >
+                <span
+                  class="font-headline font-bold text-light-primary tabular-nums"
+                  >$380,000 / mes</span
+                >
+              </div>
+            </article>
+
+            <!-- Compra 2 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs flex flex-col gap-2.5"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >flight</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+                    >
+                      Tiquetes Avianca
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >04 Oct 2026 · Cuota 3 de 6</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 flex-shrink-0">
+                  <button
+                    type="button"
+                    onclick="openPurchaseFormSheet(1)"
+                    class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 flex items-center justify-center"
+                    aria-label="Editar compra"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >edit</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    onclick="eliminarCompra(1)"
+                    class="w-8 h-8 rounded-full bg-red-50 text-red-700 hover:bg-danger hover:text-white flex items-center justify-center transition-colors"
+                    aria-label="Eliminar compra"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >delete</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-between pt-2 border-t border-outline/40 text-body-sm"
+              >
+                <span class="text-light-on-surface-variant"
+                  >Total:
+                  <strong class="text-light-on-surface tabular-nums"
+                    >$1,140,000</strong
+                  ></span
+                >
+                <span
+                  class="font-headline font-bold text-light-primary tabular-nums"
+                  >$190,000 / mes</span
+                >
+              </div>
+            </article>
+
+            <!-- Compra 3 -->
+            <article
+              class="bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs flex flex-col gap-2.5"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center flex-shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >storefront</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h4
+                      class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+                    >
+                      Mercado Éxito
+                    </h4>
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >09 Dic 2026 · 1 cuota (sin interés)</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 flex-shrink-0">
+                  <button
+                    type="button"
+                    onclick="openPurchaseFormSheet(2)"
+                    class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 flex items-center justify-center"
+                    aria-label="Editar compra"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >edit</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    onclick="eliminarCompra(2)"
+                    class="w-8 h-8 rounded-full bg-red-50 text-red-700 hover:bg-danger hover:text-white flex items-center justify-center transition-colors"
+                    aria-label="Eliminar compra"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >delete</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-between pt-2 border-t border-outline/40 text-body-sm"
+              >
+                <span class="text-light-on-surface-variant"
+                  >Total:
+                  <strong class="text-light-on-surface tabular-nums"
+                    >$285,000</strong
+                  ></span
+                >
+                <span
+                  class="font-headline font-bold text-light-primary tabular-nums"
+                  >$285,000 / mes</span
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET 1: DETALLE DE SUSCRIPCIÓN -->
+      <!-- ======================================================== -->
+      <div
+        id="sub-detail-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="sub-detail-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col"
+        >
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeSheet(&#39;sub-detail&#39;)"
+          ></div>
+
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >subscriptions</span
+                >
+              </div>
+              <div>
+                <h3
+                  id="sub-detail-nombre"
+                  class="font-headline text-headline-sm font-bold text-light-on-surface"
+                >
+                  Netflix Plan Estándar
+                </h3>
+                <span
+                  class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label text-[11px] font-semibold"
+                  >Suscripción activa</span
+                >
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="closeSheet(&#39;sub-detail&#39;)"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center"
+              aria-label="Cerrar"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div
+            class="bg-light-surface-variant/70 rounded-xl p-4 border border-outline/40 flex flex-col gap-2.5 mb-5"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant"
+                >Valor recurrente</span
+              >
+              <span
+                id="sub-detail-valor"
+                class="font-headline text-body-lg font-bold text-light-primary tabular-nums"
+                >$44,900</span
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant"
+                >Frecuencia</span
+              >
+              <span
+                id="sub-detail-frecuencia"
+                class="font-label text-label-md font-semibold text-light-on-surface"
+                >Mensual</span
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant"
+                >Día de cobro</span
+              >
+              <span
+                id="sub-detail-dia"
+                class="font-label text-label-md font-semibold text-light-on-surface"
+                >Día 10 de cada mes</span
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onclick="editarSuscripcionActual()"
+              class="py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 flex items-center justify-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+              <span>Modificar</span>
+            </button>
+            <button
+              type="button"
+              onclick="eliminarSuscripcionActual()"
+              class="py-3 rounded-full bg-red-50 text-red-700 border border-red-200 font-label text-label-md font-semibold hover:bg-danger hover:text-white flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <span>Eliminar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET 2: EDITAR TARJETA DE CRÉDITO -->
+      <!-- ======================================================== -->
+      <div
+        id="card-edit-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="card-edit-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col max-h-[751px] overflow-y-auto"
+          data-stitch-vh="max-h-[751px]===max-h-[85vh]"
+        >
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeSheet(&#39;card-edit&#39;)"
+          ></div>
+          <div class="flex items-center justify-between mb-4">
+            <h3
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Editar Tarjeta
+            </h3>
+            <button
+              type="button"
+              onclick="closeSheet(&#39;card-edit&#39;)"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="mb-3">
+            <label
+              for="edit-card-alias"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+              >Nombre / Banco</label
+            >
+            <input
+              type="text"
+              id="edit-card-alias"
+              class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div>
+              <label
+                for="edit-card-usado"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Saldo utilizado</label
+              >
+              <input
+                type="number"
+                id="edit-card-usado"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+            </div>
+            <div>
+              <label
+                for="edit-card-cupo"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Cupo total</label
+              >
+              <input
+                type="number"
+                id="edit-card-cupo"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="guardarEdicionTarjeta()"
+            class="w-full bg-light-primary text-light-on-primary py-3 rounded-full font-label text-label-md font-semibold mt-2"
+          >
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET 3: AGREGAR / EDITAR SUSCRIPCIÓN -->
+      <!-- ======================================================== -->
+      <div
+        id="sub-form-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="sub-form-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col"
+        >
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeSheet(&#39;sub-form&#39;)"
+          ></div>
+          <div class="flex items-center justify-between mb-4">
+            <h3
+              id="sub-form-title"
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Nueva Suscripción
+            </h3>
+            <button
+              type="button"
+              onclick="closeSheet(&#39;sub-form&#39;)"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="mb-3">
+            <label
+              for="input-sub-nombre"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+              >Servicio</label
+            >
+            <input
+              type="text"
+              id="input-sub-nombre"
+              placeholder="Ej. Netflix, YouTube Premium..."
+              class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label
+                for="input-sub-valor"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Valor mensual</label
+              >
+              <input
+                type="number"
+                id="input-sub-valor"
+                placeholder="44900"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+            </div>
+            <div>
+              <label
+                for="input-sub-dia"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Día de cobro</label
+              >
+              <input
+                type="number"
+                id="input-sub-dia"
+                placeholder="10"
+                min="1"
+                max="31"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="guardarSuscripcion()"
+            class="w-full bg-light-primary text-light-on-primary py-3 rounded-full font-label text-label-md font-semibold"
+          >
+            Guardar Suscripción
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOMSHEET 4: AGREGAR / EDITAR COMPRA -->
+      <!-- ======================================================== -->
+      <div
+        id="purchase-form-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 transition-opacity duration-200 hidden opacity-0 flex items-end justify-center"
+      >
+        <div
+          id="purchase-form-card"
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 shadow-2xl transform translate-y-full transition-transform duration-surface-enter ease-out border-t border-outline/50 flex flex-col"
+        >
+          <div
+            class="w-12 h-1.5 bg-outline rounded-full mx-auto mb-4 cursor-pointer"
+            onclick="closeSheet(&#39;purchase-form&#39;)"
+          ></div>
+          <div class="flex items-center justify-between mb-4">
+            <h3
+              id="purchase-form-title"
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Nueva Compra
+            </h3>
+            <button
+              type="button"
+              onclick="closeSheet(&#39;purchase-form&#39;)"
+              class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="mb-3">
+            <label
+              for="input-pur-nombre"
+              class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+              >Comercio o descripción</label
+            >
+            <input
+              type="text"
+              id="input-pur-nombre"
+              placeholder="Ej. MacBook Air, Mercado..."
+              class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            />
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 mb-4">
+            <div class="col-span-1">
+              <label
+                for="input-pur-cuotas"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Cuotas</label
+              >
+              <input
+                type="number"
+                id="input-pur-cuotas"
+                placeholder="12"
+                min="1"
+                class="w-full bg-light-background border border-outline rounded-md px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+            </div>
+            <div class="col-span-2">
+              <label
+                for="input-pur-total"
+                class="block font-label text-label-md font-semibold text-light-on-surface mb-1"
+                >Valor total</label
+              >
+              <input
+                type="number"
+                id="input-pur-total"
+                placeholder="1200000"
+                min="0"
+                class="w-full bg-light-background border border-outline rounded-md px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="guardarCompra()"
+            class="w-full bg-light-primary text-light-on-primary py-3 rounded-full font-label text-label-md font-semibold"
+          >
+            Guardar Compra
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let cardData = {
+        alias: "Bancolombia Black",
+        red: "Visa",
+        last4: "4821",
+        corte: "15",
+        pago: "02",
+        usado: 2450000,
+        cupo: 8000000,
+      };
+
+      let suscripciones = [
+        {
+          nombre: "Netflix Plan Estándar",
+          valor: 44900,
+          dia: "10",
+          frecuencia: "Mensual",
+          icon: "subscriptions",
+          color: "bg-red-50 text-red-700",
+        },
+        {
+          nombre: "Spotify Duo",
+          valor: 21900,
+          dia: "18",
+          frecuencia: "Mensual",
+          icon: "music_note",
+          color: "bg-emerald-50 text-emerald-800",
+        },
+        {
+          nombre: "iCloud+ 200GB",
+          valor: 12900,
+          dia: "25",
+          frecuencia: "Mensual",
+          icon: "cloud",
+          color: "bg-blue-50 text-blue-700",
+        },
+      ];
+
+      let compras = [
+        {
+          nombre: "MacBook Air M3",
+          fecha: "12 Jun 2026",
+          total: 4560000,
+          cuotaActual: 6,
+          cuotasTotal: 12,
+          icon: "shopping_bag",
+        },
+        {
+          nombre: "Tiquetes Avianca",
+          fecha: "04 Oct 2026",
+          total: 1140000,
+          cuotaActual: 3,
+          cuotasTotal: 6,
+          icon: "flight",
+        },
+        {
+          nombre: "Mercado Éxito",
+          fecha: "09 Dic 2026",
+          total: 285000,
+          cuotaActual: 1,
+          cuotasTotal: 1,
+          icon: "storefront",
+        },
+      ];
+
+      let activeSubIdx = 0;
+      let editSubIdx = null;
+      let editPurchaseIdx = null;
+
+      function formatCOP(val) {
+        return "$" + Number(val).toLocaleString("en-US");
+      }
+
+      function openSheet(id) {
+        const bd = document.getElementById(id + "-backdrop");
+        const card = document.getElementById(id + "-card");
+        bd.classList.remove("hidden");
+        setTimeout(() => {
+          bd.classList.remove("opacity-0");
+          card.classList.remove("translate-y-full");
+        }, 10);
+      }
+
+      function closeSheet(id) {
+        const bd = document.getElementById(id + "-backdrop");
+        const card = document.getElementById(id + "-card");
+        bd.classList.add("opacity-0");
+        card.classList.add("translate-y-full");
+        setTimeout(() => {
+          bd.classList.add("hidden");
+        }, 250);
+      }
+
+      ["sub-detail", "card-edit", "sub-form", "purchase-form"].forEach((id) => {
+        document
+          .getElementById(id + "-backdrop")
+          ?.addEventListener("click", (e) => {
+            if (e.target.id === id + "-backdrop") closeSheet(id);
+          });
+      });
+
+      function openCardEditSheet() {
+        document.getElementById("edit-card-alias").value = cardData.alias;
+        document.getElementById("edit-card-usado").value = cardData.usado;
+        document.getElementById("edit-card-cupo").value = cardData.cupo;
+        openSheet("card-edit");
+      }
+
+      function guardarEdicionTarjeta() {
+        const alias = document.getElementById("edit-card-alias").value.trim();
+        const usado =
+          parseFloat(document.getElementById("edit-card-usado").value) || 0;
+        const cupo =
+          parseFloat(document.getElementById("edit-card-cupo").value) || 0;
+        if (!alias || cupo <= 0) return;
+        cardData.alias = alias;
+        cardData.usado = usado;
+        cardData.cupo = cupo;
+        document.getElementById("detail-alias").textContent = cardData.alias;
+        document.getElementById("detail-usado").textContent = formatCOP(
+          cardData.usado,
+        );
+        document.getElementById("detail-disponible").textContent = formatCOP(
+          Math.max(0, cardData.cupo - cardData.usado),
+        );
+        closeSheet("card-edit");
+      }
+
+      function eliminarTarjeta() {
+        if (
+          confirm(`¿Eliminar la tarjeta "${cardData.alias}" y sus registros?`)
+        ) {
+          window.location.href = "../tarjetas-credito/TarjetasCredito.html";
+        }
+      }
+
+      function openSubDetailSheet(idx) {
+        activeSubIdx = idx;
+        const s = suscripciones[idx];
+        document.getElementById("sub-detail-nombre").textContent = s.nombre;
+        document.getElementById("sub-detail-valor").textContent = formatCOP(
+          s.valor,
+        );
+        document.getElementById("sub-detail-frecuencia").textContent =
+          s.frecuencia;
+        document.getElementById("sub-detail-dia").textContent =
+          `Día ${s.dia} de cada mes`;
+        openSheet("sub-detail");
+      }
+
+      function editarSuscripcionActual() {
+        closeSheet("sub-detail");
+        setTimeout(() => openSubFormSheet(activeSubIdx), 260);
+      }
+
+      function eliminarSuscripcionActual() {
+        if (
+          confirm(
+            `¿Eliminar suscripción "${suscripciones[activeSubIdx].nombre}"?`,
+          )
+        ) {
+          suscripciones.splice(activeSubIdx, 1);
+          renderSuscripciones();
+          closeSheet("sub-detail");
+        }
+      }
+
+      function openSubFormSheet(idx = null) {
+        editSubIdx = idx;
+        document.getElementById("sub-form-title").textContent =
+          idx === null ? "Nueva Suscripción" : "Editar Suscripción";
+        document.getElementById("input-sub-nombre").value =
+          idx !== null ? suscripciones[idx].nombre : "";
+        document.getElementById("input-sub-valor").value =
+          idx !== null ? suscripciones[idx].valor : "";
+        document.getElementById("input-sub-dia").value =
+          idx !== null ? suscripciones[idx].dia : "";
+        openSheet("sub-form");
+      }
+
+      function guardarSuscripcion() {
+        const nombre = document.getElementById("input-sub-nombre").value.trim();
+        const valor =
+          parseFloat(document.getElementById("input-sub-valor").value) || 0;
+        const dia =
+          document.getElementById("input-sub-dia").value.trim() || "1";
+        if (!nombre || valor <= 0) return;
+
+        if (editSubIdx !== null) {
+          suscripciones[editSubIdx].nombre = nombre;
+          suscripciones[editSubIdx].valor = valor;
+          suscripciones[editSubIdx].dia = dia;
+        } else {
+          suscripciones.unshift({
+            nombre,
+            valor,
+            dia,
+            frecuencia: "Mensual",
+            icon: "subscriptions",
+            color: "bg-light-surface-variant text-light-primary",
+          });
+        }
+        renderSuscripciones();
+        closeSheet("sub-form");
+      }
+
+      function renderSuscripciones() {
+        document.getElementById("contador-subs").textContent =
+          suscripciones.length;
+        document.getElementById("lista-suscripciones").innerHTML = suscripciones
+          .map(
+            (s, idx) => `
+        <button type="button" onclick="openSubDetailSheet(${idx})" class="w-full text-left bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs hover:border-light-primary/40 active:scale-[0.99] transition-all flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full ${s.color} flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-[20px]">${s.icon}</span>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-headline text-body-md font-semibold text-light-on-surface truncate">${s.nombre}</h4>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Cobro día ${s.dia} · ${s.frecuencia}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <span class="font-headline text-body-md font-bold text-light-primary tabular-nums">${formatCOP(s.valor)}</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">chevron_right</span>
+          </div>
+        </button>
+      `,
+          )
+          .join("");
+      }
+
+      function openPurchaseFormSheet(idx = null) {
+        editPurchaseIdx = idx;
+        document.getElementById("purchase-form-title").textContent =
+          idx === null ? "Nueva Compra" : "Editar Compra";
+        document.getElementById("input-pur-nombre").value =
+          idx !== null ? compras[idx].nombre : "";
+        document.getElementById("input-pur-cuotas").value =
+          idx !== null ? compras[idx].cuotasTotal : "";
+        document.getElementById("input-pur-total").value =
+          idx !== null ? compras[idx].total : "";
+        openSheet("purchase-form");
+      }
+
+      function guardarCompra() {
+        const nombre = document.getElementById("input-pur-nombre").value.trim();
+        const cuotasTotal =
+          parseInt(document.getElementById("input-pur-cuotas").value, 10) || 1;
+        const total =
+          parseFloat(document.getElementById("input-pur-total").value) || 0;
+        if (!nombre || total <= 0) return;
+
+        if (editPurchaseIdx !== null) {
+          compras[editPurchaseIdx].nombre = nombre;
+          compras[editPurchaseIdx].cuotasTotal = cuotasTotal;
+          compras[editPurchaseIdx].total = total;
+        } else {
+          compras.unshift({
+            nombre,
+            fecha: "14 Dic 2026",
+            total,
+            cuotaActual: 1,
+            cuotasTotal,
+            icon: "shopping_bag",
+          });
+        }
+        renderCompras();
+        closeSheet("purchase-form");
+      }
+
+      function eliminarCompra(idx) {
+        if (confirm(`¿Eliminar la compra "${compras[idx].nombre}"?`)) {
+          compras.splice(idx, 1);
+          renderCompras();
+        }
+      }
+
+      function renderCompras() {
+        document.getElementById("contador-compras").textContent =
+          compras.length;
+        document.getElementById("lista-compras").innerHTML = compras
+          .map((c, idx) => {
+            const cuotaMensual = Math.round(c.total / c.cuotasTotal);
+            const cuotaLabel =
+              c.cuotasTotal === 1
+                ? "1 cuota (sin interés)"
+                : `Cuota ${c.cuotaActual} de ${c.cuotasTotal}`;
+            return `
+          <article class="bg-light-surface p-3.5 rounded-xl border border-outline/40 shadow-2xs flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">${c.icon}</span>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-headline text-body-md font-semibold text-light-on-surface truncate">${c.nombre}</h4>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">${c.fecha} · ${cuotaLabel}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <button type="button" onclick="openPurchaseFormSheet(${idx})" class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface hover:bg-outline/50 flex items-center justify-center" aria-label="Editar compra">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                </button>
+                <button type="button" onclick="eliminarCompra(${idx})" class="w-8 h-8 rounded-full bg-red-50 text-red-700 hover:bg-danger hover:text-white flex items-center justify-center transition-colors" aria-label="Eliminar compra">
+                  <span class="material-symbols-outlined text-[16px]">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline/40 text-body-sm">
+              <span class="text-light-on-surface-variant">Total: <strong class="text-light-on-surface tabular-nums">${formatCOP(c.total)}</strong></span>
+              <span class="font-headline font-bold text-light-primary tabular-nums">${formatCOP(cuotaMensual)} / mes</span>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+    </script>
+  </body>
+</html>

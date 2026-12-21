@@ -6,6 +6,10 @@ import { SqliteDatabaseInfoRepository } from '@src/app/core/repositories/databas
 import { LoanRepository } from '@src/app/core/repositories/loan/loan.repository.ts';
 import { MockLoanRepository } from '@src/app/core/repositories/loan/mock-loan.repository.ts';
 import { SqliteLoanRepository } from '@src/app/core/repositories/loan/sqlite-loan.repository.ts';
+import { CreditCardRepository } from '@src/app/core/repositories/credit-card/credit-card.repository.ts';
+import { MockCreditCardRepository } from '@src/app/core/repositories/credit-card/mock-credit-card.repository.ts';
+import { SqliteCreditCardRepository } from '@src/app/core/repositories/credit-card/sqlite-credit-card.repository.ts';
+import { CreditCardService } from '@src/app/core/services/credit-card/credit-card.service.ts';
 import { LoanService } from '@src/app/core/services/loan/loan.service.ts';
 import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
@@ -40,6 +44,7 @@ const services: Provider[] = [
   LedgerService,
   CatalogService,
   LoanService,
+  CreditCardService,
   DatabaseInfoService,
   DatabaseGeneration,
   DatabaseResetService,
@@ -55,6 +60,7 @@ export function provideCore(): Provider[] {
   return [
     { provide: MovementRepository, useClass: SqliteMovementRepository },
     { provide: LoanRepository, useClass: SqliteLoanRepository },
+    { provide: CreditCardRepository, useClass: SqliteCreditCardRepository },
     { provide: GroupRepository, useClass: SqliteGroupRepository },
     { provide: ServiceRepository, useClass: SqliteServiceRepository },
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
@@ -69,6 +75,7 @@ export function provideCoreMocks(): Provider[] {
   return [
     { provide: MovementRepository, useClass: MockMovementRepository },
     { provide: LoanRepository, useClass: MockLoanRepository },
+    { provide: CreditCardRepository, useClass: MockCreditCardRepository },
     { provide: GroupRepository, useClass: MockGroupRepository },
     { provide: ServiceRepository, useClass: MockServiceRepository },
     { provide: ProfileRepository, useClass: MockProfileRepository },

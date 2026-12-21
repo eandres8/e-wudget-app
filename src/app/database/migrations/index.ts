@@ -6,6 +6,7 @@ import { servicesAndSettings } from '@src/app/database/migrations/003-services-a
 import { placesToGroups } from '@src/app/database/migrations/004-places-to-groups.ts';
 import { loans } from '@src/app/database/migrations/005-loans.ts';
 import { loanOrigin } from '@src/app/database/migrations/006-loan-origin.ts';
+import { creditCards } from '@src/app/database/migrations/007-credit-cards.ts';
 
 /**
  * The schema, one step per version, in order. A step already applied on a device is never edited:
@@ -19,4 +20,5 @@ export const migrations: readonly Migration[] = [
   placesToGroups,
   loans,
   loanOrigin,
+  creditCards,
 ];

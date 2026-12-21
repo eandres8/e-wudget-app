@@ -1,0 +1,45 @@
+<view class="rounded-xl border border-card-border bg-surface p-5 shadow-card">
+  <view class="mb-1.5 flex-row items-center justify-between">
+    <text class="font-body text-body-sm text-on-surface-variant"
+      >Saldo utilizado total</text
+    >
+    <view
+      class="rounded-full border border-outline/50 bg-surface-variant px-2.5 py-0.5"
+    >
+      <text class="font-body-semibold text-label-sm text-on-surface"
+        >{{ countLabel() }}</text
+      >
+    </view>
+  </view>
+  <text class="font-display text-display-lg-mobile text-primary"
+    >{{ used() }}</text
+  >
+
+  <view
+    nativeID="usage-track"
+    class="mt-3 h-2 overflow-hidden rounded-full bg-surface-variant"
+  >
+    <view
+      nativeID="usage-bar"
+      class="h-2 rounded-full bg-primary"
+      [style]="{ width: fill() }"
+    />
+  </view>
+
+  <view class="mt-3 flex-row justify-between">
+    <view>
+      <text class="font-body text-label-sm text-on-surface-variant"
+        >Disponible</text
+      >
+      <text class="font-body-semibold text-body-md text-success"
+        >{{ available() }}</text
+      >
+    </view>
+    <view class="items-end">
+      <text class="font-body text-label-sm text-on-surface-variant">Cupo</text>
+      <text class="font-body-semibold text-body-md text-on-surface"
+        >{{ limit() }}</text
+      >
+    </view>
+  </view>
+</view>

@@ -8,5 +8,6 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { path: '/inicio', label: 'Inicio', icon: 'home' },
   { path: '/prestamos', label: 'Préstamos', icon: 'account_balance' },
+  { path: '/tarjetas', label: 'Tarjetas', icon: 'credit_card' },
   { path: '/ajustes', label: 'Ajustes', icon: 'settings' },
 ];

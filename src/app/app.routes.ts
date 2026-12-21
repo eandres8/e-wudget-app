@@ -28,6 +28,13 @@ export const routes: Routes = [
           import('@src/app/ui/loans/view/loans-page/loans.page.ts').then((m) => m.LoansPage),
       },
       {
+        path: 'tarjetas',
+        loadComponent: () =>
+          import('@src/app/ui/credit-cards/view/credit-cards-page/credit-cards.page.ts').then(
+            (m) => m.CreditCardsPage,
+          ),
+      },
+      {
         path: 'ajustes',
         loadComponent: () =>
           import('@src/app/ui/settings/view/settings-page/settings.page.ts').then(

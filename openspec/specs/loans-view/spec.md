@@ -7,7 +7,7 @@ Define la vista de préstamos a nombre del usuario: cómo se accede a ella, qué
 ## Requirements
 
 ### Requirement: Acceso desde el menú inferior
-El menú inferior SHALL ofrecer una pestaña "Préstamos" con el ícono de banco, ubicada entre "Inicio" y "Ajustes". Al pulsarla, la app SHALL mostrar la vista de préstamos y marcar esa pestaña como activa.
+El menú inferior SHALL ofrecer una pestaña "Préstamos" con el ícono de banco, ubicada entre "Inicio" y "Tarjetas". Al pulsarla, la app SHALL mostrar la vista de préstamos y marcar esa pestaña como activa.
 
 #### Scenario: Abrir la vista
 - **WHEN** el usuario está en Inicio y pulsa la pestaña "Préstamos"
@@ -16,7 +16,7 @@ El menú inferior SHALL ofrecer una pestaña "Préstamos" con el ícono de banco
 
 #### Scenario: Orden de las pestañas
 - **WHEN** el usuario mira el menú inferior
-- **THEN** las pestañas aparecen en el orden Inicio, Préstamos, Ajustes
+- **THEN** las pestañas aparecen en el orden Inicio, Préstamos, Tarjetas, Ajustes
 
 ### Requirement: Encabezado de la vista
 La vista SHALL mostrar un encabezado con el título "Mis Préstamos" al centro, el acceso al perfil a la izquierda y el acceso a las notificaciones a la derecha, con la misma apariencia que en el dashboard. El encabezado SHALL NOT incluir botón de volver ni botón para agregar préstamos.
