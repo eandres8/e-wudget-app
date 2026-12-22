@@ -1,6 +1,9 @@
 import { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementKind } from '@src/app/core/entities/movement.ts';
+import type { Tag } from '@src/app/core/entities/tag.ts';
+import type { TagModel } from '@src/app/core/models/tag.model.ts';
+import { toTag } from '@src/app/core/models/tag.model.ts';
 
 /** A movement as it is stored: plain columns, not yet an entity. */
 export interface MovementModel {
@@ -8,7 +11,6 @@ export interface MovementModel {
   concept: string;
   amount: number;
   kind: MovementKind;
-  group_name: string;
   detail: string;
   icon: string;
   occurred_at: number;
@@ -20,44 +22,66 @@ export interface BalanceModel {
   expense: number | null;
 }
 
-export function toMovement(model: MovementModel): Movement {
+/** A link between a movement and one of its tags, joined with the tag's columns. */
+export interface MovementTagModel extends TagModel {
+  movement_id: string;
+  position: number;
+}
+
+/** The tags of each movement, in the order they were marked, from the joined link rows. */
+export function tagsByMovement(rows: readonly MovementTagModel[]): Map<string, Tag[]> {
+  const byMovement = new Map<string, Tag[]>();
+  for (const row of [...rows].sort((a, b) => a.position - b.position)) {
+    byMovement.set(row.movement_id, [...(byMovement.get(row.movement_id) ?? []), toTag(row)]);
+  }
+  return byMovement;
+}
+
+export function toMovement(model: MovementModel, tags: readonly Tag[] = []): Movement {
   return new Movement({
     id: model.id,
     concept: model.concept,
     amount: Money.of(model.amount),
     kind: model.kind,
-    group: model.group_name,
+    tags,
     detail: model.detail,
     icon: model.icon,
     occurredAt: new Date(model.occurred_at),
   });
 }
 
+export type Statement = { sql: string; params: (string | number | null)[] };
+
 /**
- * The statement that stores a movement, for whoever needs it alone or inside a transaction.
- * `payment` links it to the loan installment it paid.
+ * The statements that store a movement and its tag links, for whoever needs them alone or inside a
+ * transaction. `payment` links the movement to the loan installment it paid.
  */
 export function movementInsert(
   movement: Movement,
   payment?: { loanId: string; installmentNumber: number },
-): { sql: string; params: (string | number | null)[] } {
-  return {
-    sql: `INSERT INTO movement
-            (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    params: [
-      movement.id,
-      movement.concept,
-      movement.amount.pesos,
-      movement.kind,
-      movement.group,
-      movement.detail,
-      movement.icon,
-      movement.occurredAt.getTime(),
-      payment?.loanId ?? null,
-      payment?.installmentNumber ?? null,
-    ],
-  };
+): Statement[] {
+  return [
+    {
+      sql: `INSERT INTO movement
+              (id, concept, amount, kind, detail, icon, occurred_at, loan_id, installment_number)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      params: [
+        movement.id,
+        movement.concept,
+        movement.amount.pesos,
+        movement.kind,
+        movement.detail,
+        movement.icon,
+        movement.occurredAt.getTime(),
+        payment?.loanId ?? null,
+        payment?.installmentNumber ?? null,
+      ],
+    },
+    ...movement.tags.map((tag, position) => ({
+      sql: 'INSERT INTO movement_tag_link (movement_id, tag_id, position) VALUES (?, ?, ?)',
+      params: [movement.id, tag.id, position],
+    })),
+  ];
 }
 
 export function toBalanceSummary(model: BalanceModel | null): BalanceSummary {

@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 
-import { LOAN_GROUP, loanPaymentCategory } from '@src/app/core/constants/loan-payment.ts';
+import { loanPaymentCategory } from '@src/app/core/constants/loan-payment.ts';
+import { INSTALLMENT_TAG, LOAN_TAG } from '@src/app/core/constants/system-tags.ts';
 import { Loan, type LoanPayment, type LoanTerms } from '@src/app/core/entities/loan.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement } from '@src/app/core/entities/movement.ts';
@@ -96,7 +97,7 @@ export class LoanService {
           concept: `Cuota #${installmentNumber}`,
           amount,
           category: loanPaymentCategory,
-          group: LOAN_GROUP,
+          tags: [LOAN_TAG, INSTALLMENT_TAG],
           detail: loan.bank,
         },
         this.movements.nextId(),

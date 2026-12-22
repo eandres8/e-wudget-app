@@ -14,20 +14,8 @@
     />
   </form-field>
 
-  <form-field label="Lugar o Inmueble asociado">
-    <view class="flex-row flex-wrap gap-2">
-      @for (option of groups(); track option.id) {
-      <view class="w-[31.5%]">
-        <choice-tile
-          compact
-          [icon]="option.icon"
-          [label]="option.label"
-          [selected]="option.id === groupId()"
-          (press)="groupId.set(option.id)"
-        />
-      </view>
-      }
-    </view>
+  <form-field label="Etiquetas (opcional)">
+    <tag-picker [options]="tags()" [max]="maxTags()" [(selected)]="tagIds" />
   </form-field>
 
   <form-field label="Categoría de servicio">

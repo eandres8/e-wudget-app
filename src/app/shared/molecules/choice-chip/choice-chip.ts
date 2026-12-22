@@ -3,7 +3,7 @@ import { Pressable, Text, View } from '@ng-native/components';
 
 /**
  * ChoiceChip - a selectable label, with an optional coloured dot. `pill` is the rounded one used
- * for categories and kinds; `box` is the squarer one used for places.
+ * for categories and kinds; `box` is the squarer one used for filter options.
  *
  * @level Molecule
  * @composition Text
@@ -21,6 +21,8 @@ export class ChoiceChip {
   readonly dot = input<'success' | 'danger' | undefined>(undefined);
   /** Takes the width it is given and centres its label, instead of hugging it. */
   readonly fill = input(false, { transform: booleanAttribute });
+  /** Cannot be pressed: it looks dimmed and reports no press. */
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly press = output<void>();
 
   protected readonly chipClass = computed(() => {
@@ -32,8 +34,13 @@ export class ChoiceChip {
         : 'border-primary bg-primary'
       : 'border-outline/60 bg-surface-variant';
     const layout = this.fill() ? 'items-center justify-center' : 'self-start';
-    return `flex-row gap-1.5 border ${shape} ${look} ${layout}`;
+    const state = this.disabled() ? 'opacity-40' : '';
+    return `flex-row gap-1.5 border ${shape} ${look} ${layout} ${state}`;
   });
+  protected pressed(): void {
+    if (!this.disabled()) this.press.emit();
+  }
+
   protected readonly labelClass = computed(() => {
     const weight = this.selected() ? 'font-body-semibold' : 'font-body-medium';
     const tone = !this.selected()

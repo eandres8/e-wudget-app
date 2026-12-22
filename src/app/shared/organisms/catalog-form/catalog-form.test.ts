@@ -3,16 +3,16 @@ import { render, screen, userEvent } from "@ng-native/testing";
 import { CatalogForm } from "@src/app/shared/organisms/catalog-form/catalog-form.ts";
 
 const inputs = {
-  title: "Crear lugar",
+  title: "Crear etiqueta",
   icons: ["home", "store"],
   icon: "home",
-  nameLabel: "Nombre del lugar",
+  nameLabel: "Nombre de la etiqueta",
 };
 
 test("offers to save a new item", async () => {
   const submitted = vi.fn();
   await render(CatalogForm, { inputs, on: { submitted } });
-  expect(screen.getByText("Crear lugar")).toBeTruthy();
+  expect(screen.getByText("Crear etiqueta")).toBeTruthy();
 
   await userEvent
     .setup()

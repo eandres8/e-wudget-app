@@ -1,35 +1,34 @@
 import type { DatabaseAlias } from '@src/app/core/entities/database-alias.ts';
 import type { UserProfile } from '@src/app/core/entities/user-profile.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
-import type { Group } from '@src/app/core/entities/group.ts';
+import type { Tag } from '@src/app/core/entities/tag.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 /**
  * Aggregate root: what the user chose the first time they opened the app - who they are, what
- * they call their database, the groups they manage and the services they pay each month. It is born valid or not at all.
+ * they call their database, the tags they manage and the services they pay each month. It is born valid or not at all.
  */
 export class InitialSetup {
   private constructor(
     readonly profile: UserProfile,
     readonly alias: DatabaseAlias,
-    readonly groups: readonly Group[],
+    readonly tags: readonly Tag[],
     readonly services: readonly MonthlyService[],
   ) {}
 
   static create(
     profile: UserProfile,
     alias: DatabaseAlias,
-    groups: readonly Group[],
+    tags: readonly Tag[],
     services: readonly MonthlyService[],
   ): Result<InitialSetup> {
-    if (groups.length === 0) return Result.fail(new Error('Choose at least one group'));
-    if (hasBlankName(groups) || hasBlankName(services)) {
-      return Result.fail(new Error('Every group and service needs a name'));
+    if (hasBlankName(tags) || hasBlankName(services)) {
+      return Result.fail(new Error('Every tag and service needs a name'));
     }
-    if (hasDuplicateId(groups) || hasDuplicateId(services)) {
-      return Result.fail(new Error('A group or service is repeated'));
+    if (hasDuplicateId(tags) || hasDuplicateId(services)) {
+      return Result.fail(new Error('A tag or service is repeated'));
     }
-    return Result.ok(new InitialSetup(profile, alias, [...groups], [...services]));
+    return Result.ok(new InitialSetup(profile, alias, [...tags], [...services]));
   }
 }
 

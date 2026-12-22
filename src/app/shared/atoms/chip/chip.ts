@@ -2,10 +2,10 @@ import { Component, input } from '@angular/core';
 import { Text, View } from '@ng-native/components';
 
 /**
- * Chip - a small pill of text, such as the group a movement belongs to.
+ * Chip - a small pill of text, such as a tag a movement carries.
  *
  * @level Atom
- * @example <chip label="Mi Casa" />
+ * @example <chip label="Comida" />
  */
 @Component({
   selector: 'chip',

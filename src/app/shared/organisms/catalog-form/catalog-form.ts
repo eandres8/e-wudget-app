@@ -11,7 +11,7 @@ import { IconPicker } from "@src/app/shared/molecules/icon-picker/icon-picker.ts
  *
  * @level Organism
  * @composition FormField, TextField, IconPicker, Button
- * @example <catalog-form title="Crear lugar" [icons]="icons" [(name)]="name" [(icon)]="icon" (submitted)="save()" />
+ * @example <catalog-form title="Crear etiqueta" [icons]="icons" [(name)]="name" [(icon)]="icon" (submitted)="save()" />
  */
 @Component({
   selector: "catalog-form",

@@ -8,7 +8,7 @@ import { TextField } from '@src/app/shared/atoms/text-field/text-field.ts';
  *
  * @level Molecule
  * @composition TextField
- * @example <custom-entry-field title="¿Otro grupo?" placeholder="Ej. Finca" (added)="addGroup($event)" />
+ * @example <custom-entry-field title="¿Otra etiqueta?" placeholder="Ej. Ahorro" (added)="addTag($event)" />
  */
 @Component({
   selector: 'custom-entry-field',

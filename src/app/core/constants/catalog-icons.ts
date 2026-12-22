@@ -1,5 +1,5 @@
-/** Icons offered when creating or editing a group (Material Symbols names). */
-export const groupIcons: readonly string[] = [
+/** Icons offered when creating or editing a tag (Material Symbols names). */
+export const tagIcons: readonly string[] = [
   'home',
   'apartment',
   'family_restroom',

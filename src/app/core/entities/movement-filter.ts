@@ -2,19 +2,19 @@ import type { Movement } from '@src/app/core/entities/movement.ts';
 
 export type KindFilter = 'all' | 'income' | 'expense';
 
-/** Value object: which movements of a period to keep, by kind and by group. Immutable. */
+/** Value object: which movements of a period to keep, by kind and by tags. Immutable. */
 export class MovementFilter {
-  static readonly none = new MovementFilter('all', undefined);
+  static readonly none = new MovementFilter('all', []);
 
   constructor(
     readonly kind: KindFilter,
-    /** The group name, or undefined for every group. */
-    readonly group: string | undefined,
+    /** The ids of the tags wanted; empty means every tag. A movement with any of them passes. */
+    readonly tagIds: readonly string[],
   ) {}
 
-  /** How many criteria narrow the list: 0, 1 or 2. */
+  /** How many criteria narrow the list: 0, 1 or 2. The tags count as one, however many. */
   get activeCount(): number {
-    return (this.kind !== 'all' ? 1 : 0) + (this.group !== undefined ? 1 : 0);
+    return (this.kind !== 'all' ? 1 : 0) + (this.tagIds.length > 0 ? 1 : 0);
   }
 
   get isActive(): boolean {
@@ -22,19 +22,23 @@ export class MovementFilter {
   }
 
   withKind(kind: KindFilter): MovementFilter {
-    return new MovementFilter(kind, this.group);
+    return new MovementFilter(kind, this.tagIds);
   }
 
-  withGroup(group: string | undefined): MovementFilter {
-    return new MovementFilter(this.kind, group);
+  withTags(tagIds: readonly string[]): MovementFilter {
+    return new MovementFilter(this.kind, tagIds);
   }
 
   matches(movement: Movement): boolean {
     if (this.kind !== 'all' && movement.kind !== this.kind) return false;
-    return this.group === undefined || movement.group === this.group;
+    return this.tagIds.length === 0 || movement.tags.some((tag) => this.tagIds.includes(tag.id));
   }
 
   equals(other: MovementFilter): boolean {
-    return this.kind === other.kind && this.group === other.group;
+    return (
+      this.kind === other.kind &&
+      this.tagIds.length === other.tagIds.length &&
+      this.tagIds.every((id) => other.tagIds.includes(id))
+    );
   }
 }

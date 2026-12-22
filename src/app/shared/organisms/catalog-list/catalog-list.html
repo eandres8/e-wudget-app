@@ -5,14 +5,20 @@
       >{{ title() }}</text
     >
     <text class="font-body-medium text-label-sm text-secondary">
-      {{ items().length }} {{ items().length === 1 ? 'activo' : 'activos' }}
+      {{ own() }} {{ own() === 1 ? 'activo' : 'activos' }}
     </text>
   </view>
+  @if (own() === 0 && items().length > 0) {
+  <text class="px-1 text-body-sm text-on-surface-variant"
+    >{{ emptyMessage() }}</text
+  >
+  }
   @for (item of items(); track item.id) {
   <catalog-row
     [icon]="item.icon"
     [title]="item.title"
     [subtitle]="item.subtitle ?? ''"
+    [locked]="item.locked ?? false"
     (edit)="edit.emit(item.id)"
     (remove)="remove.emit(item.id)"
   />

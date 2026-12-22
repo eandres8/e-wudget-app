@@ -41,17 +41,17 @@ const draft = (changes: Partial<LoanDraft> = {}): LoanDraft => ({
 });
 
 const thisMonthPayments = async () => {
-  const result = await movements.inPeriod(Period.of(now()), MovementFilter.none.withGroup('Préstamo'));
+  const result = await movements.inPeriod(Period.of(now()), MovementFilter.none.withTags(['system-loan']));
   // The demo's installment due today has no payment yet; only what was paid now is dated today.
   return result.isOk ? result.data.filter((m) => m.occurredAt.getDate() === now().getDate()) : [];
 };
 
-test('paying records a "Cuota #N" expense in the loan group', async () => {
+test('paying records a "Cuota #N" expense with the loan and installment tags', async () => {
   const paid = await service.pay('bancolombia', '13.700.000');
 
   expect(paid.isOk && [paid.data.pending.pesos, paid.data.nextInstallment]).toEqual([13_700_000, 14]);
-  expect((await thisMonthPayments()).map((m) => [m.concept, m.amount.pesos, m.kind, m.group, m.detail])).toEqual([
-    ['Cuota #13', 620_000, 'expense', 'Préstamo', 'Bancolombia'],
+  expect((await thisMonthPayments()).map((m) => [m.concept, m.amount.pesos, m.kind, m.tags.map((tag) => tag.name), m.detail])).toEqual([
+    ['Cuota #13', 620_000, 'expense', ['Préstamos', 'Cuota'], 'Bancolombia'],
   ]);
   expect(service.revision()).toBe(1);
 });

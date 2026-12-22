@@ -14,31 +14,31 @@ afterEach(async () => {
 });
 
 const currentVersion = migrations[migrations.length - 1].to;
-const insertGroup = (storage: StorageService) =>
-  storage.run("INSERT INTO movement_group (id, name, description, icon) VALUES ('a', 'Casa', '', 'home')");
-const countGroups = async (storage: StorageService) => {
-  const row = await storage.first<{ n: number }>('SELECT COUNT(*) AS n FROM movement_group');
+const insertTag = (storage: StorageService) =>
+  storage.run("INSERT INTO movement_tag (id, name, description, icon) VALUES ('a', 'Casa', '', 'home')");
+const countTags = async (storage: StorageService) => {
+  const row = await storage.first<{ n: number }>('SELECT COUNT(*) AS n FROM movement_tag WHERE is_system = 0');
   return row.isOk ? row.data?.n : undefined;
 };
 
 test('recreate leaves an empty database at the current schema version', async () => {
   const storage = new StorageService();
-  await insertGroup(storage);
+  await insertTag(storage);
 
   const result = await storage.recreate(async () => undefined);
 
   expect(result.isOk).toBe(true);
-  expect(await countGroups(storage)).toBe(0);
+  expect(await countTags(storage)).toBe(0);
   const version = await storage.first<{ user_version: number }>('SELECT user_version FROM pragma_user_version');
   expect(version.isOk && version.data?.user_version).toBe(currentVersion);
 });
 
 test('a query made during recreate finishes afterwards and sees the new database', async () => {
   const storage = new StorageService();
-  await insertGroup(storage);
+  await insertTag(storage);
 
   const recreating = storage.recreate(() => new Promise((resolve) => setTimeout(resolve, 10)));
-  const counted = countGroups(storage);
+  const counted = countTags(storage);
 
   await recreating;
   expect(await counted).toBe(0);
@@ -52,5 +52,5 @@ test('if remove fails the result fails and the database still answers', async ()
   });
 
   expect(result.isOk).toBe(false);
-  expect((await insertGroup(storage)).isOk).toBe(true);
+  expect((await insertTag(storage)).isOk).toBe(true);
 });

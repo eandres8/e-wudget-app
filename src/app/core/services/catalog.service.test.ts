@@ -1,40 +1,47 @@
 import { Injector, runInInjectionContext } from '@angular/core';
 import { beforeEach, expect, test } from 'vitest';
 
-import { Group } from '@src/app/core/entities/group.ts';
-import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
-import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
+import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
+import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { MockServiceRepository } from '@src/app/core/repositories/service/mock-service.repository.ts';
 import { ServiceRepository } from '@src/app/core/repositories/service/service.repository.ts';
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
 
 let catalog: CatalogService;
-let groups: GroupRepository;
 beforeEach(() => {
   const injector = Injector.create({
     providers: [
-      { provide: GroupRepository, useClass: MockGroupRepository },
+      { provide: TagRepository, useClass: MockTagRepository },
       { provide: ServiceRepository, useClass: MockServiceRepository },
     ],
   });
   catalog = runInInjectionContext(injector, () => new CatalogService());
-  groups = injector.get(GroupRepository);
 });
 
+/** The names of the user's own tags. */
 const names = async () => {
-  const groups = await catalog.groups();
-  return groups.isOk ? groups.data.map((group) => group.name) : [];
+  const tags = await catalog.tags();
+  return tags.isOk ? tags.data.filter((tag) => !tag.isSystem).map((tag) => tag.name) : [];
 };
 
-test('adds a group with an id of its own', async () => {
-  const saved = await catalog.saveGroup({ name: '  Finca ', icon: 'cottage' });
+test('lists the system tags with the user\'s', async () => {
+  const tags = await catalog.tags();
+  expect(tags.isOk && tags.data.filter((tag) => tag.isSystem).map((tag) => tag.name)).toEqual([
+    'Préstamos',
+    'Tarjeta de Crédito',
+    'Cuota',
+  ]);
+});
+
+test('adds a tag with an id of its own', async () => {
+  const saved = await catalog.saveTag({ name: '  Finca ', icon: 'cottage' });
 
   expect(saved.isOk && saved.data.id).toBe('custom-finca');
   expect(await names()).toContain('Finca');
 });
 
-test('edits a group keeping its id and description', async () => {
-  const saved = await catalog.saveGroup({ id: 'family', name: 'Familia Extensa', icon: 'store' });
+test('edits a tag keeping its id and description', async () => {
+  const saved = await catalog.saveTag({ id: 'family', name: 'Familia Extensa', icon: 'store' });
 
   expect(saved.isOk && saved.data).toMatchObject({
     id: 'family',
@@ -45,23 +52,31 @@ test('edits a group keeping its id and description', async () => {
   expect(await names()).not.toContain('Familia');
 });
 
-test('refuses a blank name, a repeated name and a group that is gone', async () => {
-  const blank = await catalog.saveGroup({ name: '   ', icon: 'home' });
-  const repeated = await catalog.saveGroup({ name: 'mi casa', icon: 'home' });
-  const gone = await catalog.saveGroup({ id: 'nope', name: 'Otro', icon: 'home' });
+test('refuses a blank name, a repeated name and a tag that is gone', async () => {
+  const blank = await catalog.saveTag({ name: '   ', icon: 'home' });
+  const repeated = await catalog.saveTag({ name: 'mi casa', icon: 'home' });
+  const gone = await catalog.saveTag({ id: 'nope', name: 'Otro', icon: 'home' });
 
   expect(!blank.isOk && blank.error.message).toBe('Ingresa un nombre');
-  expect(!repeated.isOk && repeated.error.message).toBe('Ya existe un grupo con ese nombre');
-  expect(!gone.isOk && gone.error.message).toBe('El grupo ya no existe');
+  expect(!repeated.isOk && repeated.error.message).toBe('Ya existe una etiqueta con ese nombre');
+  expect(!gone.isOk && gone.error.message).toBe('La etiqueta ya no existe');
 });
 
-test('removes a group, but never the last one', async () => {
-  expect((await catalog.removeGroup('home')).isOk).toBe(true);
-  expect((await catalog.removeGroup('family')).isOk).toBe(true);
+test('removes any tag of the user\'s, the last one included', async () => {
+  expect((await catalog.removeTag('home')).isOk).toBe(true);
+  expect((await catalog.removeTag('family')).isOk).toBe(true);
+  expect((await catalog.removeTag('rental')).isOk).toBe(true);
+  expect(await names()).toEqual([]);
+});
 
-  const last = await catalog.removeGroup('rental');
-  expect(!last.isOk && last.error.message).toBe('Debes conservar al menos un grupo');
-  expect(await names()).toEqual(['Arriendo']);
+test('refuses to edit or delete a system tag', async () => {
+  const edited = await catalog.saveTag({ id: 'system-loan', name: 'Deudas', icon: 'home' });
+  const removed = await catalog.removeTag('system-loan');
+
+  expect(edited.isOk).toBe(false);
+  expect(!removed.isOk && removed.error.message).toBe('Las etiquetas del sistema no se pueden borrar');
+  const tags = await catalog.tags();
+  expect(tags.isOk && tags.data.some((tag) => tag.id === 'system-loan' && tag.name === 'Préstamos')).toBe(true);
 });
 
 test('adds, edits and removes a service', async () => {
@@ -79,19 +94,16 @@ test('adds, edits and removes a service', async () => {
   ]);
 });
 
-test.each(['prestamo', 'Préstamo', ' PRÉSTAMO '])('refuses the reserved name "%s"', async (name) => {
-  const added = await catalog.saveGroup({ name, icon: 'home' });
-  const renamed = await catalog.saveGroup({ id: 'family', name, icon: 'home' });
+test.each(['prestamos', 'Préstamos', ' PRÉSTAMOS ', 'cuota', 'Tarjeta de credito'])(
+  'refuses the reserved name "%s"',
+  async (name) => {
+    const added = await catalog.saveTag({ name, icon: 'home' });
+    const renamed = await catalog.saveTag({ id: 'family', name, icon: 'home' });
 
-  expect(!added.isOk && added.error.message).toBe('Ese nombre está reservado para los préstamos');
-  expect(renamed.isOk).toBe(false);
-  expect(await names()).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
-});
-
-test('a group that already had the reserved name can be saved without renaming it', async () => {
-  await groups.add(new Group('old', 'Préstamo', 'Grupo personalizado', 'home'));
-
-  const saved = await catalog.saveGroup({ id: 'old', name: 'Préstamo', icon: 'store' });
-
-  expect(saved.isOk && saved.data.icon).toBe('store');
-});
+    expect(!added.isOk && added.error.message).toBe(
+      'Ese nombre está reservado para las etiquetas del sistema',
+    );
+    expect(renamed.isOk).toBe(false);
+    expect(await names()).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
+  },
+);

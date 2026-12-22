@@ -6,10 +6,12 @@ import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
 import {
   movementInsert,
+  tagsByMovement,
   toBalanceSummary,
   toMovement,
   type BalanceModel,
   type MovementModel,
+  type MovementTagModel,
 } from '@src/app/core/models/movement.model.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
@@ -23,9 +25,13 @@ function within(period: Period, filter: MovementFilter): { where: string; params
     conditions.push('kind = ?');
     params.push(filter.kind);
   }
-  if (filter.group !== undefined) {
-    conditions.push('group_name = ?');
-    params.push(filter.group);
+  if (filter.tagIds.length > 0) {
+    // EXISTS, not a JOIN: a movement with two of the chosen tags must count once, in the list and in the sums.
+    conditions.push(
+      `EXISTS (SELECT 1 FROM movement_tag_link l
+               WHERE l.movement_id = movement.id AND l.tag_id IN (${filter.tagIds.map(() => '?').join(', ')}))`,
+    );
+    params.push(...filter.tagIds);
   }
   return { where: conditions.join(' AND '), params };
 }
@@ -41,7 +47,19 @@ export class SqliteMovementRepository extends MovementRepository {
       `SELECT * FROM movement WHERE ${where} ORDER BY occurred_at DESC`,
       ...params,
     );
-    return rows.isOk ? Result.ok(rows.data.map(toMovement)) : rows;
+    if (!rows.isOk) return rows;
+
+    // The tags come in a second query, bound to the same period and filter, so a movement is one row.
+    const links = await this.storage.all<MovementTagModel>(
+      `SELECT l.movement_id, l.position, t.* FROM movement_tag_link l
+         JOIN movement_tag t ON t.id = l.tag_id
+       WHERE l.movement_id IN (SELECT id FROM movement WHERE ${where})`,
+      ...params,
+    );
+    if (!links.isOk) return links;
+
+    const tags = tagsByMovement(links.data);
+    return Result.ok(rows.data.map((row) => toMovement(row, tags.get(row.id))));
   }
 
   async summary(period: Period, filter: MovementFilter): Promise<Result<BalanceSummary>> {
@@ -71,7 +89,6 @@ export class SqliteMovementRepository extends MovementRepository {
   }
 
   add(movement: Movement): Promise<Result<void>> {
-    const { sql, params } = movementInsert(movement);
-    return this.storage.run(sql, ...params);
+    return this.storage.transaction(movementInsert(movement));
   }
 }

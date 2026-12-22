@@ -1,17 +1,17 @@
 # e-wudget
 
 App móvil de finanzas personales para iOS y Android: controla ingresos, gastos,
-servicios mensuales y préstamos, organizados por inmueble o grupo.
+servicios mensuales y préstamos, clasificados con etiquetas.
 Los datos se guardan en el dispositivo (SQLite): no hay backend y funciona sin conexión.
 
 ## Funcionalidades
 
-- **Configuración inicial:** eliges tus grupos y servicios mensuales.
+- **Configuración inicial:** eliges tus etiquetas (opcionales) y servicios mensuales.
 - **Inicio:** balance del período, registro de ingresos y gastos, navegación por
-  mes y año, y filtros por tipo y grupo.
+  mes y año, y filtros por tipo y etiquetas.
 - **Préstamos:** alta, pago de cuotas, historial, cierre y eliminación, con tasa
   estimada y proyección de lo que falta por pagar.
-- **Ajustes:** grupos, tipos de servicio, información y borrado de la base de datos.
+- **Ajustes:** etiquetas, tipos de servicio, información y borrado de la base de datos.
 
 > La contraseña de la base de datos es por ahora simulada: no protege los datos.
 

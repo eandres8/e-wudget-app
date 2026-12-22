@@ -5,7 +5,7 @@ Define las acciones rápidas del dashboard, el panel de filtros por tipo y lugar
 ## Requirements
 
 ### Requirement: Acciones rápidas
-Bajo la tarjeta de resumen, el dashboard SHALL ofrecer exactamente dos acciones: "Registrar" y "Filtros". "Registrar" SHALL abrir el formulario de nuevo movimiento. "Filtros" SHALL abrir el panel de filtros y mostrar un badge con la cantidad de filtros activos cuando esa cantidad sea mayor que cero.
+Bajo la tarjeta de resumen, el dashboard SHALL ofrecer exactamente dos acciones: "Registrar" y "Filtros". "Registrar" SHALL abrir el formulario de nuevo movimiento. "Filtros" SHALL abrir el panel de filtros y mostrar un badge con la cantidad de filtros activos cuando esa cantidad sea mayor que cero. El tipo cuenta como un filtro y las etiquetas cuentan como un solo filtro, sin importar cuántas se elijan.
 
 #### Scenario: Acciones disponibles
 - **WHEN** el usuario ve el dashboard
@@ -17,22 +17,26 @@ Bajo la tarjeta de resumen, el dashboard SHALL ofrecer exactamente dos acciones:
 - **THEN** el botón "Filtros" no muestra badge
 
 #### Scenario: Badge con filtros
-- **WHEN** hay aplicados un tipo y un lugar
+- **WHEN** hay aplicados un tipo y dos etiquetas
 - **THEN** el botón "Filtros" muestra un badge con el número 2
 
 ### Requirement: Panel de filtros
-El botón "Filtros" SHALL abrir un bottom sheet modal con dos grupos de opciones excluyentes: tipo de movimiento ("Todos", "Ingresos", "Egresos") y lugar ("Todos los lugares", un botón por cada grupo registrado en la app y el grupo reservado "Préstamo", sin repetirlo). Al abrirse, SHALL mostrar los filtros aplicados en ese momento.
+El botón "Filtros" SHALL abrir un bottom sheet modal con dos bloques: tipo de movimiento ("Todos", "Ingresos", "Egresos"), de opción única, y etiquetas, de selección múltiple, con un botón por cada etiqueta del usuario y del sistema. Sin etiquetas elegidas, SHALL entenderse "Todas las etiquetas". Al abrirse, SHALL mostrar los filtros aplicados en ese momento.
 
 #### Scenario: Abrir el panel
 - **WHEN** el usuario pulsa "Filtros"
-- **THEN** se abre el panel con "Todos" y "Todos los lugares" seleccionados si no hay filtros aplicados
+- **THEN** se abre el panel con "Todos" seleccionado y ninguna etiqueta elegida si no hay filtros aplicados
 
 #### Scenario: Lugares reales
-- **WHEN** el usuario tiene registrados los grupos "Mi Casa" y "Apto 302" y abre el panel
-- **THEN** los lugares ofrecidos son "Todos los lugares", "Mi Casa", "Apto 302" y "Préstamo"
+- **WHEN** el usuario tiene las etiquetas "Casa" y "Comida" y abre el panel
+- **THEN** las etiquetas ofrecidas son "Casa", "Comida", "Préstamos", "Tarjeta de Crédito" y "Cuota"
+
+#### Scenario: Elegir varias etiquetas
+- **WHEN** el usuario elige "Casa" y "Comida" en el panel
+- **THEN** ambas aparecen seleccionadas a la vez
 
 #### Scenario: Filtrar los pagos de préstamos
-- **WHEN** el usuario aplica el lugar "Préstamo"
+- **WHEN** el usuario aplica la etiqueta "Préstamos"
 - **THEN** la lista y la tarjeta solo consideran los pagos de préstamos del período
 
 #### Scenario: Reabrir con filtros aplicados
@@ -40,7 +44,7 @@ El botón "Filtros" SHALL abrir un bottom sheet modal con dos grupos de opciones
 - **THEN** "Egresos" aparece seleccionado
 
 ### Requirement: Aplicar filtros con confirmación
-Las selecciones hechas en el panel SHALL formar un borrador que no cambia la lista ni la tarjeta hasta que el usuario pulse "Aplicar filtros". Al pulsarlo, el panel SHALL cerrarse y los filtros SHALL aplicarse. Cerrar el panel sin aplicar (con el botón de cerrar, el fondo o el gesto de retroceso) SHALL descartar el borrador.
+Las selecciones hechas en el panel SHALL formar un borrador que no cambia la lista ni la tarjeta hasta que el usuario pulse "Aplicar filtros". Al pulsarlo, el panel SHALL cerrarse y los filtros SHALL aplicarse. Con varias etiquetas, un movimiento SHALL cumplir el filtro si tiene al menos una de ellas. Cerrar el panel sin aplicar (con el botón de cerrar, el fondo o el gesto de retroceso) SHALL descartar el borrador.
 
 #### Scenario: Aplicar
 - **WHEN** el usuario elige "Egresos" y pulsa "Aplicar filtros"
@@ -58,8 +62,13 @@ Las selecciones hechas en el panel SHALL formar un borrador que no cambia la lis
 - **AND** al reabrir el panel se muestran los filtros que estaban aplicados, no la selección descartada
 
 #### Scenario: Combinar tipo y lugar
-- **WHEN** el usuario aplica "Ingresos" y el lugar "Apto Arrendado"
-- **THEN** la lista solo muestra ingresos de "Apto Arrendado"
+- **WHEN** el usuario aplica "Ingresos" y la etiqueta "Casa"
+- **THEN** la lista solo muestra ingresos con la etiqueta "Casa"
+
+#### Scenario: Varias etiquetas coinciden en cualquiera
+- **GIVEN** un movimiento con "Comida", otro con "Casa" y otro con "Familia"
+- **WHEN** el usuario aplica las etiquetas "Comida" y "Casa"
+- **THEN** la lista muestra los movimientos con "Comida" y con "Casa", y no el de "Familia"
 
 ### Requirement: Limpiar filtros
 El panel SHALL ofrecer "Limpiar", que quita todos los filtros, los aplica al instante y cierra el panel. Mientras haya filtros aplicados, el encabezado de la lista SHALL ofrecer "Limpiar filtros" con el mismo efecto. Sin filtros aplicados, "Limpiar filtros" SHALL NOT mostrarse.
@@ -78,7 +87,7 @@ El panel SHALL ofrecer "Limpiar", que quita todos los filtros, los aplica al ins
 - **THEN** el encabezado de la lista no muestra "Limpiar filtros"
 
 ### Requirement: Lista de movimientos del período
-La lista SHALL mostrar todos los movimientos del período visible que cumplan los filtros aplicados, del más reciente al más antiguo, sin límite de cantidad. El encabezado SHALL mostrar el título "Movimientos" y un contador con la cantidad de movimientos mostrados. Cada fila SHALL conservar el formato actual (ícono, concepto, lugar, fecha, monto y detalle).
+La lista SHALL mostrar todos los movimientos del período visible que cumplan los filtros aplicados, del más reciente al más antiguo, sin límite de cantidad. El encabezado SHALL mostrar el título "Movimientos" y un contador con la cantidad de movimientos mostrados. Cada fila SHALL conservar el formato actual (ícono, concepto, etiquetas, fecha, monto y detalle).
 
 #### Scenario: Todos los movimientos del mes
 - **WHEN** el período visible tiene 8 movimientos y no hay filtros
@@ -95,6 +104,10 @@ La lista SHALL mostrar todos los movimientos del período visible que cumplan lo
 #### Scenario: Movimientos de otro mes
 - **WHEN** el usuario cambia a un mes anterior
 - **THEN** la lista muestra solo los movimientos de ese mes
+
+#### Scenario: Movimiento sin etiquetas
+- **WHEN** un movimiento no tiene etiquetas
+- **THEN** su fila se muestra completa, sin etiquetas
 
 ### Requirement: Estado vacío
 Cuando ningún movimiento del período cumple los filtros, la lista SHALL mostrar un mensaje de "Sin movimientos en este período" con una sugerencia de cambiar el mes o ajustar los filtros, y el contador SHALL indicar 0.

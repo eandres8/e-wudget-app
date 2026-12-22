@@ -9,9 +9,10 @@ import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
-import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
+import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { SqliteMovementRepository } from '@src/app/core/repositories/movement/sqlite-movement.repository.ts';
-import { SqliteGroupRepository } from '@src/app/core/repositories/group/sqlite-group.repository.ts';
+import { SqliteTagRepository } from '@src/app/core/repositories/tag/sqlite-tag.repository.ts';
+import { Tag } from '@src/app/core/entities/tag.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
 import { ProfileRepository } from '@src/app/core/repositories/profile/profile.repository.ts';
 import { SqliteProfileRepository } from '@src/app/core/repositories/profile/sqlite-profile.repository.ts';
@@ -27,7 +28,7 @@ const injector = () =>
       StorageService,
       DatabaseGeneration,
       { provide: MovementRepository, useClass: SqliteMovementRepository },
-      { provide: GroupRepository, useClass: SqliteGroupRepository },
+      { provide: TagRepository, useClass: SqliteTagRepository },
       { provide: ProfileRepository, useClass: SqliteProfileRepository },
       LedgerService,
       ProfileService,
@@ -48,23 +49,33 @@ const movement = (
   pesos: number,
   kind: 'income' | 'expense',
   occurredAt: Date,
-  group = 'Mi Casa',
+  ...tagIds: string[]
 ) =>
   new Movement({
     id,
     concept: `Concepto ${id}`,
     amount: Money.of(pesos),
     kind,
-    group,
+    tags: tagIds.map((id) => new Tag(id, id, '', 'home')),
     detail: 'Detalle',
     icon: 'bolt',
     occurredAt,
   } satisfies MovementProps);
 
-test('the migrations create the tables and seed nothing', async () => {
+/** Stores the tags the movements below use, so the links have something to point at. */
+const seedTags = async (...ids: string[]) => {
+  const db = await appDatabase.ready();
+  for (const id of ids) {
+    await db.runAsync('INSERT INTO movement_tag (id, name, description, icon) VALUES (?, ?, ?, ?)', id, id, '', 'home');
+  }
+};
+
+test('the migrations create the tables and seed only the system tags', async () => {
   const db = await appDatabase.ready();
   expect(await db.getAllAsync('SELECT * FROM movement')).toEqual([]);
-  expect(await db.getAllAsync('SELECT * FROM movement_group')).toEqual([]);
+  expect(await db.getAllAsync('SELECT id FROM movement_tag WHERE is_system = 0')).toEqual([]);
+  expect(await db.getAllAsync('SELECT id FROM movement_tag WHERE is_system = 1')).toHaveLength(3);
+  expect(await db.getAllAsync('SELECT * FROM movement_tag_link')).toEqual([]);
   expect(await db.getAllAsync('SELECT * FROM monthly_service')).toEqual([]);
   expect(await db.getAllAsync('SELECT * FROM app_setting')).toEqual([]);
   expect(await db.getAllAsync('SELECT * FROM profile')).toEqual([]);
@@ -102,24 +113,65 @@ test('lists only the period, newest first, with its first and last instants incl
   expect(ids).toEqual(['middle', 'first']);
 });
 
-test('narrows a period by kind and by group', async () => {
+test('narrows a period by kind and by tags', async () => {
   const repository = repo(SqliteMovementRepository);
-  await repository.add(movement('home-in', 100, 'income', on(2), 'Mi Casa'));
-  await repository.add(movement('home-out', 40, 'expense', on(3), 'Mi Casa'));
-  await repository.add(movement('rent-in', 700, 'income', on(4), 'Apto'));
+  await seedTags('casa', 'apto', 'comida');
+  await repository.add(movement('home-in', 100, 'income', on(2), 'casa'));
+  await repository.add(movement('home-out', 40, 'expense', on(3), 'casa'));
+  await repository.add(movement('rent-in', 700, 'income', on(4), 'apto'));
+  await repository.add(movement('loose', 5, 'expense', on(5)));
 
   const ids = async (filter: MovementFilter) =>
     unwrap(await repository.inPeriod(november, filter)).map((m) => m.id);
   expect(await ids(MovementFilter.none.withKind('income'))).toEqual(['rent-in', 'home-in']);
-  expect(await ids(MovementFilter.none.withGroup('Mi Casa'))).toEqual(['home-out', 'home-in']);
-  expect(await ids(MovementFilter.none.withKind('income').withGroup('Apto'))).toEqual(['rent-in']);
+  expect(await ids(MovementFilter.none.withTags(['casa']))).toEqual(['home-out', 'home-in']);
+  expect(await ids(MovementFilter.none.withKind('income').withTags(['apto']))).toEqual(['rent-in']);
+  expect(await ids(MovementFilter.none.withTags(['casa', 'apto']))).toEqual(['rent-in', 'home-out', 'home-in']);
+  expect(await ids(MovementFilter.none)).toContain('loose');
+});
+
+test('a movement with two of the chosen tags appears and adds up once', async () => {
+  const repository = repo(SqliteMovementRepository);
+  await seedTags('casa', 'comida', 'familia');
+  await repository.add(movement('both', 1_000, 'expense', on(2), 'casa', 'comida'));
+  await repository.add(movement('other', 300, 'expense', on(3), 'familia'));
+
+  const filter = MovementFilter.none.withTags(['casa', 'comida']);
+  const found = unwrap(await repository.inPeriod(november, filter));
+  expect(found.map((m) => m.id)).toEqual(['both']);
+  expect(unwrap(await repository.summary(november, filter)).expense.pesos).toBe(1_000);
+});
+
+test('reads each movement with its tags in the order they were marked', async () => {
+  const repository = repo(SqliteMovementRepository);
+  await seedTags('casa', 'comida', 'familia');
+  await repository.add(movement('three', 10, 'expense', on(2), 'familia', 'casa', 'comida'));
+  await repository.add(movement('none', 10, 'expense', on(3)));
+
+  const [none, three] = unwrap(await repository.inPeriod(november, MovementFilter.none));
+  expect(three.tags.map((tag) => tag.name)).toEqual(['familia', 'casa', 'comida']);
+  expect(none.tags).toEqual([]);
+});
+
+test('a movement whose tags cannot be saved is not saved either', async () => {
+  const repository = repo(SqliteMovementRepository);
+  const db = await appDatabase.ready();
+  await db.execAsync(
+    "CREATE TRIGGER refuse_link BEFORE INSERT ON movement_tag_link BEGIN SELECT RAISE(ABORT, 'no'); END",
+  );
+  await seedTags('casa');
+
+  expect((await repository.add(movement('m', 10, 'expense', on(2), 'casa'))).isOk).toBe(false);
+
+  expect(await db.getAllAsync('SELECT id FROM movement')).toEqual([]);
 });
 
 test('summarises a period and its filter', async () => {
   const repository = repo(SqliteMovementRepository);
+  await seedTags('casa', 'apto');
   await repository.add(movement('old', 10_000, 'income', on(15, 10)));
-  await repository.add(movement('income', 3_000, 'income', on(2), 'Mi Casa'));
-  await repository.add(movement('expense', 1_000, 'expense', on(3), 'Apto'));
+  await repository.add(movement('income', 3_000, 'income', on(2), 'casa'));
+  await repository.add(movement('expense', 1_000, 'expense', on(3), 'apto'));
 
   const all = unwrap(await repository.summary(november, MovementFilter.none));
   expect([all.income.pesos, all.expense.pesos, all.net.pesos]).toEqual([3_000, 1_000, 2_000]);
@@ -127,7 +179,7 @@ test('summarises a period and its filter', async () => {
   const incomes = unwrap(await repository.summary(november, MovementFilter.none.withKind('income')));
   expect([incomes.income.pesos, incomes.expense.pesos]).toEqual([3_000, 0]);
 
-  const apto = unwrap(await repository.summary(november, MovementFilter.none.withGroup('Apto')));
+  const apto = unwrap(await repository.summary(november, MovementFilter.none.withTags(['apto'])));
   expect([apto.income.pesos, apto.expense.pesos]).toEqual([0, 1_000]);
 });
 
@@ -154,17 +206,24 @@ test('a duplicate id comes back as a failed Result, not an exception', async () 
   expect(duplicate.isOk).toBe(false);
 });
 
-test('reads the groups once and serves them from the cache afterwards', async () => {
+test('reads the tags once and serves them from the cache afterwards', async () => {
   const db = await appDatabase.ready();
-  await db.runAsync("INSERT INTO movement_group VALUES ('home', 'Mi Casa', 'Residencia', 'home')");
-  await db.runAsync("INSERT INTO movement_group VALUES ('family', 'Familia', 'Casa Padres', 'family_restroom')");
-  await db.runAsync("INSERT INTO movement_group VALUES ('rental', 'Arriendo', 'Apto 302', 'apartment')");
+  await db.runAsync("INSERT INTO movement_tag (id, name, description, icon) VALUES ('home', 'Mi Casa', 'Residencia', 'home')");
+  await db.runAsync("INSERT INTO movement_tag (id, name, description, icon) VALUES ('family', 'Familia', 'Casa Padres', 'family_restroom')");
+  await db.runAsync("INSERT INTO movement_tag (id, name, description, icon) VALUES ('rental', 'Arriendo', 'Apto 302', 'apartment')");
 
-  const repository = repo(SqliteGroupRepository);
+  const repository = repo(SqliteTagRepository);
   const first = unwrap(await repository.all());
-  expect(first.map((group) => group.name)).toEqual(['Arriendo', 'Familia', 'Mi Casa']);
+  expect(first.map((tag) => tag.name)).toEqual([
+    'Arriendo',
+    'Familia',
+    'Mi Casa',
+    'Cuota',
+    'Préstamos',
+    'Tarjeta de Crédito',
+  ]);
 
-  await db.runAsync("INSERT INTO movement_group VALUES ('new', 'Nuevo', 'Otro', 'home')");
+  await db.runAsync("INSERT INTO movement_tag (id, name, description, icon) VALUES ('new', 'Nuevo', 'Otro', 'home')");
   expect(unwrap(await repository.all())).toBe(first);
 });
 

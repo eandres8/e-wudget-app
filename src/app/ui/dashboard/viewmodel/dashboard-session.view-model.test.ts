@@ -67,7 +67,7 @@ test('jumps to any allowed month and back to the current one', () => {
 });
 
 test('applies and clears filters', () => {
-  session.apply(MovementFilter.none.withKind('income').withGroup('Mi Casa'));
+  session.apply(MovementFilter.none.withKind('income').withTags(['home']));
   expect(session.filter().activeCount).toBe(2);
 
   session.clearFilters();

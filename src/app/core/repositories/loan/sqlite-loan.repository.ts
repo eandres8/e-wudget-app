@@ -82,12 +82,16 @@ export class SqliteLoanRepository extends LoanRepository {
   recordPayment(loan: Loan, movement: Movement, installmentNumber: number): Promise<Result<void>> {
     return this.storage.transaction([
       { sql: UPDATE, params: updateParams(loan) },
-      movementInsert(movement, { loanId: loan.id, installmentNumber }),
+      ...movementInsert(movement, { loanId: loan.id, installmentNumber }),
     ]);
   }
 
   remove(id: string): Promise<Result<void>> {
     return this.storage.transaction([
+      {
+        sql: 'DELETE FROM movement_tag_link WHERE movement_id IN (SELECT id FROM movement WHERE loan_id = ?)',
+        params: [id],
+      },
       { sql: 'DELETE FROM movement WHERE loan_id = ?', params: [id] },
       { sql: 'DELETE FROM loan WHERE id = ?', params: [id] },
     ]);

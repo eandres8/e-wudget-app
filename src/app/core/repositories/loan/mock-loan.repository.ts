@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 
-import { LOAN_GROUP, loanPaymentCategory } from '@src/app/core/constants/loan-payment.ts';
+import { loanPaymentCategory } from '@src/app/core/constants/loan-payment.ts';
+import { INSTALLMENT_TAG, LOAN_TAG } from '@src/app/core/constants/system-tags.ts';
 import { Loan, LoanPayment } from '@src/app/core/entities/loan.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement } from '@src/app/core/entities/movement.ts';
@@ -124,7 +125,7 @@ export class MockLoanRepository extends LoanRepository {
             concept: `Cuota #${number}`,
             amount: loan.installment,
             category: loanPaymentCategory,
-            group: LOAN_GROUP,
+            tags: [LOAN_TAG, INSTALLMENT_TAG],
             detail: bank,
           },
           `mv-${id}-${number}`,

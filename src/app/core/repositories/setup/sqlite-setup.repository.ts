@@ -31,10 +31,13 @@ export class SqliteSetupRepository extends SetupRepository {
         sql: 'INSERT OR REPLACE INTO app_setting (key, value) VALUES (?, ?)',
         params: [DATABASE_ALIAS_KEY, setup.alias.value],
       },
-      ...setup.groups.map((group) => ({
-        sql: 'INSERT INTO movement_group (id, name, description, icon) VALUES (?, ?, ?, ?)',
-        params: [group.id, group.name, group.description, group.icon],
-      })),
+      // The system's tags come from the migration, so only the user's are inserted.
+      ...setup.tags
+        .filter((tag) => !tag.isSystem)
+        .map((tag) => ({
+          sql: 'INSERT INTO movement_tag (id, name, description, icon, is_system) VALUES (?, ?, ?, ?, 0)',
+          params: [tag.id, tag.name, tag.description, tag.icon],
+        })),
       ...setup.services.map((service) => ({
         sql: 'INSERT INTO monthly_service (id, name, icon) VALUES (?, ?, ?)',
         params: [service.id, service.name, service.icon],

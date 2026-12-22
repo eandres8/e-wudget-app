@@ -8,8 +8,14 @@
       }
     </view>
   </view>
-  <view class="flex-row gap-2">
-    <icon-button icon="edit" [label]="'Editar ' + title()" (press)="edit.emit()" />
-    <icon-button icon="delete" [label]="'Eliminar ' + title()" (press)="remove.emit()" />
-  </view>
+  @if (locked()) {
+    <view class="rounded-sm bg-surface-variant px-1.5 py-0.5">
+      <text class="font-body text-[10px] text-secondary">Sistema</text>
+    </view>
+  } @else {
+    <view class="flex-row gap-2">
+      <icon-button icon="edit" [label]="'Editar ' + title()" (press)="edit.emit()" />
+      <icon-button icon="delete" [label]="'Eliminar ' + title()" (press)="remove.emit()" />
+    </view>
+  }
 </view>

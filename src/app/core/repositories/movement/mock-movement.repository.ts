@@ -4,6 +4,7 @@ import { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
+import { mockFamily, mockHome, mockRental } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
 import { Period } from '@src/app/core/entities/period.ts';
 import { moment, now } from '@src/app/core/utils/calendar.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
@@ -79,7 +80,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Pago Arriendo',
         pesos: 850_000,
         kind: 'expense',
-        group: 'Casa Familia',
+        tags: [mockFamily],
         detail: 'Servicios fijos',
         icon: 'arrow_outward',
         occurredAt: at(current, 1, 11, 30),
@@ -89,7 +90,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Abono Nómina Quincenal',
         pesos: 3_100_000,
         kind: 'income',
-        group: 'Cuenta Principal',
+        tags: [],
         detail: 'Ingreso laboral',
         icon: 'arrow_downward',
         occurredAt: at(current, 5, 8, 15),
@@ -99,7 +100,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Factura de Energía (Luz)',
         pesos: 142_500,
         kind: 'expense',
-        group: 'Mi Casa',
+        tags: [mockHome],
         detail: 'Enel Codensa',
         icon: 'bolt',
         occurredAt: at(current, 12, 10, 0),
@@ -109,7 +110,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Internet y Telefonía',
         pesos: 89_900,
         kind: 'expense',
-        group: 'Apto Arrendado',
+        tags: [mockRental],
         detail: 'Claro Hogar',
         icon: 'wifi',
         occurredAt: at(current, 18, 9, 20),
@@ -119,7 +120,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Cobro Canon Arriendo',
         pesos: 1_450_000,
         kind: 'income',
-        group: 'Apto Arrendado',
+        tags: [mockRental, mockFamily],
         detail: 'Ingreso arriendo',
         icon: 'key',
         occurredAt: at(current, 20, 14, 45),
@@ -129,7 +130,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Compra de Mercado',
         pesos: 320_000,
         kind: 'expense',
-        group: 'Casa Familia',
+        tags: [mockFamily],
         detail: 'Supermercado',
         icon: 'shopping_cart',
         occurredAt: at(previous, 3, 17, 10),
@@ -139,7 +140,7 @@ export class MockMovementRepository extends MovementRepository {
         concept: 'Abono Nómina Mensual',
         pesos: 2_800_000,
         kind: 'income',
-        group: 'Cuenta Principal',
+        tags: [],
         detail: 'Ingreso laboral',
         icon: 'arrow_downward',
         occurredAt: at(previous, 15, 8, 0),

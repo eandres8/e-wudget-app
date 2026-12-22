@@ -7,8 +7,10 @@
       <text class="font-display-semibold text-body-md text-on-surface" numberOfLines="1">
         {{ concept() }}
       </text>
-      <view class="flex-row items-center gap-1.5">
-        <!-- <chip [label]="group()" /> -->
+      <view class="flex-row flex-wrap items-center gap-1.5">
+        @for (tag of tags(); track tag) {
+          <chip [label]="tag" />
+        }
         <text class="font-body text-body-sm text-on-surface-variant">• {{ when() }}</text>
       </view>
     </view>

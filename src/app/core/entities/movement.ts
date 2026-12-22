@@ -6,7 +6,8 @@ import {
 } from '@src/app/core/utils/calendar.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import type { MovementCategory } from '@src/app/core/entities/movement-category.ts';
-import type { Group } from '@src/app/core/entities/group.ts';
+import { MAX_MOVEMENT_TAGS } from '@src/app/core/constants/system-tags.ts';
+import type { Tag } from '@src/app/core/entities/tag.ts';
 
 export type MovementKind = 'income' | 'expense';
 
@@ -16,7 +17,8 @@ export interface MovementRegistration {
   concept: string;
   amount: Money;
   category: MovementCategory;
-  group: Group;
+  /** 0 to 3 tags, in the order they were marked. */
+  tags: readonly Tag[];
   /** Who it was paid to, or what it was for. Falls back to the category. */
   detail?: string;
 }
@@ -26,8 +28,8 @@ export interface MovementProps {
   concept: string;
   amount: Money;
   kind: MovementKind;
-  /** The property the money belongs to: "Mi Casa", "Apto Arrendado". */
-  group: string;
+  /** 0 to 3 tags, in the order they were marked: "Comida", "Casa". */
+  tags: readonly Tag[];
   /** Who it was paid to, or what it was for: "Enel Codensa", "Ingreso laboral". */
   detail: string;
   occurredAt: Moment;
@@ -35,7 +37,7 @@ export interface MovementProps {
   icon: string;
 }
 
-/** Entity: one income or expense recorded against a group. */
+/** Entity: one income or expense recorded with up to three tags. */
 export class Movement {
   constructor(private readonly props: MovementProps) {
     if (!props.amount.isPositive) throw new Error('A movement amount must be positive');
@@ -49,12 +51,20 @@ export class Movement {
       throw new Error('The category does not belong to this kind of movement');
     }
 
+    const tags = registration.tags;
+    if (tags.length > MAX_MOVEMENT_TAGS) {
+      throw new Error(`A movement carries at most ${MAX_MOVEMENT_TAGS} tags`);
+    }
+    if (new Set(tags.map((tag) => tag.id)).size !== tags.length) {
+      throw new Error('A movement cannot repeat a tag');
+    }
+
     return new Movement({
       id,
       concept,
       amount: registration.amount,
       kind: registration.kind,
-      group: registration.group.name,
+      tags,
       detail: registration.detail?.trim() || registration.category.label,
       occurredAt: at,
       icon: registration.category.icon,
@@ -73,8 +83,8 @@ export class Movement {
   get kind(): MovementKind {
     return this.props.kind;
   }
-  get group(): string {
-    return this.props.group;
+  get tags(): readonly Tag[] {
+    return this.props.tags;
   }
   get detail(): string {
     return this.props.detail;

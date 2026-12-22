@@ -17,20 +17,26 @@
   </view>
 
   <view class="gap-2">
-    <text class="font-body-semibold text-label-md text-on-surface">Lugar o Inmueble</text>
+    <text class="font-body-semibold text-label-md text-on-surface">Etiquetas</text>
     <view class="flex-row flex-wrap gap-2">
       <view class="w-[48.5%]">
         <choice-chip
           fill
           shape="box"
-          label="Todos los lugares"
-          [selected]="group() === undefined"
-          (press)="groupChosen.emit(undefined)"
+          label="Todas las etiquetas"
+          [selected]="tagIds().length === 0"
+          (press)="tagsCleared.emit()"
         />
       </view>
-      @for (name of groups(); track name) {
+      @for (tag of tags(); track tag.id) {
         <view class="w-[48.5%]">
-          <choice-chip fill shape="box" [label]="name" [selected]="group() === name" (press)="groupChosen.emit(name)" />
+          <choice-chip
+            fill
+            shape="box"
+            [label]="tag.name"
+            [selected]="tagIds().includes(tag.id)"
+            (press)="tagToggled.emit(tag.id)"
+          />
         </view>
       }
     </view>

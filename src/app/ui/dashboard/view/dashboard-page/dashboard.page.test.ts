@@ -140,7 +140,7 @@ test('closing the sheet discards what was chosen', async () => {
   expect(screen.getByRole('button', { name: 'Todos' }).props.accessibilityState).toMatchObject({ selected: true });
 });
 
-test('combines a kind and a place, and clears them from the list', async () => {
+test('combines a kind and a tag, and clears them from the list', async () => {
   await renderDashboard();
 
   await press('Filtros');
@@ -227,12 +227,48 @@ test('keeps the month and the filter when the page is destroyed and created agai
   expect(screen.getByLabelText('Filtros activos')).toBeTruthy();
 });
 
-test('the new movement form offers neither the loan group nor its category', async () => {
+test('the new movement form offers neither the system tags nor the loan category', async () => {
   await renderDashboard();
 
   await press('Registrar');
   await waitFor(() => expect(screen.getByText('Nuevo Movimiento')).toBeTruthy());
 
-  expect(screen.queryByText('Préstamo')).toBeNull();
   expect(screen.queryByText('Préstamos')).toBeNull();
+  expect(screen.queryByText('Cuota')).toBeNull();
+  expect(screen.queryByText('Tarjeta de Crédito')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Mi Casa' })).toBeTruthy();
+});
+
+test('registers a movement without tags and reopens the form with none marked', async () => {
+  await renderDashboard();
+  const user = userEvent.setup();
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Nuevo Movimiento')).toBeTruthy());
+  await user.press(screen.getByRole('button', { name: 'Vivienda' }));
+  await user.type(screen.getByLabelText('Concepto'), 'Sin etiqueta');
+  await user.type(screen.getByLabelText('Monto'), '1000');
+  await user.press(screen.getByRole('button', { name: 'Guardar Movimiento' }));
+  await waitFor(() => expect(screen.getByText('Sin etiqueta')).toBeTruthy());
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Nuevo Movimiento')).toBeTruthy());
+  expect(screen.getByRole('button', { name: 'Mi Casa' }).props['accessibilityState']).toMatchObject({ selected: false });
+});
+
+test('filters by several tags at once and lists a movement with any of them', async () => {
+  await renderDashboard();
+
+  await press('Filtros');
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Mi Casa' })).toBeTruthy());
+  await press('Mi Casa');
+  await press('Familia');
+  await press('Aplicar filtros');
+
+  await waitFor(() => expect(screen.queryByText('Abono Nómina Quincenal')).toBeNull());
+  expect(screen.getByText('Pago Arriendo')).toBeTruthy();
+  expect(screen.getByText('Factura de Energía (Luz)')).toBeTruthy();
+  expect(screen.getByText('Cobro Canon Arriendo')).toBeTruthy();
+  expect(screen.queryByText('Internet y Telefonía')).toBeNull();
+  expect(screen.getByLabelText('Filtros activos')).toBeTruthy();
 });

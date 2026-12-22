@@ -27,15 +27,20 @@ Al abrir la base, el sistema SHALL aplicar solo las migraciones posteriores a la
 Una migración SHALL conservar los datos del usuario existentes en la base de la versión anterior, adaptándolos al esquema nuevo cuando este cambie su forma.
 
 #### Scenario: Movimientos y grupos tras renombrar lugares
-- **GIVEN** una base en la versión 3 con grupos (entonces "lugares") y movimientos guardados
+- **GIVEN** una base en la versión 3 con lugares y movimientos guardados
 - **WHEN** la app la actualiza a la última versión
-- **THEN** todos los movimientos y grupos siguen presentes con sus valores
-- **AND** cada movimiento sigue asociado a su grupo
+- **THEN** todos los movimientos siguen presentes con sus valores
+- **AND** cada lugar queda como una etiqueta del usuario con el mismo nombre
+- **AND** cada movimiento queda asociado a la etiqueta de su lugar
 
 #### Scenario: Perfil y configuración
 - **GIVEN** una base en una versión anterior con el perfil y la marca de configuración inicial guardados
 - **WHEN** la app la actualiza a la última versión
 - **THEN** el perfil y la marca siguen disponibles sin cambios
+
+#### Scenario: Etiquetas del sistema sembradas
+- **WHEN** la app abre una base nueva o actualizada desde una versión anterior a las etiquetas
+- **THEN** existen las etiquetas del sistema "Préstamos", "Tarjeta de Crédito" y "Cuota"
 
 ### Requirement: Migración atómica
 Cada migración SHALL aplicarse junto con el registro de su versión de forma atómica: si falla, la base SHALL quedar en la versión anterior sin cambios parciales.

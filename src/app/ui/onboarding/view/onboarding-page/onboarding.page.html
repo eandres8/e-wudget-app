@@ -11,11 +11,12 @@
   @if (vm.step() === 1) {
     <welcome-step [(userName)]="vm.userName" [(databaseAlias)]="vm.databaseAlias" />
   } @else if (vm.step() === 2) {
-    <groups-step
-      [groups]="vm.groups()"
-      [selectedIds]="vm.selectedGroupIds()"
-      (toggled)="vm.toggleGroup($event)"
-      (added)="vm.addGroup($event)"
+    <tags-step
+      [tags]="vm.tags()"
+      [systemTags]="vm.systemTags"
+      [selectedIds]="vm.selectedTagIds()"
+      (toggled)="vm.toggleTag($event)"
+      (added)="vm.addTag($event)"
     />
   } @else {
     <services-step

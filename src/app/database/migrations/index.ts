@@ -3,7 +3,7 @@ import type { Migration } from '@ng-native/expo/database';
 import { initialSchema } from '@src/app/database/migrations/001-initial-schema.ts';
 import { seedPlaces } from '@src/app/database/migrations/002-seed-places.ts';
 import { servicesAndSettings } from '@src/app/database/migrations/003-services-and-settings.ts';
-import { placesToGroups } from '@src/app/database/migrations/004-places-to-groups.ts';
+import { placesToTags } from '@src/app/database/migrations/004-places-to-tags.ts';
 import { loans } from '@src/app/database/migrations/005-loans.ts';
 import { loanOrigin } from '@src/app/database/migrations/006-loan-origin.ts';
 import { creditCards } from '@src/app/database/migrations/007-credit-cards.ts';
@@ -18,7 +18,7 @@ export const migrations: readonly Migration[] = [
   initialSchema,
   seedPlaces,
   servicesAndSettings,
-  placesToGroups,
+  placesToTags,
   loans,
   loanOrigin,
   creditCards,

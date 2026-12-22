@@ -40,34 +40,44 @@ const setup = (files: typeof DatabaseFileService | (new () => DatabaseFileServic
   };
 };
 
-const countGroups = async (storage: StorageService) => {
-  const row = await storage.first<{ n: number }>('SELECT COUNT(*) AS n FROM movement_group');
+const countTags = async (storage: StorageService) => {
+  const row = await storage.first<{ n: number }>('SELECT COUNT(*) AS n FROM movement_tag WHERE is_system = 0');
   return row.isOk ? row.data?.n : undefined;
 };
-const addGroup = (storage: StorageService) =>
-  storage.run("INSERT INTO movement_group (id, name, description, icon) VALUES ('a', 'Casa', '', 'home')");
+const addTag = (storage: StorageService) =>
+  storage.run("INSERT INTO movement_tag (id, name, description, icon) VALUES ('a', 'Casa', '', 'home')");
 
 test('a reset empties the data and bumps the generation', async () => {
   const { reset, storage, generation } = setup();
-  await addGroup(storage);
+  await addTag(storage);
 
   const result = await reset.reset();
 
   expect(result.isOk).toBe(true);
-  expect(await countGroups(storage)).toBe(0);
+  expect(await countTags(storage)).toBe(0);
   expect(generation.value()).toBe(1);
+});
+
+test('a reset leaves the three system tags in the new database', async () => {
+  const { reset, storage } = setup();
+  await addTag(storage);
+
+  await reset.reset();
+
+  const row = await storage.first<{ n: number }>('SELECT COUNT(*) AS n FROM movement_tag WHERE is_system = 1');
+  expect(row.isOk && row.data?.n).toBe(3);
 });
 
 test('when the file cannot be removed the result fails, the generation stays and the database still answers', async () => {
   const { reset, storage, generation } = setup(FailingFileService);
-  await addGroup(storage);
+  await addTag(storage);
 
   const result = await reset.reset();
 
   expect(result.isOk).toBe(false);
   expect(generation.value()).toBe(0);
   // The in-memory database is new on every open, so only the reopened handle answers; what matters here is that it does.
-  expect((await addGroup(storage)).isOk).toBe(true);
+  expect((await addTag(storage)).isOk).toBe(true);
 });
 
 test('a reset leaves no alias and no profile behind', async () => {

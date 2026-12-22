@@ -1,10 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 
-import { RESERVED_GROUP_MESSAGE, isReservedGroupName } from '@src/app/core/constants/loan-payment.ts';
-import { Group } from '@src/app/core/entities/group.ts';
+import { RESERVED_TAG_MESSAGE, isReservedTagName } from '@src/app/core/constants/system-tags.ts';
+import { Tag } from '@src/app/core/entities/tag.ts';
 import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
-import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
 import { ServiceRepository } from '@src/app/core/repositories/service/service.repository.ts';
+import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { uniqueId } from '@src/app/core/utils/unique-id.ts';
 
@@ -15,55 +15,57 @@ export interface CatalogDraft {
   icon: string;
 }
 
-/** The catalogs the user manages: groups and monthly services. Answers with a `Result`. */
+/** The catalogs the user manages: tags and monthly services. Answers with a `Result`. */
 @Injectable()
 export class CatalogService {
-  private readonly groupsRepository = inject(GroupRepository);
+  private readonly tagsRepository = inject(TagRepository);
   private readonly servicesRepository = inject(ServiceRepository);
 
-  groups(): Promise<Result<readonly Group[]>> {
-    return this.groupsRepository.all();
+  /** The user's tags and the system's, in the order the repository gives them. */
+  tags(): Promise<Result<readonly Tag[]>> {
+    return this.tagsRepository.all();
   }
 
   services(): Promise<Result<readonly MonthlyService[]>> {
     return this.servicesRepository.all();
   }
 
-  async saveGroup(draft: CatalogDraft): Promise<Result<Group>> {
-    const all = await this.groupsRepository.all();
+  async saveTag(draft: CatalogDraft): Promise<Result<Tag>> {
+    // Checked before the duplicate rule, so "prestamos" reads as reserved and not as a clash.
+    if (isReservedTagName(draft.name)) return Result.fail(new Error(RESERVED_TAG_MESSAGE));
+
+    const all = await this.tagsRepository.all();
     if (!all.isOk) return all;
     if (isNameTaken(all.data, draft)) {
-      return Result.fail(new Error('Ya existe un grupo con ese nombre'));
+      return Result.fail(new Error('Ya existe una etiqueta con ese nombre'));
     }
 
-    const current = draft.id ? all.data.find((group) => group.id === draft.id) : undefined;
-    if (draft.id && !current) return Result.fail(new Error('El grupo ya no existe'));
+    const current = draft.id ? all.data.find((tag) => tag.id === draft.id) : undefined;
+    if (draft.id && !current) return Result.fail(new Error('La etiqueta ya no existe'));
+    if (current?.isSystem) return Result.fail(new Error('Las etiquetas del sistema no se pueden editar'));
 
-    // A group already called that way (from before the name was reserved) may keep it.
-    if (isReservedGroupName(draft.name) && current?.name !== draft.name.trim()) {
-      return Result.fail(new Error(RESERVED_GROUP_MESSAGE));
-    }
-
-    const group = Group.create(
+    const tag = Tag.create(
       current?.id ?? uniqueId(draft.name, all.data),
       draft.name,
-      current?.description ?? 'Grupo personalizado',
+      current?.description ?? 'Etiqueta personalizada',
       draft.icon,
     );
-    if (!group.isOk) return group;
+    if (!tag.isOk) return tag;
 
     const saved = current
-      ? await this.groupsRepository.update(group.data)
-      : await this.groupsRepository.add(group.data);
-    return saved.isOk ? group : saved;
+      ? await this.tagsRepository.update(tag.data)
+      : await this.tagsRepository.add(tag.data);
+    return saved.isOk ? tag : saved;
   }
 
-  /** The last group cannot go: a movement always belongs to one. */
-  async removeGroup(id: string): Promise<Result<void>> {
-    const all = await this.groupsRepository.all();
+  /** Any tag of the user's can go, the last one included: a movement needs none. */
+  async removeTag(id: string): Promise<Result<void>> {
+    const all = await this.tagsRepository.all();
     if (!all.isOk) return all;
-    if (all.data.length <= 1) return Result.fail(new Error('Debes conservar al menos un grupo'));
-    return this.groupsRepository.remove(id);
+    if (all.data.find((tag) => tag.id === id)?.isSystem) {
+      return Result.fail(new Error('Las etiquetas del sistema no se pueden borrar'));
+    }
+    return this.tagsRepository.remove(id);
   }
 
   async saveService(draft: CatalogDraft): Promise<Result<MonthlyService>> {

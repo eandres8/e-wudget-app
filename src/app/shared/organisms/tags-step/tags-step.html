@@ -1,0 +1,34 @@
+<view class="gap-4">
+  <step-hero
+    icon="sell"
+    title="Etiquetas"
+    description="Marca las etiquetas con las que quieres clasificar tus movimientos. Son opcionales: puedes seguir sin ninguna."
+  />
+  <view class="gap-2.5">
+    @for (tag of tags(); track tag.id) {
+    <selectable-row
+      [icon]="tag.icon"
+      [title]="tag.name"
+      [subtitle]="tag.description"
+      [selected]="selectedIds().has(tag.id)"
+      (toggle)="toggled.emit(tag.id)"
+    />
+    }
+  </view>
+  <custom-entry-field
+    title="¿Otra etiqueta?"
+    placeholder="Ej. Ahorro, Mascotas..."
+    (added)="added.emit($event)"
+  />
+  @if (systemTags().length > 0) {
+  <view class="gap-2.5">
+    <text class="font-body-semibold text-label-md text-on-surface">Etiquetas del sistema</text>
+    <text class="text-body-sm text-on-surface-variant"
+      >No se pueden editar y se asignan solas a movimientos reservados, como el pago de una cuota.</text
+    >
+    @for (tag of systemTags(); track tag.id) {
+    <catalog-row locked [icon]="tag.icon" [title]="tag.name" [subtitle]="tag.description" />
+    }
+  </view>
+  }
+</view>

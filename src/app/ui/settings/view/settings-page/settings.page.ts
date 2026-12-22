@@ -13,7 +13,7 @@ import { CatalogList } from '@src/app/shared/organisms/catalog-list/catalog-list
 import { SettingsViewModel } from '@src/app/ui/settings/viewmodel/settings.view-model.ts';
 
 /**
- * SettingsPage - the settings screen: create, edit and delete the groups and the monthly services, and see what the local database holds.
+ * SettingsPage - the settings screen: create, edit and delete the tags and the monthly services, and see what the local database holds.
  */
 @Component({
   selector: 'settings-page',

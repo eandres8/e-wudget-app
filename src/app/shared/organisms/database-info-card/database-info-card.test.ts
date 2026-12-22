@@ -13,6 +13,13 @@ test('shows the file, its size and what it holds', async () => {
   expect(screen.getByText('Movimientos')).toBeTruthy();
 });
 
+test('counts the user\'s tags under "Etiquetas"', async () => {
+  await render(DatabaseInfoCard, { inputs: { info } });
+  expect(screen.getByText('Etiquetas')).toBeTruthy();
+  expect(screen.getByText('3')).toBeTruthy();
+  expect(screen.queryByText('Grupos')).toBeNull();
+});
+
 test('says whether it is protected', async () => {
   const { rerender } = await render(DatabaseInfoCard, { inputs: { info } });
   expect(screen.getByText('Sin contraseña')).toBeTruthy();

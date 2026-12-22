@@ -10,7 +10,7 @@ const row = (id: string, concept: string): MovementRow => ({
   concept,
   icon: "bolt",
   income: false,
-  group: "Mi Casa",
+  tags: ["Casa"],
   when: "08 Nov",
   amount: "-$1.000",
   detail: "Detalle",

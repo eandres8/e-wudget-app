@@ -1,10 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import { Component, booleanAttribute, input, output } from '@angular/core';
 import { Text, View } from '@ng-native/components';
 import { IconBadge } from '@src/app/shared/molecules/icon-badge/icon-badge.ts';
 import { IconButton } from '@src/app/shared/molecules/icon-button/icon-button.ts';
 
 /**
- * CatalogRow - one managed item (a group, a service) with its edit and delete actions.
+ * CatalogRow - one managed item (a tag, a service) with its edit and delete actions.
  *
  * @level Molecule
  * @composition IconBadge, IconButton
@@ -19,6 +19,8 @@ export class CatalogRow {
   readonly icon = input.required<string>();
   readonly title = input.required<string>();
   readonly subtitle = input('');
+  /** A system item: it is listed with a "Sistema" mark and offers neither edit nor delete. */
+  readonly locked = input(false, { transform: booleanAttribute });
   readonly edit = output<void>();
   readonly remove = output<void>();
 }

@@ -9,39 +9,55 @@ const inputs = {
     { value: 'expense', label: 'Egresos' },
   ],
   kind: 'all',
-  groups: ['Mi Casa', 'Apto 302'],
+  tags: [
+    { id: 'casa', name: 'Casa' },
+    { id: 'comida', name: 'Comida' },
+    { id: 'system-loan', name: 'Préstamos' },
+  ],
 };
 
-test('offers every kind and every place', async () => {
+const marked = (name: string) => (screen.getByRole('button', { name }).props['accessibilityState'] as { selected: boolean }).selected;
+
+test('offers every kind and every tag, and "Todas las etiquetas"', async () => {
   await render(MovementFilters, { inputs });
-  for (const label of ['Todos', 'Ingresos', 'Egresos', 'Todos los lugares', 'Mi Casa', 'Apto 302']) {
+  for (const label of ['Todos', 'Ingresos', 'Egresos', 'Todas las etiquetas', 'Casa', 'Comida', 'Préstamos']) {
     expect(screen.getByText(label)).toBeTruthy();
   }
 });
 
-test('marks the chosen kind and place', async () => {
-  await render(MovementFilters, { inputs: { ...inputs, kind: 'expense', group: 'Mi Casa' } });
+test('with no tag chosen "Todas las etiquetas" is the marked one', async () => {
+  await render(MovementFilters, { inputs });
 
-  expect(screen.getByRole('button', { name: 'Egresos' }).props.accessibilityState).toMatchObject({ selected: true });
-  expect(screen.getByRole('button', { name: 'Mi Casa' }).props.accessibilityState).toMatchObject({ selected: true });
-  expect(screen.getByRole('button', { name: 'Todos los lugares' }).props.accessibilityState).toMatchObject({
-    selected: false,
-  });
+  expect(marked('Todas las etiquetas')).toBe(true);
+  expect(marked('Casa')).toBe(false);
 });
 
-test('reports the kind and the place that were chosen', async () => {
+test('marks the chosen kind and several tags at once', async () => {
+  await render(MovementFilters, { inputs: { ...inputs, kind: 'expense', tagIds: ['casa', 'comida'] } });
+
+  expect(marked('Egresos')).toBe(true);
+  expect(marked('Casa')).toBe(true);
+  expect(marked('Comida')).toBe(true);
+  expect(marked('Préstamos')).toBe(false);
+  expect(marked('Todas las etiquetas')).toBe(false);
+});
+
+test('reports the kind chosen and each tag toggled', async () => {
   const kindChosen = vi.fn();
-  const groupChosen = vi.fn();
-  await render(MovementFilters, { inputs, on: { kindChosen, groupChosen } });
+  const tagToggled = vi.fn();
+  const tagsCleared = vi.fn();
+  await render(MovementFilters, { inputs, on: { kindChosen, tagToggled, tagsCleared } });
   const user = userEvent.setup();
 
   await user.press(screen.getByRole('button', { name: 'Ingresos' }));
-  await user.press(screen.getByRole('button', { name: 'Apto 302' }));
-  await user.press(screen.getByRole('button', { name: 'Todos los lugares' }));
+  await user.press(screen.getByRole('button', { name: 'Casa' }));
+  await user.press(screen.getByRole('button', { name: 'Comida' }));
+  await user.press(screen.getByRole('button', { name: 'Todas las etiquetas' }));
 
   expect(kindChosen).toHaveBeenCalledWith('income');
-  expect(groupChosen).toHaveBeenNthCalledWith(1, 'Apto 302');
-  expect(groupChosen).toHaveBeenNthCalledWith(2, undefined);
+  expect(tagToggled).toHaveBeenNthCalledWith(1, 'casa');
+  expect(tagToggled).toHaveBeenNthCalledWith(2, 'comida');
+  expect(tagsCleared).toHaveBeenCalledOnce();
 });
 
 test('clears or applies', async () => {

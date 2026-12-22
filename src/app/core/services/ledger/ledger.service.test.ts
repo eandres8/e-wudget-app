@@ -1,16 +1,17 @@
 import { Injector, runInInjectionContext } from '@angular/core';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
-import { Group } from '@src/app/core/entities/group.ts';
+import { Tag } from '@src/app/core/entities/tag.ts';
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
-import { MockGroupRepository } from '@src/app/core/repositories/group/mock-group.repository.ts';
+import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
-import { GroupRepository } from '@src/app/core/repositories/group/group.repository.ts';
+import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
 
-const group = new Group('home', 'Mi Casa', 'Residencia', 'home');
+const tag = (id: string) => new Tag(id, id, '', 'home');
+const tags = ['a', 'b', 'c', 'd'].map(tag);
 const [salary] = categoriesOf('income');
 const [housing] = categoriesOf('expense');
 
@@ -26,7 +27,7 @@ beforeEach(() => {
   const injector = Injector.create({
     providers: [
       { provide: MovementRepository, useValue: repository },
-      { provide: GroupRepository, useClass: MockGroupRepository },
+      { provide: TagRepository, useClass: MockTagRepository },
     ],
   });
   ledger = runInInjectionContext(injector, () => new LedgerService());
@@ -40,7 +41,7 @@ test('registers an expense as the newest movement and updates the summary', asyn
     concept: ' Arriendo octubre ',
     amount: '1.200.000',
     category: housing,
-    group,
+    tags: [tags[0]],
   });
   expect(result.isOk).toBe(true);
 
@@ -49,7 +50,7 @@ test('registers an expense as the newest movement and updates the summary', asyn
   const [latest] = movements.data;
   expect(latest.concept).toBe('Arriendo octubre');
   expect(latest.signedAmount.format({ signed: true })).toBe('-$1.200.000');
-  expect(latest.group).toBe('Mi Casa');
+  expect(latest.tags.map((t) => t.id)).toEqual(['a']);
 
   const summary = await ledger.summaryOf(november, MovementFilter.none);
   if (!summary.isOk) throw summary.error;
@@ -63,7 +64,7 @@ test('registers an income', async () => {
     concept: 'Nómina',
     amount: '500000',
     category: salary,
-    group,
+    tags: [],
   });
 
   const summary = await ledger.summaryOf(november, MovementFilter.none);
@@ -100,7 +101,7 @@ test('knows the period of the first movement', async () => {
 });
 
 test('fails, without throwing, a registration with missing data', async () => {
-  const valid = { kind: 'expense', concept: 'Luz', amount: '1000', category: housing, group } as const;
+  const valid = { kind: 'expense', concept: 'Luz', amount: '1000', category: housing, tags: [] } as const;
   const messageOf = async (command: Parameters<LedgerService['registerMovement']>[0]) => {
     const result = await ledger.registerMovement(command);
     return result.isOk ? undefined : result.error.message;
@@ -108,14 +109,33 @@ test('fails, without throwing, a registration with missing data', async () => {
 
   expect(await messageOf({ ...valid, amount: '' })).toContain('monto');
   expect(await messageOf({ ...valid, category: undefined })).toContain('categoría');
-  expect(await messageOf({ ...valid, group: undefined })).toContain('grupo');
+  expect(await messageOf({ ...valid, tags: tags.slice(0, 4) })).toContain('3 etiquetas');
   expect(await messageOf({ ...valid, concept: '  ' })).toContain('concept');
   expect(await messageOf({ ...valid, category: salary })).toContain('category');
   expect(await messageOf({ ...valid, amount: '0' })).toBeDefined();
 });
 
-test('lists the groups', async () => {
-  const groups = await ledger.groups();
-  if (!groups.isOk) throw groups.error;
-  expect(groups.data.map((p) => p.name)).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
+test('registers a movement with no tags, three tags and refuses four', async () => {
+  const register = (chosen: readonly Tag[]) =>
+    ledger.registerMovement({ kind: 'expense', concept: 'Luz', amount: '1000', category: housing, tags: chosen });
+
+  expect((await register([])).isOk).toBe(true);
+  const three = await register(tags.slice(0, 3));
+  expect(three.isOk && three.data.tags.map((t) => t.id)).toEqual(['a', 'b', 'c']);
+  expect((await register(tags)).isOk).toBe(false);
+});
+
+test('lists every tag, the system\'s among them, and offers them all to filter by', async () => {
+  const all = await ledger.tags();
+  const filterable = await ledger.filterableTags();
+  if (!all.isOk || !filterable.isOk) throw new Error('tags unavailable');
+  expect(all.data.map((t) => t.name)).toEqual([
+    'Mi Casa',
+    'Familia',
+    'Arriendo',
+    'Préstamos',
+    'Tarjeta de Crédito',
+    'Cuota',
+  ]);
+  expect(filterable.data).toEqual(all.data);
 });

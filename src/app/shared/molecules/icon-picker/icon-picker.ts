@@ -7,7 +7,7 @@ import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
  *
  * @level Molecule
  * @composition Icon
- * @example <icon-picker [icons]="groupIcons" [(selected)]="icon" />
+ * @example <icon-picker [icons]="tagIcons" [(selected)]="icon" />
  */
 @Component({
   selector: 'icon-picker',

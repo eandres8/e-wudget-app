@@ -1,24 +1,24 @@
 import { Injectable, computed, inject, signal, type WritableSignal } from '@angular/core';
-import { RESERVED_GROUP_MESSAGE, isReservedGroupName } from '@src/app/core/constants/loan-payment.ts';
+import { RESERVED_TAG_MESSAGE, isReservedTagName, systemTags } from '@src/app/core/constants/system-tags.ts';
 import {
-  customGroup,
   customService,
-  groupPresets,
+  customTag,
   servicePresets,
+  tagPresets,
   unselectedServiceIds,
 } from '@src/app/core/constants/setup-presets.ts';
 import { DatabaseAlias } from '@src/app/core/entities/database-alias.ts';
 import { InitialSetup } from '@src/app/core/entities/initial-setup.ts';
 import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
-import type { Group } from '@src/app/core/entities/group.ts';
+import type { Tag } from '@src/app/core/entities/tag.ts';
 import { UserProfile } from '@src/app/core/entities/user-profile.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
 import { uniqueId } from '@src/app/core/utils/unique-id.ts';
 
 export const SETUP_STEPS = 3;
 
-const PRIMARY_LABELS = ['Continuar a Grupos', 'Continuar a Servicios', 'Comenzar a Usar E-Wudget'];
-const BACK_LABELS = ['', 'Volver a Bienvenida', 'Volver a Grupos'];
+const PRIMARY_LABELS = ['Continuar a Etiquetas', 'Continuar a Servicios', 'Comenzar a Usar E-Wudget'];
+const BACK_LABELS = ['', 'Volver a Bienvenida', 'Volver a Etiquetas'];
 
 /** The state and actions of the initial setup. The view only binds to it. */
 @Injectable()
@@ -28,9 +28,11 @@ export class OnboardingViewModel {
   readonly step = signal(1);
   readonly userName = signal('');
   readonly databaseAlias = signal('');
-  readonly groups = signal<readonly Group[]>(groupPresets);
+  readonly tags = signal<readonly Tag[]>(tagPresets);
+  /** The system's tags: shown on the tags step for information, never chosen. */
+  readonly systemTags = systemTags;
   readonly services = signal<readonly MonthlyService[]>(servicePresets);
-  readonly selectedGroupIds = signal<ReadonlySet<string>>(new Set(groupPresets.map((p) => p.id)));
+  readonly selectedTagIds = signal<ReadonlySet<string>>(new Set(tagPresets.map((p) => p.id)));
   readonly selectedServiceIds = signal<ReadonlySet<string>>(
     new Set(servicePresets.map((s) => s.id).filter((id) => !unselectedServiceIds.includes(id))),
   );
@@ -44,21 +46,21 @@ export class OnboardingViewModel {
   /** Runs after the setup is stored. Set by the page. */
   onCompleted: () => void = () => undefined;
 
-  toggleGroup(id: string): void {
-    this.selectedGroupIds.update((ids) => toggled(ids, id));
+  toggleTag(id: string): void {
+    this.selectedTagIds.update((ids) => toggled(ids, id));
   }
 
   toggleService(id: string): void {
     this.selectedServiceIds.update((ids) => toggled(ids, id));
   }
 
-  addGroup(name: string): void {
-    if (isReservedGroupName(name)) {
-      this.error.set(RESERVED_GROUP_MESSAGE);
+  addTag(name: string): void {
+    if (isReservedTagName(name)) {
+      this.error.set(RESERVED_TAG_MESSAGE);
       return;
     }
     this.error.set('');
-    this.addTo(this.groups, this.selectedGroupIds, name, customGroup);
+    this.addTo(this.tags, this.selectedTagIds, name, customTag);
   }
 
   addService(name: string): void {
@@ -76,7 +78,8 @@ export class OnboardingViewModel {
       await this.finish();
       return;
     }
-    const problem = this.step() === 1 ? this.welcomeProblem() : this.groupsProblem();
+    // The tags step has nothing to validate: none is a valid choice.
+    const problem = this.step() === 1 ? this.welcomeProblem() : '';
     this.error.set(problem);
     if (!problem) this.step.update((step) => step + 1);
   }
@@ -86,10 +89,6 @@ export class OnboardingViewModel {
     if (!profile.isOk) return profile.error.message;
     const alias = DatabaseAlias.create(this.databaseAlias());
     return alias.isOk ? '' : alias.error.message;
-  }
-
-  private groupsProblem(): string {
-    return this.selectedGroupIds().size === 0 ? 'Elige al menos un grupo' : '';
   }
 
   private async finish(): Promise<void> {
@@ -102,7 +101,7 @@ export class OnboardingViewModel {
     const setup = InitialSetup.create(
       profile.data,
       alias.data,
-      this.groups().filter((group) => this.selectedGroupIds().has(group.id)),
+      this.tags().filter((tag) => this.selectedTagIds().has(tag.id)),
       this.services().filter((service) => this.selectedServiceIds().has(service.id)),
     );
     if (!setup.isOk) {

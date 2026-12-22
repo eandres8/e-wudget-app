@@ -16,3 +16,14 @@ test('reports a press', async () => {
 
   expect(press).toHaveBeenCalledOnce();
 });
+
+test('a disabled chip reports no press and says so', async () => {
+  const press = vi.fn();
+  await render(ChoiceChip, { inputs: { label: 'Casa', disabled: true }, on: { press } });
+
+  const chip = screen.getByRole('button', { name: 'Casa' });
+  await userEvent.setup().press(chip);
+
+  expect(press).not.toHaveBeenCalled();
+  expect(chip.props.accessibilityState).toMatchObject({ disabled: true });
+});

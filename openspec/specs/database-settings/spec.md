@@ -5,23 +5,23 @@ Permite al usuario consultar en Ajustes qué guarda la base de datos local de la
 ## Requirements
 
 ### Requirement: Pestaña de base de datos en Ajustes
-La pantalla de Ajustes SHALL ofrecer una tercera sección llamada "Datos", junto a "Grupos" y "Servicios". Al seleccionarla, SHALL mostrar la información de la base de datos y el panel de contraseña, y SHALL ocultar el formulario y la lista de catálogo.
+La pantalla de Ajustes SHALL ofrecer una tercera sección llamada "Datos", junto a "Etiquetas" y "Servicios". Al seleccionarla, SHALL mostrar la información de la base de datos y el panel de contraseña, y SHALL ocultar el formulario y la lista de catálogo.
 
 #### Scenario: Abrir la sección
 - **WHEN** el usuario pulsa "Datos" en el selector de Ajustes
 - **THEN** se muestran la tarjeta de información y el panel de contraseña
-- **AND** no se muestran el formulario ni la lista de grupos o servicios
+- **AND** no se muestran el formulario ni la lista de etiquetas o servicios
 
 #### Scenario: Volver al catálogo
-- **WHEN** el usuario está en "Datos" y pulsa "Grupos"
-- **THEN** se muestran de nuevo el formulario y la lista de grupos
+- **WHEN** el usuario está en "Datos" y pulsa "Etiquetas"
+- **THEN** se muestran de nuevo el formulario y la lista de etiquetas
 
 ### Requirement: Información de la base de datos
-La sección SHALL mostrar datos reales de la base de datos local: el nombre de la base (el alias elegido en la configuración inicial más `.db`, o `ewudget.db` si no hay alias), su tamaño legible (KB o MB), la cantidad de grupos, de servicios y de movimientos, y la versión del esquema. Los datos SHALL leerse al abrir la sección.
+La sección SHALL mostrar datos reales de la base de datos local: el nombre de la base (el alias elegido en la configuración inicial más `.db`, o `ewudget.db` si no hay alias), su tamaño legible (KB o MB), la cantidad de etiquetas del usuario, de servicios y de movimientos, y la versión del esquema. Las etiquetas del sistema SHALL NOT contarse. Los datos SHALL leerse al abrir la sección.
 
 #### Scenario: Datos existentes
-- **WHEN** hay 3 grupos, 5 servicios y 24 movimientos guardados y el usuario abre la sección
-- **THEN** la tarjeta muestra 3 grupos, 5 servicios y 24 movimientos
+- **WHEN** hay 3 etiquetas del usuario, 5 servicios y 24 movimientos guardados y el usuario abre la sección
+- **THEN** la tarjeta muestra 3 etiquetas, 5 servicios y 24 movimientos
 - **AND** muestra un tamaño mayor que cero
 
 #### Scenario: Nombre elegido
@@ -33,8 +33,8 @@ La sección SHALL mostrar datos reales de la base de datos local: el nombre de l
 - **THEN** la tarjeta muestra "ewudget.db" como nombre de la base
 
 #### Scenario: Cambios hechos en otras secciones
-- **WHEN** el usuario crea un grupo en "Grupos" y luego abre "Datos"
-- **THEN** el contador de grupos incluye el nuevo grupo
+- **WHEN** el usuario crea una etiqueta en "Etiquetas" y luego abre "Datos"
+- **THEN** el contador de etiquetas incluye la nueva etiqueta
 
 #### Scenario: Lectura fallida
 - **WHEN** no se puede leer la información de la base de datos
@@ -71,11 +71,11 @@ El indicador de la tarjeta SHALL reflejar el estado de la contraseña simulada c
 - **THEN** el indicador cambia de "Sin contraseña" a "Protegida"
 
 ### Requirement: Eliminación de la base de datos
-La sección SHALL ofrecer, en una tarjeta de peligro, "Eliminar archivo SQLite". Confirmar la acción con la confirmación escrita SHALL borrar la base local del dispositivo y crear una base nueva con el esquema vigente, sin grupos, servicios ni movimientos. Mientras se borra, el botón SHALL mostrar que la acción está en curso y no SHALL aceptar otra pulsación. Al terminar bien, la app SHALL mostrar la configuración inicial.
+La sección SHALL ofrecer, en una tarjeta de peligro, "Eliminar archivo SQLite". Confirmar la acción con la confirmación escrita SHALL borrar la base local del dispositivo y crear una base nueva con el esquema vigente, sin etiquetas propias, servicios ni movimientos. Mientras se borra, el botón SHALL mostrar que la acción está en curso y no SHALL aceptar otra pulsación. Al terminar bien, la app SHALL mostrar la configuración inicial.
 
 #### Scenario: Confirmar la eliminación
 - **WHEN** el usuario pulsa "Eliminar archivo SQLite", escribe el nombre de la base (por ejemplo "Mi-Casa.db") y confirma
-- **THEN** se borran todos los grupos, servicios y movimientos
+- **THEN** se borran todas las etiquetas propias, servicios y movimientos
 - **AND** la versión del esquema de la base nueva es la vigente
 - **AND** se muestra el paso 1 de la configuración inicial
 
@@ -88,7 +88,7 @@ La sección SHALL ofrecer, en una tarjeta de peligro, "Eliminar archivo SQLite".
 - **THEN** la base se borra una sola vez
 
 ### Requirement: Confirmación escrita del borrado
-"Eliminar archivo SQLite" SHALL abrir un modal que explica que se borrarán todos los grupos, servicios, movimientos y préstamos, y que pide escribir el nombre de la base (el alias más `.db`, por ejemplo `Mi-Casa.db`; `ewudget.db` si no hay alias). El botón de eliminar SHALL estar desactivado hasta que el texto coincida exactamente, sin contar espacios al inicio o al final y distinguiendo mayúsculas. Cerrar el modal SHALL borrar el texto escrito.
+"Eliminar archivo SQLite" SHALL abrir un modal que explica que se borrarán todas las etiquetas, servicios, movimientos y préstamos, y que pide escribir el nombre de la base (el alias más `.db`, por ejemplo `Mi-Casa.db`; `ewudget.db` si no hay alias). El botón de eliminar SHALL estar desactivado hasta que el texto coincida exactamente, sin contar espacios al inicio o al final y distinguiendo mayúsculas. Cerrar el modal SHALL borrar el texto escrito.
 
 #### Scenario: Aviso sobre préstamos
 - **WHEN** el usuario abre el modal de borrado

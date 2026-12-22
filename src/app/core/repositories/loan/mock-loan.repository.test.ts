@@ -25,7 +25,7 @@ beforeEach(() => {
 
 /** The loan payments recorded over the last year. */
 const recorded = async () => {
-  const filter = MovementFilter.none.withGroup('Préstamo');
+  const filter = MovementFilter.none.withTags(['system-loan']);
   const months = await Promise.all(
     Array.from({ length: 12 }, (_, back) => movements.inPeriod(Period.of(addMonths(now(), -back)), filter)),
   );
@@ -38,7 +38,7 @@ test('starts with one loan per payment state', async () => {
   expect(all.isOk && all.data.map((loan) => loan.statusOn(now()))).toEqual(['current', 'pending', 'overdue']);
 });
 
-test('the demo payments are movements of the loan group', async () => {
+test('the demo payments are movements tagged with the loan tag', async () => {
   expect(await recorded()).toHaveLength(9);
 });
 

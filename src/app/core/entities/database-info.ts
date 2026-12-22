@@ -3,7 +3,7 @@ export class DatabaseInfo {
   constructor(
     readonly fileName: string,
     readonly sizeBytes: number,
-    readonly groups: number,
+    readonly tags: number,
     readonly services: number,
     readonly movements: number,
     readonly schemaVersion: number,

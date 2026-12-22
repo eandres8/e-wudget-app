@@ -45,7 +45,7 @@ export class DashboardViewModel {
       concept: movement.concept,
       icon: movement.icon,
       income: movement.isIncome,
-      group: movement.group,
+      tags: movement.tags.map((tag) => tag.name),
       when: movement.describeWhen(current),
       amount: movement.signedAmount.format({ signed: true }),
       detail: movement.detail,

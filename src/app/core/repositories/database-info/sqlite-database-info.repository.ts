@@ -9,7 +9,7 @@ import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 interface Summary {
   size_bytes: number;
-  groups: number;
+  tags: number;
   services: number;
   movements: number;
   schema_version: number;
@@ -25,7 +25,7 @@ export class SqliteDatabaseInfoRepository extends DatabaseInfoRepository {
     const row = await this.storage.first<Summary>(
       `SELECT
         (SELECT page_count FROM pragma_page_count) * (SELECT page_size FROM pragma_page_size) AS size_bytes,
-        (SELECT COUNT(*) FROM movement_group) AS groups,
+        (SELECT COUNT(*) FROM movement_tag WHERE is_system = 0) AS tags,
         (SELECT COUNT(*) FROM monthly_service) AS services,
         (SELECT COUNT(*) FROM movement) AS movements,
         (SELECT user_version FROM pragma_user_version) AS schema_version,
@@ -35,8 +35,8 @@ export class SqliteDatabaseInfoRepository extends DatabaseInfoRepository {
     if (!row.isOk) return row;
     if (!row.data) return Result.fail(new Error('No se pudo leer la base de datos'));
 
-    const { size_bytes, groups, services, movements, schema_version, alias } = row.data;
+    const { size_bytes, tags, services, movements, schema_version, alias } = row.data;
     const fileName = alias ? `${alias}.db` : DatabaseAlias.default.fileName;
-    return Result.ok(new DatabaseInfo(fileName, size_bytes, groups, services, movements, schema_version));
+    return Result.ok(new DatabaseInfo(fileName, size_bytes, tags, services, movements, schema_version));
   }
 }

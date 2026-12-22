@@ -14,9 +14,9 @@ La app SHALL guardar cada préstamo en la base de datos local con banco, label, 
 - **THEN** el préstamo aparece con los mismos datos
 
 #### Scenario: Instalación existente
-- **GIVEN** una instalación anterior con movimientos y grupos
+- **GIVEN** una instalación anterior con movimientos y etiquetas
 - **WHEN** se actualiza la app
-- **THEN** los movimientos y grupos se conservan sin cambios
+- **THEN** los movimientos y etiquetas se conservan sin cambios
 - **AND** no hay ningún préstamo registrado
 
 #### Scenario: Préstamo anterior sin datos del crédito
@@ -69,7 +69,7 @@ Confirmar un pago SHALL registrar un gasto con fecha actual por el valor de la c
 
 #### Scenario: Pago registrado
 - **WHEN** el usuario paga la cuota #13 de $620.000 de "Bancolombia" con saldo posterior $13.700.000
-- **THEN** los movimientos incluyen un gasto "Cuota #13" de $620.000, grupo "Préstamo" y detalle "Bancolombia"
+- **THEN** los movimientos incluyen un gasto "Cuota #13" de $620.000, con las etiquetas "Préstamos" y "Cuota" y detalle "Bancolombia"
 - **AND** el préstamo queda con saldo $13.700.000 y próxima cuota #14
 
 #### Scenario: Fallo al guardar
@@ -84,25 +84,25 @@ Confirmar un pago SHALL registrar un gasto con fecha actual por el valor de la c
 - **WHEN** un pago deja el saldo en $0
 - **THEN** el préstamo no tiene cuota pendiente y su estado es "Al día"
 
-### Requirement: Grupo reservado para préstamos
-"Préstamo" SHALL ser un grupo reservado del sistema. No SHALL aparecer en el formulario manual de movimientos ni en la gestión de grupos, y el usuario SHALL NOT crear ni renombrar un grupo a ese nombre, sin distinguir mayúsculas ni tildes.
+### Requirement: Etiquetas reservadas para préstamos
+"Préstamos" y "Cuota" SHALL ser etiquetas del sistema que el pago de una cuota asigna sola. No SHALL aparecer en el formulario manual de movimientos y el usuario SHALL NOT crear ni renombrar una etiqueta a esos nombres, sin distinguir mayúsculas ni tildes.
 
 #### Scenario: Formulario manual
 - **WHEN** el usuario abre "Nuevo Movimiento"
-- **THEN** "Préstamo" no está entre los grupos ni entre las categorías
+- **THEN** "Préstamos" y "Cuota" no están entre las etiquetas ni entre las categorías
 
 #### Scenario: Nombre reservado en Ajustes
-- **WHEN** el usuario intenta guardar un grupo llamado "prestamo"
-- **THEN** ve un mensaje de que el nombre está reservado y el grupo no se guarda
+- **WHEN** el usuario intenta guardar una etiqueta llamada "prestamos"
+- **THEN** ve un mensaje de que el nombre está reservado y la etiqueta no se guarda
 
 #### Scenario: Nombre reservado en la configuración inicial
-- **WHEN** el usuario agrega "Préstamo" como grupo propio
-- **THEN** el grupo no se agrega
+- **WHEN** el usuario agrega "Préstamos" como etiqueta propia
+- **THEN** la etiqueta no se agrega
 
 #### Scenario: Grupo homónimo anterior
-- **GIVEN** un usuario que ya tenía un grupo propio llamado "Préstamo"
-- **WHEN** lo renombra
-- **THEN** los pagos de préstamos conservan el grupo "Préstamo"
+- **GIVEN** un usuario con una etiqueta propia cualquiera
+- **WHEN** la renombra o la borra
+- **THEN** los pagos de préstamos conservan las etiquetas "Préstamos" y "Cuota"
 
 ### Requirement: Cierre de un préstamo
 Cerrar un préstamo SHALL marcarlo como cerrado con la fecha del cierre y conservar el préstamo y sus pagos. SHALL permitirse aunque quede saldo. Un préstamo cerrado SHALL NOT admitir pagos ni cambios, y SHALL NOT sumar en los totales.

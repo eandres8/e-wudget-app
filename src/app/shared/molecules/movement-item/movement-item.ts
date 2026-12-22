@@ -4,7 +4,7 @@ import { Chip } from '@src/app/shared/atoms/chip/chip.ts';
 import { IconBadge } from '@src/app/shared/molecules/icon-badge/icon-badge.ts';
 
 /**
- * MovementItem - one row of a movements list: what, where, when, and how much.
+ * MovementItem - one row of a movements list: what, its tags, when, and how much.
  *
  * @level Molecule
  * @composition IconBadge, Chip
@@ -18,7 +18,8 @@ export class MovementItem {
   readonly concept = input.required<string>();
   readonly icon = input.required<string>();
   readonly income = input(false);
-  readonly group = input.required<string>();
+  /** The names of the tags the movement carries; there may be none. */
+  readonly tags = input<readonly string[]>([]);
   readonly when = input.required<string>();
   readonly amount = input.required<string>();
   readonly detail = input.required<string>();

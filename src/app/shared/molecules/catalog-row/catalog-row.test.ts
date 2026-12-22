@@ -18,3 +18,12 @@ test('shows the item and emits edit and remove', async () => {
   expect(edit).toHaveBeenCalledOnce();
   expect(remove).toHaveBeenCalledOnce();
 });
+
+test('a locked item shows the system mark and offers neither edit nor remove', async () => {
+  await render(CatalogRow, { inputs: { icon: 'account_balance', title: 'Préstamos', locked: true } });
+
+  expect(screen.getByText('Préstamos')).toBeTruthy();
+  expect(screen.getByText('Sistema')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Editar Préstamos' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Eliminar Préstamos' })).toBeNull();
+});

@@ -14,7 +14,7 @@ const router = () => provideNativeRouter(routes, withComponentInputBinding());
 const welcome = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.type(screen.getByLabelText('¿Cómo te llamas?'), 'Ana');
   await user.type(screen.getByLabelText('Nombre de la base de datos'), 'Mi Casa');
-  await user.press(screen.getByRole('button', { name: 'Continuar a Grupos' }));
+  await user.press(screen.getByRole('button', { name: 'Continuar a Etiquetas' }));
 };
 
 const renderOnboarding = (providers: unknown[] = []) =>
@@ -32,52 +32,63 @@ test('will not leave the welcome with a bad name or alias', async () => {
   await renderOnboarding();
   const user = userEvent.setup();
 
-  await user.press(screen.getByRole('button', { name: 'Continuar a Grupos' }));
+  await user.press(screen.getByRole('button', { name: 'Continuar a Etiquetas' }));
   expect(screen.getByText('Escribe tu nombre o alias')).toBeTruthy();
 
   await user.type(screen.getByLabelText('¿Cómo te llamas?'), 'Ana');
   await user.type(screen.getByLabelText('Nombre de la base de datos'), 'Cuentas año');
-  await user.press(screen.getByRole('button', { name: 'Continuar a Grupos' }));
+  await user.press(screen.getByRole('button', { name: 'Continuar a Etiquetas' }));
   expect(screen.getByText('Solo se permiten letras sin tilde ni ñ, números y espacios')).toBeTruthy();
   expect(screen.getByText('Paso 1 de 3')).toBeTruthy();
 });
 
-test('shows the groups with the presets selected after the welcome', async () => {
+test('shows the tags with the presets selected after the welcome', async () => {
   await renderOnboarding();
   await welcome(userEvent.setup());
 
   expect(screen.getByText('Paso 2 de 3')).toBeTruthy();
-  expect(screen.getByText('¿Qué grupos administras?')).toBeTruthy();
-  expect(screen.getByRole('checkbox', { name: 'Mi Casa' }).props['accessibilityState']).toMatchObject({
-    checked: true,
-  });
+  expect(screen.getByText('Etiquetas')).toBeTruthy();
+  for (const name of ['Familia', 'Comida', 'Casa']) {
+    expect(screen.getByRole('checkbox', { name }).props['accessibilityState']).toMatchObject({ checked: true });
+  }
 });
 
-test('adds a custom group, selected', async () => {
+test('shows the system tags as information, with no checkbox and no action', async () => {
+  await renderOnboarding();
+  await welcome(userEvent.setup());
+
+  expect(screen.getByText('Etiquetas del sistema')).toBeTruthy();
+  for (const name of ['Préstamos', 'Tarjeta de Crédito', 'Cuota']) {
+    expect(screen.getByText(name)).toBeTruthy();
+    expect(screen.queryByRole('checkbox', { name })).toBeNull();
+    expect(screen.queryByRole('button', { name: `Editar ${name}` })).toBeNull();
+  }
+});
+
+test('adds a custom tag, selected', async () => {
   await renderOnboarding();
   const user = userEvent.setup();
   await welcome(user);
 
-  await user.type(screen.getByLabelText('¿Otro grupo?'), 'Finca');
+  await user.type(screen.getByLabelText('¿Otra etiqueta?'), 'Ahorro');
   await user.press(screen.getByRole('button', { name: 'Agregar' }));
 
-  expect(screen.getByRole('checkbox', { name: 'Finca' }).props['accessibilityState']).toMatchObject({
+  expect(screen.getByRole('checkbox', { name: 'Ahorro' }).props['accessibilityState']).toMatchObject({
     checked: true,
   });
 });
 
-test('will not continue without a group', async () => {
+test('continues with every tag unmarked', async () => {
   await renderOnboarding();
   const user = userEvent.setup();
   await welcome(user);
 
-  for (const name of ['Mi Casa', 'Casa Familia', 'Apto Arrendado']) {
+  for (const name of ['Familia', 'Comida', 'Casa']) {
     await user.press(screen.getByRole('checkbox', { name }));
   }
   await user.press(screen.getByRole('button', { name: 'Continuar a Servicios' }));
 
-  expect(screen.getByText('Elige al menos un grupo')).toBeTruthy();
-  expect(screen.getByText('Paso 2 de 3')).toBeTruthy();
+  expect(screen.getByText('Paso 3 de 3')).toBeTruthy();
 });
 
 test('goes to the services and back', async () => {
@@ -91,15 +102,15 @@ test('goes to the services and back', async () => {
     checked: false,
   });
 
-  await user.press(screen.getByRole('button', { name: 'Volver a Grupos' }));
-  expect(screen.getByText('¿Qué grupos administras?')).toBeTruthy();
+  await user.press(screen.getByRole('button', { name: 'Volver a Etiquetas' }));
+  expect(screen.getByText('¿Otra etiqueta?')).toBeTruthy();
 
   await user.press(screen.getByRole('button', { name: 'Volver a Bienvenida' }));
   expect(screen.getByText('Paso 1 de 3')).toBeTruthy();
   expect(screen.getByLabelText('¿Cómo te llamas?').props['text']).toBe('Ana');
 });
 
-test('finishing stores the chosen groups and services', async () => {
+test('finishing stores the chosen tags and services', async () => {
   const repository = new MockSetupRepository();
   await renderOnboarding([{ provide: SetupRepository, useValue: repository }]);
   const user = userEvent.setup();
@@ -111,11 +122,7 @@ test('finishing stores the chosen groups and services', async () => {
   await waitFor(() => expect(repository.saved).toBeDefined());
   expect(repository.saved?.profile.fullName).toBe('Ana');
   expect(repository.saved?.alias.fileName).toBe('Mi-Casa.db');
-  expect(repository.saved?.groups.map((group) => group.id)).toEqual([
-    'mi-casa',
-    'casa-familia',
-    'apto-arriendo',
-  ]);
+  expect(repository.saved?.tags.map((tag) => tag.id)).toEqual(['familia', 'comida', 'casa']);
   expect(repository.saved?.services.map((service) => service.id)).not.toContain('administracion');
 });
 
@@ -133,18 +140,18 @@ test('the app shows the setup first, then the dashboard once it is done', async 
 
 test('the app skips the setup when it was already done', async () => {
   const done = new MockSetupRepository();
-  await done.complete({ groups: [], services: [] } as never);
+  await done.complete({ tags: [], services: [] } as never);
   await render(App, {
     providers: [provideCoreMocks(), router(), { provide: SetupRepository, useValue: done }],
   });
 
   await waitFor(() => expect(screen.getByText('Andrés Gómez')).toBeTruthy());
-  expect(screen.queryByText('¿Qué grupos administras?')).toBeNull();
+  expect(screen.queryByText('¿Otra etiqueta?')).toBeNull();
 });
 
 test('the bottom bar moves between the dashboard and settings', async () => {
   const done = new MockSetupRepository();
-  await done.complete({ groups: [], services: [] } as never);
+  await done.complete({ tags: [], services: [] } as never);
   await render(App, {
     providers: [provideCoreMocks(), router(), { provide: SetupRepository, useValue: done }],
   });
@@ -161,7 +168,7 @@ test('the bottom bar moves between the dashboard and settings', async () => {
 
 test('the bottom bar reaches the loans view and marks its tab', async () => {
   const done = new MockSetupRepository();
-  await done.complete({ groups: [], services: [] } as never);
+  await done.complete({ tags: [], services: [] } as never);
   await render(App, {
     providers: [provideCoreMocks(), router(), { provide: SetupRepository, useValue: done }],
   });
@@ -192,14 +199,14 @@ test('offers no way to skip the setup, in either step', async () => {
   expect(skip()).toEqual([null, null, null]);
 });
 
-test('does not add a group with the name reserved for loans', async () => {
+test('does not add a tag with a name the system reserves', async () => {
   await renderOnboarding();
   const user = userEvent.setup();
   await welcome(user);
 
-  await user.type(screen.getByLabelText('¿Otro grupo?'), 'Préstamo');
+  await user.type(screen.getByLabelText('¿Otra etiqueta?'), 'Préstamos');
   await user.press(screen.getByRole('button', { name: 'Agregar' }));
 
-  expect(screen.queryByRole('checkbox', { name: 'Préstamo' })).toBeNull();
-  expect(screen.getByText('Ese nombre está reservado para los préstamos')).toBeTruthy();
+  expect(screen.queryByRole('checkbox', { name: 'Préstamos' })).toBeNull();
+  expect(screen.getByText('Ese nombre está reservado para las etiquetas del sistema')).toBeTruthy();
 });

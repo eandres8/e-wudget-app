@@ -61,42 +61,80 @@ const movement = (place: string) =>
    VALUES ('m1', 'Mercado', 5000, 'expense', '${place}', 'semana', 'cart', 1700000000000);`;
 
 test.each([
-  ['1', 1, `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('trip')}`],
-  ['2', 2, `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('trip')}`],
-  [
-    '3',
-    3,
+  ['1', 1],
+  ['2', 2],
+  ['3', 3],
+])('upgrades a version %s database keeping movements, each linked to the tag of its place', async (_, version) => {
+  const db = await databaseAt(
+    version,
     `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('trip')}`,
-  ],
-])('upgrades a version %s database keeping movements and their group', async (_, version, seed) => {
-  const db = await databaseAt(version, seed);
+  );
   await openOn(db);
 
-  const row = await db.getFirstAsync<{ group_name: string; concept: string; amount: number }>(
-    'SELECT concept, amount, group_name FROM movement WHERE id = ?',
+  const row = await db.getFirstAsync<{ concept: string; amount: number }>(
+    'SELECT concept, amount FROM movement WHERE id = ?',
     'm1',
   );
   expect(row?.concept).toBe('Mercado');
   expect(row?.amount).toBe(5000);
 
-  const group = await db.getFirstAsync<{ id: string }>(
-    'SELECT g.id FROM movement m JOIN movement_group g ON g.id = m.group_name WHERE m.id = ?',
-    'm1',
+  const tags = await db.getAllAsync<{ id: string; name: string; is_system: number }>(
+    `SELECT t.id, t.name, t.is_system FROM movement_tag_link l
+       JOIN movement_tag t ON t.id = l.tag_id WHERE l.movement_id = 'm1'`,
   );
-  expect(group?.id).toBe('trip');
+  expect(tags).toEqual([{ id: 'trip', name: 'Viaje', is_system: 0 }]);
   expect(await versionOf(db)).toBe(latest);
 });
 
-test('upgrading renames the custom place description to group', async () => {
+test('a movement that stored the place name is linked by name', async () => {
+  const db = await databaseAt(
+    3,
+    `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight'); ${movement('Viaje')}`,
+  );
+  await openOn(db);
+  expect(await db.getAllAsync(`SELECT tag_id FROM movement_tag_link WHERE movement_id = 'm1'`)).toEqual([
+    { tag_id: 'trip' },
+  ]);
+});
+
+test('a movement of an unknown place is kept without tags', async () => {
+  const db = await databaseAt(3, movement('gone'));
+  await openOn(db);
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 1 });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement_tag_link')).toEqual({ total: 0 });
+});
+
+test('upgrading renames the custom place description to tag', async () => {
   const db = await databaseAt(
     3,
     `INSERT INTO place VALUES ('trip', 'Viaje', 'Lugar personalizado', 'flight');`,
   );
   await openOn(db);
-  const group = await db.getFirstAsync<{ description: string }>(
-    `SELECT description FROM movement_group WHERE id = 'trip'`,
+  const tag = await db.getFirstAsync<{ description: string }>(
+    `SELECT description FROM movement_tag WHERE id = 'trip'`,
   );
-  expect(group?.description).toBe('Grupo personalizado');
+  expect(tag?.description).toBe('Etiqueta personalizada');
+});
+
+test.each([[1], [2], [3]])('a version %s database gets the three system tags', async (version) => {
+  const db = await databaseAt(version, '');
+  await openOn(db);
+  expect(
+    await db.getAllAsync(`SELECT id, name FROM movement_tag WHERE is_system = 1 ORDER BY id`),
+  ).toEqual([
+    { id: 'system-card', name: 'Tarjeta de Crédito' },
+    { id: 'system-installment', name: 'Cuota' },
+    { id: 'system-loan', name: 'Préstamos' },
+  ]);
+});
+
+test('a new install has the system tags and no user tags', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement_tag')).toEqual({ total: 3 });
+  expect(
+    await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement_tag WHERE is_system = 0'),
+  ).toEqual({ total: 0 });
 });
 
 test('profile and setup flag survive the upgrade', async () => {
@@ -132,19 +170,19 @@ test('a failing migration rolls back, keeps the version and reports the error', 
   ).toBeNull();
 });
 
-const grouped = (id: string) =>
-  `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at)
-   VALUES ('${id}', 'Mercado', 5000, 'expense', 'Mi Casa', 'semana', 'cart', 1700000000000);`;
+const tagged = (id: string) =>
+  `INSERT INTO movement (id, concept, amount, kind, detail, icon, occurred_at)
+   VALUES ('${id}', 'Mercado', 5000, 'expense', 'semana', 'cart', 1700000000000);`;
 
 test('upgrading a version 4 database keeps its movements, without a loan', async () => {
-  const db = await databaseAt(4, grouped('m1'));
+  const db = await databaseAt(4, tagged('m1'));
   await openOn(db);
 
   expect(
     await db.getFirstAsync(
-      `SELECT concept, amount, group_name, loan_id, installment_number FROM movement WHERE id = 'm1'`,
+      `SELECT concept, amount, loan_id, installment_number FROM movement WHERE id = 'm1'`,
     ),
-  ).toEqual({ concept: 'Mercado', amount: 5000, group_name: 'Mi Casa', loan_id: null, installment_number: null });
+  ).toEqual({ concept: 'Mercado', amount: 5000, loan_id: null, installment_number: null });
   expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM loan')).toEqual({ total: 0 });
 });
 
@@ -152,8 +190,8 @@ const loan = `INSERT INTO loan (id, bank, label, pending, installment, due_day, 
    VALUES ('l1', 'Banco', '', 1000, 100, 5, 1, '2026-12-05', 1, NULL);`;
 
 const payment = (id: string, number: number) =>
-  `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
-   VALUES ('${id}', 'Cuota', 100, 'expense', 'Préstamo', 'Banco', 'account_balance', 1, 'l1', ${number});`;
+  `INSERT INTO movement (id, concept, amount, kind, detail, icon, occurred_at, loan_id, installment_number)
+   VALUES ('${id}', 'Cuota', 100, 'expense', 'Banco', 'account_balance', 1, 'l1', ${number});`;
 
 test('an installment of a loan cannot be recorded twice', async () => {
   const db = memoryDatabase();
@@ -169,7 +207,7 @@ test('any number of movements can have no loan', async () => {
   const db = memoryDatabase();
   await openOn(db);
 
-  await db.execAsync(grouped('m1') + grouped('m2'));
+  await db.execAsync(tagged('m1') + tagged('m2'));
 
   expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM movement')).toEqual({ total: 2 });
 });

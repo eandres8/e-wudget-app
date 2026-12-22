@@ -3,6 +3,7 @@ import { openDatabasesWith } from '@ng-native/expo/database';
 import { memoryDatabase } from '@ng-native/testing';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
+import { INSTALLMENT_TAG, LOAN_TAG } from '@src/app/core/constants/system-tags.ts';
 import { Loan } from '@src/app/core/entities/loan.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement } from '@src/app/core/entities/movement.ts';
@@ -44,7 +45,7 @@ const movement = (id: string) =>
     concept: 'Cuota #13',
     amount: Money.of(620_000),
     kind: 'expense',
-    group: 'Préstamo',
+    tags: [LOAN_TAG, INSTALLMENT_TAG],
     detail: 'Bancolombia',
     icon: 'account_balance',
     occurredAt: new Date(2000),
@@ -64,6 +65,13 @@ const stored = async () => {
 const movementCount = async () => {
   const row = await storage.first<{ total: number }>('SELECT COUNT(*) AS total FROM movement');
   return row.isOk ? row.data?.total : undefined;
+};
+
+const linkedMovements = async () => {
+  const rows = await storage.all<{ movement_id: string }>(
+    'SELECT DISTINCT movement_id FROM movement_tag_link ORDER BY movement_id',
+  );
+  return rows.isOk ? rows.data.map((row) => row.movement_id) : undefined;
 };
 
 test('adds a loan and reads it back', async () => {
@@ -94,11 +102,37 @@ test('records a payment with its movement', async () => {
   ]);
 });
 
+test('a payment is stored with its two tags, in order', async () => {
+  await repository.add(loan);
+  await repository.recordPayment(paid(), movement('m1'), 13);
+
+  const rows = await storage.all<{ tag_id: string; position: number }>(
+    "SELECT tag_id, position FROM movement_tag_link WHERE movement_id = 'm1' ORDER BY position",
+  );
+  expect(rows.isOk && rows.data).toEqual([
+    { tag_id: 'system-loan', position: 0 },
+    { tag_id: 'system-installment', position: 1 },
+  ]);
+});
+
+test('a payment whose tags cannot be saved leaves no movement and no orphan links', async () => {
+  await repository.add(loan);
+  await storage.run(
+    "CREATE TRIGGER refuse_second_link BEFORE INSERT ON movement_tag_link WHEN NEW.position = 1 BEGIN SELECT RAISE(ABORT, 'no'); END",
+  );
+
+  expect((await repository.recordPayment(paid(), movement('m1'), 13)).isOk).toBe(false);
+
+  expect((await stored())?.nextInstallment).toBe(13);
+  expect(await movementCount()).toBe(0);
+  expect(await linkedMovements()).toEqual([]);
+});
+
 test('a payment that cannot be saved changes nothing', async () => {
   await repository.add(loan);
   await storage.run(
-    `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at, loan_id, installment_number)
-     VALUES ('before', 'Cuota #13', 1, 'expense', 'Préstamo', '', 'x', 1, 'l1', 13)`,
+    `INSERT INTO movement (id, concept, amount, kind, detail, icon, occurred_at, loan_id, installment_number)
+     VALUES ('before', 'Cuota #13', 1, 'expense', '', 'x', 1, 'l1', 13)`,
   );
 
   expect((await repository.recordPayment(paid(), movement('m1'), 13)).isOk).toBe(false);
@@ -112,14 +146,16 @@ test('removes the loan and its payments, and no other movement', async () => {
   await repository.add(loan);
   await repository.recordPayment(paid(), movement('m1'), 13);
   await storage.run(
-    `INSERT INTO movement (id, concept, amount, kind, group_name, detail, icon, occurred_at)
-     VALUES ('other', 'Luz', 1, 'expense', 'Mi Casa', '', 'bolt', 1)`,
+    `INSERT INTO movement (id, concept, amount, kind, detail, icon, occurred_at)
+     VALUES ('other', 'Luz', 1, 'expense', '', 'bolt', 1)`,
   );
+  await storage.run(`INSERT INTO movement_tag_link VALUES ('other', 'system-card', 0)`);
 
   expect((await repository.remove('l1')).isOk).toBe(true);
 
   expect(await stored()).toBeUndefined();
   expect(await movementCount()).toBe(1);
+  expect(await linkedMovements()).toEqual(['other']);
 });
 
 test('a removal that cannot complete keeps the loan and its payments', async () => {
