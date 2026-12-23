@@ -135,3 +135,11 @@ test('pressing a card opens the detail of that loan', async () => {
   expect(push).toHaveBeenCalledTimes(1);
   expect(push).toHaveBeenCalledWith(['/loan', 'davivienda']);
 });
+
+test('the bell opens the notifications', async () => {
+  await renderLoans();
+
+  await press('Notificaciones');
+
+  expect(push).toHaveBeenCalledWith(['/notificaciones']);
+});

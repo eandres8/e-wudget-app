@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { NativeNavigation } from '@ng-native/router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
@@ -13,6 +14,9 @@ class Host {
   readonly shown = signal(true);
 }
 
+const push = vi.fn(() => Promise.resolve(true));
+const providers = [provideCoreMocks(), { provide: NativeNavigation, useValue: { push } }] as never;
+
 // The mock ledger holds five movements in November 2026 and two in October.
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
@@ -21,7 +25,7 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 const renderDashboard = async () => {
-  const view = await render(DashboardPage, { providers: [provideCoreMocks()] });
+  const view = await render(DashboardPage, { providers });
   await waitFor(() => expect(screen.getByText('Pago Arriendo')).toBeTruthy());
   return view;
 };
@@ -205,7 +209,7 @@ test('shows why a movement cannot be registered yet', async () => {
 });
 
 test('keeps the month and the filter when the page is destroyed and created again', async () => {
-  const view = await render(Host, { providers: [provideCoreMocks()] });
+  const view = await render(Host, { providers });
   await waitFor(() => expect(screen.getByText('Pago Arriendo')).toBeTruthy());
   await press('Mes anterior');
   await waitFor(() => expect(screen.getByText('Compra de Mercado')).toBeTruthy());
@@ -271,4 +275,12 @@ test('filters by several tags at once and lists a movement with any of them', as
   expect(screen.getByText('Cobro Canon Arriendo')).toBeTruthy();
   expect(screen.queryByText('Internet y Telefonía')).toBeNull();
   expect(screen.getByLabelText('Filtros activos')).toBeTruthy();
+});
+
+test('the bell opens the notifications', async () => {
+  await renderDashboard();
+
+  await press('Notificaciones');
+
+  expect(push).toHaveBeenCalledWith(['/notificaciones']);
 });

@@ -18,6 +18,14 @@ export const routes: Routes = [
         (m) => m.CreditCardDetailPage,
       ),
   },
+  // The notifications, opened from the bell of the tabs.
+  {
+    path: 'notificaciones',
+    loadComponent: () =>
+      import('@src/app/ui/notifications/view/notifications-page/notifications.page.ts').then(
+        (m) => m.NotificationsPage,
+      ),
+  },
   {
     path: '',
     loadComponent: () =>

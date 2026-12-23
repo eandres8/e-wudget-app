@@ -164,3 +164,11 @@ test('the rows show the balance with the purchases in installments', async () =>
   expect(screen.getByText('$4.220.000')).toBeTruthy();
   expect(screen.getByText('$4.890.000')).toBeTruthy();
 });
+
+test('the bell opens the notifications', async () => {
+  await renderCards();
+
+  await press('Notificaciones');
+
+  expect(push).toHaveBeenCalledWith(['/notificaciones']);
+});

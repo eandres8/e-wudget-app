@@ -33,3 +33,10 @@ test('names the edit action after what is edited', async () => {
   expect(screen.getByRole('button', { name: 'Editar tarjeta' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Editar préstamo' })).toBeNull();
 });
+
+test('shows the subtitle under the title when given one', async () => {
+  await render(DetailHeader, { inputs: { title: 'Notificaciones', subtitle: '2 sin leer' } });
+
+  expect(screen.getByRole('header', { name: 'Notificaciones' })).toBeTruthy();
+  expect(screen.getByText('2 sin leer')).toBeTruthy();
+});

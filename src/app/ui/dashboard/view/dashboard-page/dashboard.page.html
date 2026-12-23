@@ -1,5 +1,9 @@
 <dashboard-template>
-  <dashboard-header [name]="vm.userName()" [hasNotifications]="true" />
+  <dashboard-header
+    [name]="vm.userName()"
+    [hasNotifications]="true"
+    (notificationsPress)="vm.openNotifications()"
+  />
   <balance-card
     [net]="vm.net()"
     [income]="vm.income()"

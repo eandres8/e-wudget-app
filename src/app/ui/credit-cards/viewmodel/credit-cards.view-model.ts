@@ -62,6 +62,11 @@ export class CreditCardsViewModel {
     void this.navigation.push(['/tarjeta', id]);
   }
 
+  /** Pushes the notifications over the tabs. */
+  openNotifications(): void {
+    void this.navigation.push(['/notificaciones']);
+  }
+
   private async load(): Promise<void> {
     const read = ++this.reads;
     const accounts = await this.service.accounts();

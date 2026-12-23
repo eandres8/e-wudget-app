@@ -1,0 +1,30 @@
+<view class="gap-3">
+  <view class="flex-row flex-wrap gap-1.5 px-1">
+    @for (option of filters; track option.value) {
+    <choice-chip
+      [label]="option.label"
+      [selected]="filter() === option.value"
+      (press)="filterChosen.emit(option.value)"
+    />
+    }
+  </view>
+
+  @if (rows().length > 0) {
+  <view class="flex-row items-center justify-between px-1">
+    <text class="font-body-semibold text-label-sm uppercase tracking-wider text-on-surface-variant"
+      >Recientes</text
+    >
+    <text class="font-body text-label-sm text-on-surface-variant">Toca para expandir</text>
+  </view>
+  }
+
+  <view class="gap-2.5">
+    @for (row of rows(); track row.id) {
+    <notification-item [row]="row" (open)="open.emit(row.id)" />
+    } @empty {
+    <text class="px-1 py-section text-center font-body text-body-md text-on-surface-variant"
+      >{{ filter() === 'all' ? 'No tienes notificaciones' : 'No hay notificaciones en esta categoría' }}</text
+    >
+    }
+  </view>
+</view>

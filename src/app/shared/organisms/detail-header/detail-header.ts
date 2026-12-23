@@ -17,6 +17,8 @@ import { IconButton } from '@src/app/shared/molecules/icon-button/icon-button.ts
 })
 export class DetailHeader {
   readonly title = input.required<string>();
+  /** A short line under the title; nothing is drawn without it. */
+  readonly subtitle = input<string>();
   /** Hides the edit action, for a page that has nothing to edit. */
   readonly editable = input(true);
   /** The accessible name of the edit action. */

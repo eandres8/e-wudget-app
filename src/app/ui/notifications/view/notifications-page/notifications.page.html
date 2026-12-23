@@ -1,0 +1,20 @@
+<detail-template>
+  <detail-header
+    title="Notificaciones"
+    [subtitle]="vm.subtitle()"
+    [editable]="false"
+    (back)="vm.back()"
+  />
+  @if (vm.status() === 'error') {
+  <text accessibilityRole="alert" class="text-center font-body text-body-md text-danger"
+    >No se pudieron cargar tus notificaciones.</text
+  >
+  } @else if (vm.status() === 'ready') {
+  <notification-list
+    [rows]="vm.rows()"
+    [filter]="vm.filter()"
+    (filterChosen)="vm.chooseFilter($event)"
+    (open)="vm.open($event)"
+  />
+  }
+</detail-template>

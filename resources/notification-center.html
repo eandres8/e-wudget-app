@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centro de Notificaciones — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-10 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-[14px] font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Contextual Navigation Header -->
+      <div
+        class="px-6 py-2 flex items-center justify-between border-b border-outline/30 pb-3 bg-light-background/90 backdrop-blur-sm sticky top-0 z-20"
+      >
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <div class="text-center">
+          <h1
+            class="font-headline text-headline-sm font-bold text-light-on-surface"
+            data-design-text-token="headline-sm"
+          >
+            Notificaciones
+          </h1>
+          <span
+            id="unread-subtitle"
+            class="font-body text-[11px] text-light-on-surface-variant block"
+            >3 pendientes de acción</span
+          >
+        </div>
+        <button
+          type="button"
+          onclick="marcarTodasLeidas()"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Marcar todas como leídas"
+          title="Marcar todas como leídas"
+        >
+          <span class="material-symbols-outlined text-[20px]">done_all</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-4 pt-3 flex-1 flex flex-col gap-3 overflow-y-auto">
+        <!-- Filtros rápidos de categoría -->
+        <div
+          class="flex items-center flex-wrap gap-1.5 px-1"
+          role="group"
+          aria-label="Filtrar notificaciones"
+        >
+          <button
+            type="button"
+            data-cat="todas"
+            onclick="filtrarNotif(&#39;todas&#39;)"
+            class="notif-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-2xs"
+          >
+            Todas
+          </button>
+          <button
+            type="button"
+            data-cat="cuotas"
+            onclick="filtrarNotif(&#39;cuotas&#39;)"
+            class="notif-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-sm font-medium bg-light-surface border border-outline/60 text-light-on-surface hover:bg-light-surface-variant"
+          >
+            Cuotas
+          </button>
+          <button
+            type="button"
+            data-cat="tarjetas"
+            onclick="filtrarNotif(&#39;tarjetas&#39;)"
+            class="notif-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-sm font-medium bg-light-surface border border-outline/60 text-light-on-surface hover:bg-light-surface-variant"
+          >
+            Tarjetas
+          </button>
+          <button
+            type="button"
+            data-cat="servicios"
+            onclick="filtrarNotif(&#39;servicios&#39;)"
+            class="notif-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-sm font-medium bg-light-surface border border-outline/60 text-light-on-surface hover:bg-light-surface-variant"
+          >
+            Servicios
+          </button>
+        </div>
+
+        <!-- Sección: Hoy (Estilo Android Notification Shade) -->
+        <div class="flex items-center justify-between px-1 pt-1">
+          <span
+            class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+            >Recientes</span
+          >
+          <span class="font-label text-[11px] text-light-on-surface-variant"
+            >Toca para expandir</span
+          >
+        </div>
+
+        <section id="lista-notificaciones" class="flex flex-col gap-2.5 pb-6">
+          <!-- Notificación 1 (EXPANDIDA): Pago de Cuota de Préstamo -->
+          <article
+            data-cat="cuotas"
+            class="notif-card bg-light-surface rounded-2xl p-4 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] border border-outline/50 transition-all"
+          >
+            <div
+              class="flex items-start justify-between gap-2.5 cursor-pointer"
+              onclick="toggleNotif(this)"
+            >
+              <div class="flex items-start gap-3 min-w-0">
+                <div
+                  class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >account_balance</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="font-label text-[11px] font-semibold text-light-on-surface-variant"
+                      >Préstamos</span
+                    >
+                    <span class="text-light-on-surface-variant text-[11px]"
+                      >• Hace 1 h</span
+                    >
+                    <span
+                      class="unread-dot w-2 h-2 rounded-full bg-light-primary inline-block"
+                    ></span>
+                  </div>
+                  <h3
+                    class="font-headline text-body-md font-bold text-light-on-surface leading-snug mt-0.5"
+                  >
+                    Cuota #13 Bancolombia pendiente
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface flex items-center justify-center flex-shrink-0"
+                aria-label="Contraer notificación"
+              >
+                <span class="material-symbols-outlined text-[18px] chevron-icon"
+                  >expand_less</span
+                >
+              </button>
+            </div>
+
+            <!-- Contenido Expandido (Descripción + Acciones Android) -->
+            <div class="notif-body mt-2.5 pl-12 flex flex-col gap-3">
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+              >
+                Tu cuota mensual de
+                <strong class="text-light-on-surface">$620,000</strong> vence
+                pronto. Registra el pago para actualizar tu saldo pendiente.
+              </p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onclick="accionNotif(this, &#39;Pago de cuota registrado&#39;)"
+                  class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 active:scale-95 transition-all"
+                >
+                  Registrar pago
+                </button>
+                <a
+                  href="../prestamo-detalle/PrestamoDetalle.html?id=bancolombia"
+                  class="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-semibold hover:bg-outline/40 transition-colors"
+                >
+                  Ver préstamo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notificación 2 (EXPANDIDA): Fecha de Corte Tarjeta de Crédito -->
+          <article
+            data-cat="tarjetas"
+            class="notif-card bg-light-surface rounded-2xl p-4 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] border border-outline/50 transition-all"
+          >
+            <div
+              class="flex items-start justify-between gap-2.5 cursor-pointer"
+              onclick="toggleNotif(this)"
+            >
+              <div class="flex items-start gap-3 min-w-0">
+                <div
+                  class="w-9 h-9 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >credit_card</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="font-label text-[11px] font-semibold text-light-on-surface-variant"
+                      >Tarjetas</span
+                    >
+                    <span class="text-light-on-surface-variant text-[11px]"
+                      >• Hoy, 8:00 am</span
+                    >
+                    <span
+                      class="unread-dot w-2 h-2 rounded-full bg-light-primary inline-block"
+                    ></span>
+                  </div>
+                  <h3
+                    class="font-headline text-body-md font-bold text-light-on-surface leading-snug mt-0.5"
+                  >
+                    Fecha de corte hoy: Nu Crédito •••• 9034
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface flex items-center justify-center flex-shrink-0"
+                aria-label="Contraer notificación"
+              >
+                <span class="material-symbols-outlined text-[18px] chevron-icon"
+                  >expand_less</span
+                >
+              </button>
+            </div>
+
+            <!-- Contenido Expandido -->
+            <div class="notif-body mt-2.5 pl-12 flex flex-col gap-3">
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+              >
+                Hoy cierra el ciclo de facturación con un saldo utilizado de
+                <strong class="text-light-on-surface">$1,180,000</strong>. Fecha
+                límite de pago: 08 Ene.
+              </p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <a
+                  href="../tarjeta-detalle/TarjetaDetalle.html?id=nu"
+                  class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 transition-all"
+                >
+                  Ver tarjeta
+                </a>
+                <button
+                  type="button"
+                  onclick="accionNotif(this, &#39;Recordatorio marcado como visto&#39;)"
+                  class="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-semibold hover:bg-outline/40 transition-colors"
+                >
+                  Entendido
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notificación 3 (COMPACTA): Próximo Pago Servicio Público -->
+          <article
+            data-cat="servicios"
+            class="notif-card bg-light-surface rounded-2xl p-4 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] border border-outline/50 transition-all"
+          >
+            <div
+              class="flex items-start justify-between gap-2.5 cursor-pointer"
+              onclick="toggleNotif(this)"
+            >
+              <div class="flex items-start gap-3 min-w-0">
+                <div
+                  class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >bolt</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="font-label text-[11px] font-semibold text-light-on-surface-variant"
+                      >Servicios</span
+                    >
+                    <span class="text-light-on-surface-variant text-[11px]"
+                      >• Ayer</span
+                    >
+                    <span
+                      class="unread-dot w-2 h-2 rounded-full bg-light-primary inline-block"
+                    ></span>
+                  </div>
+                  <h3
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-snug mt-0.5"
+                  >
+                    Luz · Mi Casa vence en 2 días
+                  </h3>
+                  <p
+                    class="notif-preview font-body text-body-sm text-light-on-surface-variant truncate"
+                  >
+                    Enel Codensa · $178,400
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface flex items-center justify-center flex-shrink-0"
+                aria-label="Expandir notificación"
+              >
+                <span class="material-symbols-outlined text-[18px] chevron-icon"
+                  >expand_more</span
+                >
+              </button>
+            </div>
+
+            <div class="notif-body hidden mt-2.5 pl-12 flex flex-col gap-3">
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+              >
+                Factura de Enel Codensa para
+                <strong class="text-light-on-surface">Mi Casa</strong> por
+                <strong class="text-light-on-surface">$178,400</strong>.
+                Registra el pago antes del 24 Dic.
+              </p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onclick="accionNotif(this, &#39;Servicio marcado como pagado&#39;)"
+                  class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 transition-all"
+                >
+                  Registrar pago
+                </button>
+                <a
+                  href="../servicios-mensuales/ServiciosMensuales.html"
+                  class="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-semibold hover:bg-outline/40 transition-colors"
+                >
+                  Ver servicios
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notificación 4 (COMPACTA): Cobro de Suscripción -->
+          <article
+            data-cat="tarjetas"
+            class="notif-card bg-light-surface rounded-2xl p-4 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] border border-outline/50 transition-all opacity-90"
+          >
+            <div
+              class="flex items-start justify-between gap-2.5 cursor-pointer"
+              onclick="toggleNotif(this)"
+            >
+              <div class="flex items-start gap-3 min-w-0">
+                <div
+                  class="w-9 h-9 rounded-full bg-red-50 text-red-700 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >subscriptions</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="font-label text-[11px] font-semibold text-light-on-surface-variant"
+                      >Suscripciones</span
+                    >
+                    <span class="text-light-on-surface-variant text-[11px]"
+                      >• Hace 2 d</span
+                    >
+                  </div>
+                  <h3
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-snug mt-0.5"
+                  >
+                    Cobro próximo: Netflix ($44,900)
+                  </h3>
+                  <p
+                    class="notif-preview font-body text-body-sm text-light-on-surface-variant truncate"
+                  >
+                    Bancolombia Black •••• 4821
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface flex items-center justify-center flex-shrink-0"
+                aria-label="Expandir notificación"
+              >
+                <span class="material-symbols-outlined text-[18px] chevron-icon"
+                  >expand_more</span
+                >
+              </button>
+            </div>
+
+            <div class="notif-body hidden mt-2.5 pl-12 flex flex-col gap-3">
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+              >
+                Se realizará el débito automático mensual de Netflix Plan
+                Estándar (<strong class="text-light-on-surface">$44,900</strong
+                >) en tu tarjeta Bancolombia Black.
+              </p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <a
+                  href="../tarjeta-detalle/TarjetaDetalle.html?id=bancolombia"
+                  class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 transition-all"
+                >
+                  Ver suscripción
+                </a>
+                <button
+                  type="button"
+                  onclick="descartarNotif(this)"
+                  class="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-semibold hover:bg-outline/40 transition-colors"
+                >
+                  Descartar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notificación 5 (COMPACTA): Agua y Alcantarillado Casa Familia -->
+          <article
+            data-cat="servicios"
+            class="notif-card bg-light-surface rounded-2xl p-4 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] border border-outline/50 transition-all opacity-90"
+          >
+            <div
+              class="flex items-start justify-between gap-2.5 cursor-pointer"
+              onclick="toggleNotif(this)"
+            >
+              <div class="flex items-start gap-3 min-w-0">
+                <div
+                  class="w-9 h-9 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >water_drop</span
+                  >
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="font-label text-[11px] font-semibold text-light-on-surface-variant"
+                      >Servicios</span
+                    >
+                    <span class="text-light-on-surface-variant text-[11px]"
+                      >• Hace 3 d</span
+                    >
+                  </div>
+                  <h3
+                    class="font-headline text-body-md font-semibold text-light-on-surface leading-snug mt-0.5"
+                  >
+                    Acueducto · Casa Familia ($95,900)
+                  </h3>
+                  <p
+                    class="notif-preview font-body text-body-sm text-light-on-surface-variant truncate"
+                  >
+                    Próximo vencimiento: 28 Dic
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface flex items-center justify-center flex-shrink-0"
+                aria-label="Expandir notificación"
+              >
+                <span class="material-symbols-outlined text-[18px] chevron-icon"
+                  >expand_more</span
+                >
+              </button>
+            </div>
+
+            <div class="notif-body hidden mt-2.5 pl-12 flex flex-col gap-3">
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+              >
+                Recuerda registrar el pago del recibo de agua de
+                <strong class="text-light-on-surface">Casa Familia</strong> por
+                <strong class="text-light-on-surface">$95,900</strong>.
+              </p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onclick="accionNotif(this, &#39;Pago de acueducto registrado&#39;)"
+                  class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold hover:opacity-90 transition-all"
+                >
+                  Registrar pago
+                </button>
+                <button
+                  type="button"
+                  onclick="descartarNotif(this)"
+                  class="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-semibold hover:bg-outline/40 transition-colors"
+                >
+                  Descartar
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function toggleNotif(headerEl) {
+        const card = headerEl.closest(".notif-card");
+        const body = card.querySelector(".notif-body");
+        const preview = card.querySelector(".notif-preview");
+        const chevron = card.querySelector(".chevron-icon");
+        const isHidden = body.classList.contains("hidden");
+
+        body.classList.toggle("hidden", !isHidden);
+        if (preview) preview.classList.toggle("hidden", isHidden);
+        if (chevron)
+          chevron.textContent = isHidden ? "expand_less" : "expand_more";
+
+        // Al expandir, marca como leída visualmente
+        const dot = card.querySelector(".unread-dot");
+        if (isHidden && dot) {
+          dot.remove();
+          actualizarContadorPendientes();
+        }
+      }
+
+      function filtrarNotif(cat) {
+        document.querySelectorAll(".notif-filter-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-cat") === cat;
+          btn.className = active
+            ? "notif-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-2xs"
+            : "notif-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-sm font-medium bg-light-surface border border-outline/60 text-light-on-surface hover:bg-light-surface-variant";
+        });
+
+        document.querySelectorAll(".notif-card").forEach((card) => {
+          const cardCat = card.getAttribute("data-cat");
+          card.classList.toggle("hidden", cat !== "todas" && cardCat !== cat);
+        });
+      }
+
+      function accionNotif(btn, mensaje) {
+        const card = btn.closest(".notif-card");
+        alert(mensaje);
+        card.style.opacity = "0";
+        setTimeout(() => {
+          card.remove();
+          actualizarContadorPendientes();
+        }, 180);
+      }
+
+      function descartarNotif(btn) {
+        const card = btn.closest(".notif-card");
+        card.style.opacity = "0";
+        setTimeout(() => {
+          card.remove();
+          actualizarContadorPendientes();
+        }, 180);
+      }
+
+      function marcarTodasLeidas() {
+        document.querySelectorAll(".unread-dot").forEach((dot) => dot.remove());
+        actualizarContadorPendientes();
+      }
+
+      function actualizarContadorPendientes() {
+        const unread = document.querySelectorAll(".unread-dot").length;
+        const sub = document.getElementById("unread-subtitle");
+        if (sub) {
+          sub.textContent =
+            unread === 0
+              ? "Todo al día"
+              : `${unread} pendiente${unread === 1 ? "" : "s"} de acción`;
+        }
+      }
+    </script>
+  </body>
+</html>

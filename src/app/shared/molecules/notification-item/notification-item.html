@@ -1,0 +1,36 @@
+<view class="gap-2.5 rounded-lg border border-outline/40 bg-surface p-4">
+  <pressable
+    accessibilityRole="button"
+    [accessibilityLabel]="row().category + ', ' + row().when + ', ' + row().title + (row().unread ? ', sin leer' : '')"
+    [accessibilityState]="{ expanded: expanded() }"
+    class="flex-row items-start gap-3"
+    (press)="toggle()"
+  >
+    <icon-badge [icon]="row().icon" [tone]="row().tone" [diameter]="36" [iconSize]="18" />
+    <view class="flex-1 gap-0.5">
+      <view class="flex-row items-center gap-1.5">
+        <text class="font-body-semibold text-label-sm text-on-surface-variant">{{ row().category }}</text>
+        <text class="font-body text-label-sm text-on-surface-variant">• {{ row().when }}</text>
+        @if (row().unread) {
+        <view testID="unread-dot" class="h-2 w-2 rounded-full bg-primary" />
+        }
+      </view>
+      <text class="font-display-semibold text-body-md text-on-surface">{{ row().title }}</text>
+      @if (!expanded()) {
+      <text class="font-body text-body-sm text-on-surface-variant" numberOfLines="1">{{ row().preview }}</text>
+      }
+    </view>
+    <icon [name]="expanded() ? 'expand_less' : 'expand_more'" [size]="18" />
+  </pressable>
+
+  @if (expanded()) {
+  <view class="gap-3 pl-12">
+    <text class="font-body text-body-sm text-on-surface-variant">{{ row().description }}</text>
+    @if (row().action; as action) {
+    <view class="self-start">
+      <button [label]="action" [compact]="true" (press)="open.emit()"></button>
+    </view>
+    }
+  </view>
+  }
+</view>

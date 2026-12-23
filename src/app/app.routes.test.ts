@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, withComponentInputBinding } from '@angular/router';
 import { NativeStackOutlet, provideNativeRouter } from '@ng-native/router';
 import { expect, test } from 'vitest';
-import { render, screen } from '@ng-native/testing';
+import { render, screen, userEvent } from '@ng-native/testing';
 import { routes } from '@src/app/app.routes.ts';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 
@@ -68,4 +68,30 @@ test('opens the detail of the card in the url, with no bottom bar', async () => 
   expect(screen.getByText('Mastercard •••• 0042 · Corte 10 · Pago 25')).toBeTruthy();
   expect(screen.queryByText('Inicio')).toBeNull();
   expect(screen.queryByText('Ajustes')).toBeNull();
+});
+
+@Component({
+  selector: 'notification-routes-probe',
+  imports: [NativeStackOutlet],
+  template: '<native-stack-outlet />',
+})
+class NotificationProbe {
+  constructor() {
+    void inject(Router).navigateByUrl('/notificaciones');
+  }
+}
+
+test('notificaciones opens with no bottom bar, and "Ver tarjeta" leads to the card', async () => {
+  await render(NotificationProbe, {
+    providers: [provideCoreMocks(), provideNativeRouter(routes, withComponentInputBinding())],
+  });
+
+  expect(await screen.findByRole('header', { name: 'Notificaciones' })).toBeTruthy();
+  expect(screen.queryByText('Inicio')).toBeNull();
+  expect(screen.queryByText('Ajustes')).toBeNull();
+
+  await userEvent.setup().press(await screen.findByRole('button', { name: 'Ver tarjeta' }));
+
+  expect(await screen.findByRole('header', { name: 'Detalle de Tarjeta' })).toBeTruthy();
+  expect(await screen.findByText('Nu Mastercard')).toBeTruthy();
 });

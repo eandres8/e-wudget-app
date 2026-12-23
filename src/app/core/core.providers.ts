@@ -19,6 +19,9 @@ import { MockCreditCardRepository } from '@src/app/core/repositories/credit-card
 import { SqliteCreditCardRepository } from '@src/app/core/repositories/credit-card/sqlite-credit-card.repository.ts';
 import { CreditCardService } from '@src/app/core/services/credit-card/credit-card.service.ts';
 import { LoanService } from '@src/app/core/services/loan/loan.service.ts';
+import { MockNotificationRepository } from '@src/app/core/repositories/notification/mock-notification.repository.ts';
+import { NotificationRepository } from '@src/app/core/repositories/notification/notification.repository.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
 import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
@@ -60,6 +63,7 @@ const services: Provider[] = [
   DatabaseResetService,
   ProfileService,
   SetupService,
+  NotificationService,
 ];
 
 /**
@@ -78,6 +82,8 @@ export function provideCore(): Provider[] {
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
     { provide: SetupRepository, useClass: SqliteSetupRepository },
     { provide: DatabaseInfoRepository, useClass: SqliteDatabaseInfoRepository },
+    // Demo data until there is a real source of notifications.
+    { provide: NotificationRepository, useClass: MockNotificationRepository },
     ...services,
   ];
 }
@@ -95,6 +101,7 @@ export function provideCoreMocks(): Provider[] {
     { provide: ProfileRepository, useClass: MockProfileRepository },
     { provide: SetupRepository, useClass: MockSetupRepository },
     { provide: DatabaseInfoRepository, useClass: MockDatabaseInfoRepository },
+    { provide: NotificationRepository, useClass: MockNotificationRepository },
     { provide: SplashService, useClass: NoopSplashService },
     { provide: DatabaseFileService, useClass: NoopDatabaseFileService },
     ...services,

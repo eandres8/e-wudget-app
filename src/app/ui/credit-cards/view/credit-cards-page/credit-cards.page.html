@@ -1,5 +1,9 @@
 <dashboard-template>
-  <page-header title="Mis Tarjetas" [hasNotifications]="true" />
+  <page-header
+    title="Mis Tarjetas"
+    [hasNotifications]="true"
+    (notificationsPress)="vm.openNotifications()"
+  />
   @if (vm.status() === 'error') {
   <text accessibilityRole="alert" class="text-center font-body text-body-md text-danger"
     >No se pudieron cargar tus tarjetas.</text

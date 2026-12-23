@@ -72,6 +72,11 @@ export class LoansViewModel {
     void this.navigation.push(['/loan', id]);
   }
 
+  /** Pushes the notifications over the tabs. */
+  openNotifications(): void {
+    void this.navigation.push(['/notificaciones']);
+  }
+
   private async load(): Promise<void> {
     const read = ++this.reads;
     const loans = await this.service.loans();

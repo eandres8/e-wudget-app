@@ -1,4 +1,5 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import { NativeNavigation } from '@ng-native/router';
 import { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Movement } from '@src/app/core/entities/movement.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
@@ -19,6 +20,7 @@ const HIDDEN = '••••••';
 export class DashboardViewModel {
   private readonly ledger = inject(LedgerService);
   private readonly profileService = inject(ProfileService);
+  private readonly navigation = inject(NativeNavigation);
 
   readonly session = inject(DashboardSessionViewModel);
   readonly registration = inject(RegisterMovementViewModel);
@@ -64,6 +66,11 @@ export class DashboardViewModel {
 
   toggleBalanceVisibility(): void {
     this.balanceHidden.update((hidden) => !hidden);
+  }
+
+  /** Pushes the notifications over the tabs. */
+  openNotifications(): void {
+    void this.navigation.push(['/notificaciones']);
   }
 
   /** Registers the movement from the sheet, goes back to this month and refreshes everything. */

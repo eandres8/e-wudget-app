@@ -2,9 +2,14 @@
   <view class="w-10 items-start">
     <icon-button icon="arrow_back_ios_new" label="Volver" (press)="back.emit()" />
   </view>
-  <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
-    >{{ title() }}</text
-  >
+  <view class="flex-1 items-center">
+    <text accessibilityRole="header" class="font-display-semibold text-headline-sm text-on-surface"
+      >{{ title() }}</text
+    >
+    @if (subtitle(); as line) {
+    <text class="font-body text-label-sm text-on-surface-variant">{{ line }}</text>
+    }
+  </view>
   <view class="w-10 items-end">
     @if (editable()) {
     <icon-button icon="edit" [label]="editLabel()" (press)="edit.emit()" />
