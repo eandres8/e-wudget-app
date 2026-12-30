@@ -10,6 +10,7 @@ import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repos
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
+import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 const tag = (id: string) => new Tag(id, id, '', 'home');
 const tags = ['a', 'b', 'c', 'd'].map(tag);
@@ -169,4 +170,16 @@ test('fails, without throwing or saving, an income that pays a service', async (
   expect(result.isOk ? undefined : result.error.message).toContain('ingreso');
   const payments = await repository.servicePayments();
   expect(payments.isOk && payments.data.size).toBe(0);
+});
+
+test('the revision goes up only when a movement is stored', async () => {
+  const command = { kind: 'expense' as const, concept: 'Recibo', amount: '1000', category: housing, tags: [] };
+
+  await ledger.registerMovement(command);
+  expect(ledger.revision()).toBe(1);
+
+  await ledger.registerMovement({ ...command, amount: '' });
+  vi.spyOn(repository, 'add').mockResolvedValue(Result.fail(new Error('disk')));
+  await ledger.registerMovement(command);
+  expect(ledger.revision()).toBe(1);
 });

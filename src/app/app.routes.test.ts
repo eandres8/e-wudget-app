@@ -90,6 +90,7 @@ test('notificaciones opens with no bottom bar, and "Ver tarjeta" leads to the ca
   expect(screen.queryByText('Inicio')).toBeNull();
   expect(screen.queryByText('Ajustes')).toBeNull();
 
+  await userEvent.setup().press(await screen.findByRole('button', { name: /Fecha de corte/ }));
   await userEvent.setup().press(await screen.findByRole('button', { name: 'Ver tarjeta' }));
 
   expect(await screen.findByRole('header', { name: 'Detalle de Tarjeta' })).toBeTruthy();

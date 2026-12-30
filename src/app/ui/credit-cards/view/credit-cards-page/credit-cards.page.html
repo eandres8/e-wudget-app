@@ -1,7 +1,7 @@
 <dashboard-template>
   <page-header
     title="Mis Tarjetas"
-    [hasNotifications]="true"
+    [hasNotifications]="vm.hasUnread()"
     (notificationsPress)="vm.openNotifications()"
   />
   @if (vm.status() === 'error') {

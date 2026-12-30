@@ -1,15 +1,17 @@
 import { Injector, runInInjectionContext } from '@angular/core';
-import { beforeEach, expect, test } from 'vitest';
+import { beforeEach, expect, test, vi } from 'vitest';
 
 import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
 import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { MockServiceRepository } from '@src/app/core/repositories/service/mock-service.repository.ts';
 import { ServiceRepository } from '@src/app/core/repositories/service/service.repository.ts';
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
+import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 let catalog: CatalogService;
+let injector: Injector;
 beforeEach(() => {
-  const injector = Injector.create({
+  injector = Injector.create({
     providers: [
       { provide: TagRepository, useClass: MockTagRepository },
       { provide: ServiceRepository, useClass: MockServiceRepository },
@@ -107,3 +109,26 @@ test.each(['prestamos', 'Préstamos', ' PRÉSTAMOS ', 'cuota', 'Tarjeta de credi
     expect(await names()).toEqual(['Mi Casa', 'Familia', 'Arriendo']);
   },
 );
+
+test('the revision goes up with each change stored', async () => {
+  await catalog.saveService({ name: 'Telefonía', icon: 'call' });
+  expect(catalog.revision()).toBe(1);
+  await catalog.saveService({ id: 'agua', name: 'Acueducto', icon: 'water_drop' });
+  await catalog.removeService('agua');
+  await catalog.saveTag({ name: 'Finca', icon: 'cottage' });
+  await catalog.removeTag('custom-finca');
+
+  expect(catalog.revision()).toBe(5);
+});
+
+test('the revision stays when a change is refused or cannot be stored', async () => {
+  const services = injector.get(ServiceRepository);
+  vi.spyOn(services, 'add').mockResolvedValue(Result.fail(new Error('disk')));
+  vi.spyOn(services, 'remove').mockResolvedValue(Result.fail(new Error('disk')));
+
+  await catalog.saveService({ name: '', icon: 'call' });
+  await catalog.saveService({ name: 'Telefonía', icon: 'call' });
+  await catalog.removeService('agua');
+
+  expect(catalog.revision()).toBe(0);
+});

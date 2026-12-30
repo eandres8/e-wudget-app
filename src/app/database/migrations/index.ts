@@ -9,6 +9,7 @@ import { loanOrigin } from '@src/app/database/migrations/006-loan-origin.ts';
 import { creditCards } from '@src/app/database/migrations/007-credit-cards.ts';
 import { cardPurchasesAndSubscriptions } from '@src/app/database/migrations/008-card-purchases-subscriptions.ts';
 import { movementService } from '@src/app/database/migrations/009-movement-service.ts';
+import { notifications } from '@src/app/database/migrations/010-notifications.ts';
 
 /**
  * The schema, one step per version, in order. A step already applied on a device is never edited:
@@ -25,4 +26,5 @@ export const migrations: readonly Migration[] = [
   creditCards,
   cardPurchasesAndSubscriptions,
   movementService,
+  notifications,
 ];

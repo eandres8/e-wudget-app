@@ -4,6 +4,7 @@ import type { Loan } from '@src/app/core/entities/loan.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
 import { LoanService } from '@src/app/core/services/loan/loan.service.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { now } from '@src/app/core/utils/calendar.ts';
 import type { LoanRow } from '@src/app/shared/organisms/loan-list/loan-list.ts';
 import { LoanFormViewModel } from '@src/app/ui/loans/viewmodel/loan-form.view-model.ts';
@@ -31,6 +32,8 @@ export class LoansViewModel {
   private readonly service = inject(LoanService);
   private readonly generation = inject(DatabaseGeneration);
 
+  /** The bell shows its dot. */
+  readonly hasUnread = inject(NotificationService).hasUnread;
   readonly status = signal<'loading' | 'ready' | 'error'>('loading');
   private readonly loans = signal<readonly Loan[]>([]);
   private readonly active = computed(() => this.loans().filter((loan) => !loan.isClosed));

@@ -261,3 +261,30 @@ test('warns that the loans are lost too, on the card and in the dialog', async (
   expect(screen.getByText(/con tus movimientos y préstamos/)).toBeTruthy();
   expect(screen.getByText(/etiquetas, servicios, movimientos y préstamos/)).toBeTruthy();
 });
+
+const NOTICE = 'Registra su primer pago y te avisaremos el próximo mes';
+
+test('creating a service explains when it will be told, and editing one does not', async () => {
+  const user = await renderSettings();
+  await user.press(screen.getByRole('button', { name: 'Servicios' }));
+  await user.type(screen.getByLabelText('Nombre del servicio'), 'Telefonía');
+  await user.press(screen.getByRole('button', { name: 'Guardar' }));
+  await waitFor(() => expect(screen.getByText(NOTICE)).toBeTruthy());
+
+  await user.press(screen.getByRole('button', { name: 'Editar Telefonía' }));
+  expect(screen.queryByText(NOTICE)).toBeNull();
+  await user.type(screen.getByLabelText('Nombre del servicio'), ' móvil');
+  await user.press(screen.getByRole('button', { name: 'Guardar cambios' }));
+
+  await waitFor(() => expect(screen.getByText('Telefonía móvil')).toBeTruthy());
+  expect(screen.queryByText(NOTICE)).toBeNull();
+});
+
+test('creating a tag explains nothing', async () => {
+  const user = await renderSettings();
+  await user.type(screen.getByLabelText('Nombre de la etiqueta'), 'Finca');
+  await user.press(screen.getByRole('button', { name: 'Guardar' }));
+
+  await waitFor(() => expect(screen.getByText('Finca')).toBeTruthy());
+  expect(screen.queryByText(NOTICE)).toBeNull();
+});

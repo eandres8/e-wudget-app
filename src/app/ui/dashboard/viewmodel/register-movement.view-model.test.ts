@@ -4,6 +4,7 @@ import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { ServiceRepository } from '@src/app/core/repositories/service/service.repository.ts';
 import { CatalogService } from '@src/app/core/services/catalog.service.ts';
+import { NotificationScheduler } from '@src/app/core/services/notification-scheduler/notification-scheduler.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { RegisterMovementViewModel } from '@src/app/ui/dashboard/viewmodel/register-movement.view-model.ts';
 
@@ -105,4 +106,27 @@ test('registers without a service when the services cannot be read', async () =>
 
   expect(await vm.submit()).toBe(true);
   expect((await payments()).size).toBe(0);
+});
+
+test('asks for the permission after recording the payment of a service', async () => {
+  const askOnce = vi.spyOn(injector.get(NotificationScheduler), 'askOnce').mockReturnValue(new Promise(() => undefined));
+  fill();
+  vm.serviceId.set('agua');
+
+  expect(await vm.submit()).toBe(true);
+
+  expect(askOnce).toHaveBeenCalledTimes(1);
+});
+
+test('does not ask for the permission without a service, nor when the payment is not stored', async () => {
+  const askOnce = vi.spyOn(injector.get(NotificationScheduler), 'askOnce');
+  fill();
+  await vm.submit();
+
+  fill();
+  vm.serviceId.set('agua');
+  vi.spyOn(injector.get(MovementRepository), 'add').mockResolvedValue(Result.fail(new Error('disk')));
+  expect(await vm.submit()).toBe(false);
+
+  expect(askOnce).not.toHaveBeenCalled();
 });

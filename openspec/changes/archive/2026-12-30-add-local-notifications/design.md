@@ -53,7 +53,7 @@ Cada corrida calcula qué debería existir y ajusta ambos destinos. Editar una t
 | Servicio | `service-due:<servicio>:<yyyy-MM>` | 3 días antes y el mismo día |
 | Suscripción | `subscription-charge:<suscripción>:<yyyy-MM>` | el mismo día |
 
-- La ventana va de 30 días atrás a 60 adelante.
+- La ventana va de 30 días atrás a 60 adelante. Se planean hechos hasta 63 días adelante, porque su primer recordatorio, 3 días antes, puede caer dentro de los 60; los recordatorios sí se cortan en 60.
 - El id usa el mes y no el día, para que cambiar el día de corte actualice el aviso en lugar de crear otro. El de cuotas usa el mes del corte porque dos cortes pueden tener su pago en el mismo mes (corte 30 y pago 31: el de febrero se paga el 31 de marzo, igual que el de marzo).
 - **Cuotas:** por compra, `pending(corte - 1 día) - pending(corte)`. Da el valor exacto facturado, incluido el ajuste de la última cuota, sin repetir la aritmética de `CardPurchase`.
 - **Saldo del corte:** `CardAccount.of(...).used` a la fecha menor entre hoy y el corte, con las compras hechas hasta entonces.
@@ -96,7 +96,7 @@ Un hecho anterior a `since` nunca se planea.
 `core/services/notification-scheduler/`: contrato, `ExpoNotificationScheduler` (en `main.ts`) y `NoopNotificationScheduler` (en `provideCoreMocks()`).
 
 - `replaceAll(reminders)`: programa hasta 50, los más cercanos, solo con permiso. Compara con lo ya programado por identificador (`<id>#<n>`) y una huella de fecha y texto en `data`; cancela lo sobrante o cambiado y programa lo que falta. No confía en que repetir un identificador reemplace al anterior, porque Expo no lo documenta. Evita cancelar todo y volver a programar, que dejaría al usuario sin avisos si la app se cierra a medias.
-- Permiso: `granted`, `blocked`, `ensurePermission()` y `openSettings()`.
+- Permiso: `granted`, `blocked`, `askOnce()`, `ensurePermission()` y `openSettings()`. Al registrar se usa `askOnce()`, que solo pregunta si el usuario nunca respondió: tras una negativa, Android todavía permite preguntar y `ensurePermission()` volvería a hacerlo. El botón "Activar avisos" usa `ensurePermission()`.
 - Señales: `arrived` y `takeTap()`.
 - Android: crea el canal `reminders` antes de pedir el permiso, porque Android 13 no muestra el diálogo sin un canal. No se pide el permiso de alarmas exactas: para un recordatorio diario basta la hora aproximada.
 - Registra el manejador que muestra las notificaciones con la app en primer plano.
@@ -127,7 +127,8 @@ Servicio de `core` con `start()`, que `StartupViewModel` llama al quedar en `rea
 - [Si el usuario no abre la app en 60 días, dejan de llegar recordatorios] → Aceptado: sin servidor ni tareas garantizadas no hay forma fiable de renovarlos.
 - [La app no sabe si se pagó la tarjeta] → Los textos dicen cuándo vence, nunca que falta pagar.
 - [Ahorro de batería de Android puede retrasar u omitir avisos] → La lista los muestra al abrir la app.
-- [La documentación de Expo no aclara si las notificaciones programadas funcionan en Expo Go para iOS] → Se comprueba primero, en la tarea 1.2; si no, se usa una compilación de desarrollo.
+- [Expo Go] → iOS: comprobado el 2026-12-30 en el simulador (iOS 27.3, Expo Go 58.0.9, permiso provisional): una notificación programada a 2 minutos llegó puntual con la app cerrada. iOS devuelve el disparador como segundos restantes, no como fecha, y por eso la huella va en `data`. Android: Expo Go no permite cargar `expo-notifications` (lo indica `@ng-native/expo`), así que exige una compilación de desarrollo. **Pendiente de comprobar en Android.**
+- [Al reanudar una suscripción, la app no sabe desde cuándo estuvo suspendida] → Un cobro de los últimos 30 días que cayó durante la suspensión puede aparecer en la lista. Evitarlo exige guardar la fecha del cambio de estado.
 - [Cambiar de zona horaria desplaza los recordatorios ya programados] → Se corrigen al volver a abrir la app.
 - [Los textos del sistema pueden quedar en pantalla después de pagar] → Al abrir la app el aviso ya no está en la lista.
 

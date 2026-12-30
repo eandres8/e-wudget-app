@@ -5,6 +5,16 @@
     [editable]="false"
     (back)="vm.back()"
   />
+  @if (vm.remindersOff()) {
+  <view class="gap-3 rounded-lg border border-outline/40 bg-surface p-4">
+    <text class="font-body text-body-sm text-on-surface-variant"
+      >Tu dispositivo no te muestra los avisos. Actívalos para recibirlos aunque la app esté cerrada.</text
+    >
+    <view class="self-start">
+      <button label="Activar avisos" [compact]="true" (press)="vm.turnOnReminders()"></button>
+    </view>
+  </view>
+  }
   @if (vm.status() === 'error') {
   <text accessibilityRole="alert" class="text-center font-body text-body-md text-danger"
     >No se pudieron cargar tus notificaciones.</text
@@ -14,6 +24,7 @@
     [rows]="vm.rows()"
     [filter]="vm.filter()"
     (filterChosen)="vm.chooseFilter($event)"
+    (read)="vm.markRead($event)"
     (open)="vm.open($event)"
   />
   }

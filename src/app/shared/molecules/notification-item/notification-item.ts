@@ -1,4 +1,4 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Pressable, Text, View } from '@ng-native/components';
 import { Button } from '@src/app/shared/atoms/button/button.ts';
 import { Icon } from '@src/app/shared/atoms/icon/icon.ts';
@@ -25,11 +25,11 @@ export interface NotificationRow {
 /**
  * NotificationItem - one notification: icon, category and moment, title and a dot while unread.
  * Pressing it expands the detail, with its link if it has one, or collapses it to one line. It
- * starts expanded when unread.
+ * starts collapsed. The first time an unread one is expanded it emits `read`.
  *
  * @level Molecule
  * @composition IconBadge, Icon, Button
- * @example <notification-item [row]="row" (open)="vm.open(row.id)" />
+ * @example <notification-item [row]="row" (read)="vm.markRead(row.id)" (open)="vm.open(row.id)" />
  */
 @Component({
   selector: 'notification-item',
@@ -39,10 +39,15 @@ export interface NotificationRow {
 export class NotificationItem {
   readonly row = input.required<NotificationRow>();
   readonly open = output<void>();
+  readonly read = output<void>();
 
-  protected readonly expanded = linkedSignal(() => this.row().unread);
+  protected readonly expanded = signal(false);
+  private reported = false;
 
   protected toggle(): void {
     this.expanded.update((expanded) => !expanded);
+    if (!this.expanded() || !this.row().unread || this.reported) return;
+    this.reported = true;
+    this.read.emit();
   }
 }

@@ -32,6 +32,7 @@ test('reports the id of the notification whose link is pressed', async () => {
   const open = vi.fn();
   await render(NotificationList, { inputs: { rows: [row], filter: 'all' }, on: { open } });
 
+  await userEvent.setup().press(screen.getByRole('button', { name: /Fecha de corte/ }));
   await userEvent.setup().press(screen.getByRole('button', { name: 'Ver tarjeta' }));
 
   expect(open).toHaveBeenCalledWith('n1');
@@ -47,4 +48,13 @@ test('says the chosen category is empty', async () => {
   await render(NotificationList, { inputs: { rows: [], filter: 'services' } });
 
   expect(screen.getByText('No hay notificaciones en esta categoría')).toBeTruthy();
+});
+
+test('reports the id of the unread notification that is expanded', async () => {
+  const read = vi.fn();
+  await render(NotificationList, { inputs: { rows: [row], filter: 'all' }, on: { read } });
+
+  await userEvent.setup().press(screen.getByRole('button', { name: /Fecha de corte/ }));
+
+  expect(read.mock.calls).toEqual([['n1']]);
 });

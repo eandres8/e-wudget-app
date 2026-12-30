@@ -1,7 +1,7 @@
 <dashboard-template>
   <dashboard-header
     [name]="vm.userName()"
-    [hasNotifications]="true"
+    [hasNotifications]="vm.hasUnread()"
     (notificationsPress)="vm.openNotifications()"
   />
   <balance-card

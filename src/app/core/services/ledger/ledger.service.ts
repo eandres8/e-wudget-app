@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 
 import { MAX_MOVEMENT_TAGS } from '@src/app/core/constants/system-tags.ts';
 import type { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
@@ -33,6 +33,10 @@ export interface RegisterMovementCommand {
 export class LedgerService {
   private readonly movements = inject(MovementRepository);
   private readonly tagsRepository = inject(TagRepository);
+
+  private readonly writes = signal(0);
+  /** Goes up with every successful change: whoever depends on the movements reads again. */
+  readonly revision = this.writes.asReadonly();
 
   /** The movements of a period that pass the filter, newest first. */
   movementsIn(period: Period, filter: MovementFilter): Promise<Result<readonly Movement[]>> {
@@ -79,6 +83,8 @@ export class LedgerService {
     if (!registered.isOk) return registered;
 
     const saved = await this.movements.add(registered.data);
-    return saved.isOk ? registered : saved;
+    if (!saved.isOk) return saved;
+    this.writes.update((count) => count + 1);
+    return registered;
   }
 }

@@ -5,6 +5,7 @@ import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { CreditCardRepository } from '@src/app/core/repositories/credit-card/credit-card.repository.ts';
 import { CreditCardService } from '@src/app/core/services/credit-card/credit-card.service.ts';
+import { NotificationScheduler } from '@src/app/core/services/notification-scheduler/notification-scheduler.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { CreditCardFormViewModel } from '@src/app/ui/credit-cards/viewmodel/credit-card-form.view-model.ts';
 
@@ -19,6 +20,7 @@ const open = async () => {
     form: view.componentRef.instance.form,
     service: view.componentRef.injector.get(CreditCardService),
     repository: view.componentRef.injector.get(CreditCardRepository),
+    askOnce: vi.spyOn(view.componentRef.injector.get(NotificationScheduler), 'askOnce'),
   };
 };
 
@@ -180,4 +182,29 @@ test('opening a new card after an edit goes back to the registration texts', asy
   form.open();
 
   expect([form.title(), form.editing(), form.name(), form.usedTotal()]).toEqual(['Agregar Tarjeta', false, '', '']);
+});
+
+test('asks for the permission after registering a card, without holding the sheet', async () => {
+  const { form, askOnce } = await open();
+  askOnce.mockReturnValue(new Promise(() => undefined));
+  form.open();
+  fill(form);
+
+  expect(await form.submit()).toBe(true);
+
+  expect(form.visible()).toBe(false);
+  expect(askOnce).toHaveBeenCalledTimes(1);
+});
+
+test('does not ask for the permission when the card is not stored, nor on an edit', async () => {
+  const { form, service, repository, askOnce } = await open();
+  const card = await firstCard(service);
+  form.edit(card, card.manualBalance);
+  await form.submit();
+  vi.spyOn(repository, 'add').mockResolvedValue(Result.fail(new Error('disk')));
+  form.open();
+  fill(form);
+  await form.submit();
+
+  expect(askOnce).not.toHaveBeenCalled();
 });

@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
 import {
+  addDays,
   addMonths,
+  atTime,
   dayOfMonth,
   daysAgo,
   differenceInCalendarDays,
@@ -73,4 +75,18 @@ test('a month without that day ends on its last one', () => {
 test('formats a full date and round-trips the plain one', () => {
   expect(formatDate(moment({ year: 2026, month: 12, day: 5 }))).toBe('05 Dic 2026');
   expect(toIsoDate(fromIsoDate('2027-01-31'))).toBe('2027-01-31');
+});
+
+test('moves whole days across the month and the year, keeping the time', () => {
+  const eve = moment({ year: 2026, month: 12, day: 31, hours: 9 });
+
+  expect(addDays(eve, 1)).toEqual(moment({ year: 2027, month: 1, day: 1, hours: 9 }));
+  expect(addDays(moment({ year: 2027, month: 3, day: 1 }), -1)).toEqual(moment({ year: 2027, month: 2, day: 28 }));
+});
+
+test('sets the time of a day without touching the one given', () => {
+  const value = moment({ year: 2026, month: 12, day: 31, hours: 23, minutes: 59 });
+
+  expect(atTime(value, { hours: 9, minutes: 0 })).toEqual(moment({ year: 2026, month: 12, day: 31, hours: 9 }));
+  expect(value.getHours()).toBe(23);
 });

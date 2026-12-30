@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 
 import { RESERVED_TAG_MESSAGE, isReservedTagName } from '@src/app/core/constants/system-tags.ts';
 import { Tag } from '@src/app/core/entities/tag.ts';
@@ -20,6 +20,10 @@ export interface CatalogDraft {
 export class CatalogService {
   private readonly tagsRepository = inject(TagRepository);
   private readonly servicesRepository = inject(ServiceRepository);
+
+  private readonly writes = signal(0);
+  /** Goes up with every successful change: whoever depends on the catalogs reads again. */
+  readonly revision = this.writes.asReadonly();
 
   /** The user's tags and the system's, in the order the repository gives them. */
   tags(): Promise<Result<readonly Tag[]>> {
@@ -55,7 +59,7 @@ export class CatalogService {
     const saved = current
       ? await this.tagsRepository.update(tag.data)
       : await this.tagsRepository.add(tag.data);
-    return saved.isOk ? tag : saved;
+    return this.written(saved.isOk ? tag : saved);
   }
 
   /** Any tag of the user's can go, the last one included: a movement needs none. */
@@ -65,7 +69,7 @@ export class CatalogService {
     if (all.data.find((tag) => tag.id === id)?.isSystem) {
       return Result.fail(new Error('Las etiquetas del sistema no se pueden borrar'));
     }
-    return this.tagsRepository.remove(id);
+    return this.written(await this.tagsRepository.remove(id));
   }
 
   async saveService(draft: CatalogDraft): Promise<Result<MonthlyService>> {
@@ -88,11 +92,17 @@ export class CatalogService {
     const saved = current
       ? await this.servicesRepository.update(service.data)
       : await this.servicesRepository.add(service.data);
-    return saved.isOk ? service : saved;
+    return this.written(saved.isOk ? service : saved);
   }
 
-  removeService(id: string): Promise<Result<void>> {
-    return this.servicesRepository.remove(id);
+  async removeService(id: string): Promise<Result<void>> {
+    return this.written(await this.servicesRepository.remove(id));
+  }
+
+  /** Counts the change when it was stored, and passes the answer on. */
+  private written<T>(result: Result<T>): Result<T> {
+    if (result.isOk) this.writes.update((count) => count + 1);
+    return result;
   }
 }
 

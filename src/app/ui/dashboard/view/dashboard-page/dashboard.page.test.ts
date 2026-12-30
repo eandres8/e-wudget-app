@@ -3,6 +3,7 @@ import { NativeNavigation } from '@ng-native/router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { DashboardPage } from '@src/app/ui/dashboard/view/dashboard-page/dashboard.page.ts';
 
 @Component({
@@ -314,4 +315,16 @@ test('changing to an income hides the services and forgets the one chosen', asyn
 
   await press('Egreso / Gasto');
   expect(screen.getByRole('button', { name: 'Agua' }).props['accessibilityState']).toMatchObject({ selected: false });
+});
+
+test('the bell has its dot only while something is unread', async () => {
+  const { injector } = (await renderDashboard()).componentRef;
+  await waitFor(() => expect(screen.getByLabelText('Sin leer')).toBeTruthy());
+
+  const notifications = injector.get(NotificationService);
+  await notifications.markRead('cutoff-nu');
+  expect(screen.getByLabelText('Sin leer')).toBeTruthy();
+  await notifications.markRead('due-luz');
+
+  await waitFor(() => expect(screen.queryByLabelText('Sin leer')).toBeNull());
 });

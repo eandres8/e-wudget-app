@@ -51,7 +51,7 @@ test('an old install applies only the missing migrations', async () => {
   const db = await databaseAt(3, '');
   const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
   await openOn(db);
-  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1, 1, 1]);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1, 1, 1, 1]);
   ups.forEach((up) => up.mockRestore());
   expect(await versionOf(db)).toBe(latest);
 });
@@ -412,4 +412,26 @@ test('a movement refuses a service that does not exist', async () => {
   await db.execAsync('PRAGMA foreign_keys = ON;');
 
   await expect(db.execAsync(expense('m1', 'missing'))).rejects.toThrow(/FOREIGN KEY/);
+});
+
+test('upgrading a version 9 database keeps its data and adds an empty list of notifications', async () => {
+  const db = await databaseAt(9, `${card()}; ${purchase()}; ${subscription()}; ${service} ${expense('m1', 'internet')};`);
+  await openOn(db);
+
+  expect(await versionOf(db)).toBe(latest);
+  for (const table of ['credit_card', 'card_purchase', 'card_subscription', 'monthly_service']) {
+    expect(await db.getFirstAsync(`SELECT COUNT(*) AS total FROM ${table}`)).toEqual({ total: 1 });
+  }
+  expect(await db.getFirstAsync('SELECT id, service_id FROM movement')).toEqual({ id: 'm1', service_id: 'internet' });
+  expect(await db.getFirstAsync('SELECT COUNT(*) AS total FROM notification')).toEqual({ total: 0 });
+});
+
+test('a notification is born unread, and is read or not', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  const row = { id: 'n1', kind: 'card-cutoff', event_on: '2026-12-15', occurred_at: 1, content: '{}' };
+  await db.execAsync(insert('notification', row));
+
+  expect(await db.getFirstAsync('SELECT is_read FROM notification')).toEqual({ is_read: 0 });
+  await expect(db.execAsync(insert('notification', { ...row, id: 'n2', is_read: 2 }))).rejects.toThrow();
 });

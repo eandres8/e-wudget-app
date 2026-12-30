@@ -31,9 +31,10 @@ test('lists the notifications with the unread count', async () => {
   await waitFor(() => expect(screen.getByText('2 sin leer')).toBeTruthy());
   expect(screen.getByRole('header', { name: 'Notificaciones' })).toBeTruthy();
   expect(screen.getByText('Fecha de corte: Nu Mastercard •••• 0042')).toBeTruthy();
-  expect(screen.getByText(/saldo utilizado de \$1\.180\.000/)).toBeTruthy();
-  expect(screen.getByText(/Valor estimado: aprox\. \$178\.400/)).toBeTruthy();
-  expect(screen.getByText('Cargo confirmado: Netflix ($44.900)')).toBeTruthy();
+  expect(screen.getByText('Saldo $1.180.000')).toBeTruthy();
+  expect(screen.getByText('Cobro previsto: Netflix ($44.900)')).toBeTruthy();
+  expect(screen.getAllByTestId('unread-dot')).toHaveLength(2);
+  expect(screen.queryByRole('button', { name: /^Ver / })).toBeNull();
 });
 
 test('filters by category and offers no link for a service', async () => {
@@ -44,6 +45,8 @@ test('filters by category and offers no link for a service', async () => {
 
   expect(screen.getByText(/Luz \/ Energía vence el/)).toBeTruthy();
   expect(screen.queryByText(/Fecha de corte/)).toBeNull();
+  await press(/Luz \/ Energía/);
+  expect(screen.getByText(/Valor estimado: aprox\. \$178\.400/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: /^Ver / })).toBeNull();
 });
 
@@ -60,10 +63,33 @@ test('says it could not read them', async () => {
     async all() {
       return Result.fail(new Error('locked'));
     }
+    apply = async () => Result.ok(undefined);
+    markRead = async () => Result.ok(undefined);
+    clear = async () => Result.ok(undefined);
   }
 
   await renderPage([{ provide: NotificationRepository, useClass: Broken }]);
 
   await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
   expect(screen.getByText('No se pudieron cargar tus notificaciones.')).toBeTruthy();
+});
+
+test('expanding one marks it as read and leaves it expanded', async () => {
+  await renderPage();
+  await waitFor(() => expect(screen.getByText('2 sin leer')).toBeTruthy());
+
+  await press(/Fecha de corte/);
+
+  await waitFor(() => expect(screen.getByText('1 sin leer')).toBeTruthy());
+  expect(screen.getByText(/saldo utilizado de \$1\.180\.000/)).toBeTruthy();
+  expect(screen.getAllByTestId('unread-dot')).toHaveLength(1);
+});
+
+test('offers to turn the reminders on until the permission is given', async () => {
+  await renderPage();
+  await waitFor(() => expect(screen.getByText('2 sin leer')).toBeTruthy());
+
+  await press('Activar avisos');
+
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Activar avisos' })).toBeNull());
 });

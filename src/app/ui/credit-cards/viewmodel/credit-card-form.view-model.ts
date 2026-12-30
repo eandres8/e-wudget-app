@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import type { CardNetwork, CreditCard } from '@src/app/core/entities/credit-card.ts';
 import type { Money } from '@src/app/core/entities/money.ts';
+import { NotificationScheduler } from '@src/app/core/services/notification-scheduler/notification-scheduler.service.ts';
 import { CreditCardService, type CreditCardDraft } from '@src/app/core/services/credit-card/credit-card.service.ts';
 
 const NEW_EYEBROW = 'Tarjeta de crédito';
@@ -14,6 +15,7 @@ const NEW_SUBMIT = 'Guardar Tarjeta';
 @Injectable()
 export class CreditCardFormViewModel {
   private readonly cards = inject(CreditCardService);
+  private readonly scheduler = inject(NotificationScheduler);
 
   readonly eyebrow = signal(NEW_EYEBROW);
   readonly title = signal(NEW_TITLE);
@@ -79,6 +81,7 @@ export class CreditCardFormViewModel {
     if (this.submitting()) return false;
     this.submitting.set(true);
     this.error.set('');
+    const editing = this.editingId !== undefined;
     const saved = this.editingId
       ? await this.cards.update(this.editingId, this.draft())
       : await this.cards.register(this.draft());
@@ -90,6 +93,8 @@ export class CreditCardFormViewModel {
     }
     this.reset();
     this.visible.set(false);
+    // Not awaited: the answer changes nothing of what was saved.
+    if (!editing) void this.scheduler.askOnce();
     return true;
   }
 

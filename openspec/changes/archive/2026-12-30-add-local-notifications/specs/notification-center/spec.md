@@ -35,9 +35,7 @@ Sin el permiso de notificaciones, la pantalla SHALL mostrar un mensaje con la ac
 - **WHEN** el permiso está concedido
 - **THEN** la pantalla no muestra el mensaje
 
-## MODIFIED Requirements
-
-### Requirement: Contador de no leídas
+### Requirement: Contador y lectura de notificaciones
 La pantalla SHALL mostrar bajo el título la cantidad de notificaciones no leídas, o "Todo al día" cuando no hay ninguna. Expandir una notificación SHALL marcarla como leída, y ese estado SHALL conservarse entre sesiones.
 
 #### Scenario: Hay sin leer
@@ -51,6 +49,8 @@ La pantalla SHALL mostrar bajo el título la cantidad de notificaciones no leíd
 #### Scenario: Reiniciar la app
 - **WHEN** el usuario lee una notificación, cierra la app y la abre de nuevo
 - **THEN** la notificación sigue leída
+
+## MODIFIED Requirements
 
 ### Requirement: Aviso de cargo de suscripción
 El aviso de suscripción SHALL pertenecer a la categoría "Suscripciones", filtrarse bajo "Tarjetas" y anunciar un cobro previsto: nombre de la suscripción, valor, fecha del cobro y tarjeta. SHALL NOT afirmar que el cargo está confirmado.
@@ -80,3 +80,9 @@ Los avisos de corte, de cuotas y de suscripción expandidos SHALL ofrecer un enl
 #### Scenario: Aviso de servicio
 - **WHEN** el usuario expande un aviso de servicio
 - **THEN** no ve botones de acción
+
+## REMOVED Requirements
+
+### Requirement: Contador de no leídas
+**Reason**: Decía que expandir una notificación no la marca como leída, y ahora sí la marca.
+**Migration**: Lo reemplaza "Contador y lectura de notificaciones".

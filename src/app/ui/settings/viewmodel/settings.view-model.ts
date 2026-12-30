@@ -26,6 +26,7 @@ export interface CatalogSection {
 }
 
 const SECTION_ICONS: Record<string, string> = { tags: 'sell', services: 'electric_bolt' };
+const SERVICE_CREATED = 'Registra su primer pago y te avisaremos el próximo mes';
 const MIN_PASSWORD_LENGTH = 6;
 
 export const SECTIONS: readonly CatalogSection[] = [
@@ -76,6 +77,8 @@ export class SettingsViewModel {
   readonly pendingRemoval = signal<CatalogItem | undefined>(undefined);
   readonly busy = signal(false);
   readonly error = signal('');
+  /** What follows after creating a service; empty otherwise. */
+  readonly notice = signal('');
 
   readonly databaseInfo = signal<DatabaseInfo | undefined>(undefined);
   readonly databaseError = signal('');
@@ -173,6 +176,7 @@ export class SettingsViewModel {
     this.name.set(item.title);
     this.icon.set(item.icon);
     this.error.set('');
+    this.notice.set('');
   }
 
   cancelEdit(): void {
@@ -181,6 +185,7 @@ export class SettingsViewModel {
 
   /** Creates the item in the form, or saves the changes to the one being edited. */
   async save(): Promise<void> {
+    this.notice.set('');
     this.busy.set(true);
     const draft = { id: this.editingId(), name: this.name(), icon: this.icon() };
     const saved =
@@ -194,6 +199,7 @@ export class SettingsViewModel {
       return;
     }
     this.resetForm();
+    if (this.sectionId() === 'services' && !draft.id) this.notice.set(SERVICE_CREATED);
     await this.load();
   }
 
@@ -225,6 +231,7 @@ export class SettingsViewModel {
   }
 
   private resetForm(): void {
+    this.notice.set('');
     this.editingId.set(undefined);
     this.name.set('');
     this.icon.set(this.section().icons[0]);
