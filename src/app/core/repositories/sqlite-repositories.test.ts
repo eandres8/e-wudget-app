@@ -11,7 +11,12 @@ import { Period } from '@src/app/core/entities/period.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { SqliteMovementRepository } from '@src/app/core/repositories/movement/sqlite-movement.repository.ts';
+import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
+import { SqliteLoanRepository } from '@src/app/core/repositories/loan/sqlite-loan.repository.ts';
+import { SqliteServiceRepository } from '@src/app/core/repositories/service/sqlite-service.repository.ts';
 import { SqliteTagRepository } from '@src/app/core/repositories/tag/sqlite-tag.repository.ts';
+import { Loan } from '@src/app/core/entities/loan.ts';
+import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { Tag } from '@src/app/core/entities/tag.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
 import { ProfileRepository } from '@src/app/core/repositories/profile/profile.repository.ts';
@@ -243,4 +248,95 @@ test('services answer with a Result over the SQLite repositories', async () => {
 
   expect(unwrap(await ledger.movementsIn(Period.of(now()), MovementFilter.none))).toEqual([]);
   expect((await profile.currentProfile()).isOk).toBe(false);
+});
+
+const payment = (id: string, pesos: number, occurredAt: Date, serviceId?: string) =>
+  new Movement({
+    id,
+    concept: 'Recibo de luz',
+    amount: Money.of(pesos),
+    kind: 'expense',
+    tags: [],
+    detail: 'Luz / Energía',
+    icon: 'bolt',
+    occurredAt,
+    serviceId,
+  });
+
+const seedServices = async (services = repo(SqliteServiceRepository)) => {
+  await services.add(new MonthlyService('luz', 'Luz / Energía', 'bolt'));
+  await services.add(new MonthlyService('agua', 'Agua', 'water_drop'));
+  return services;
+};
+
+test('stores the service a movement pays and reads it back', async () => {
+  const repository = repo(SqliteMovementRepository);
+  await seedServices();
+  await repository.add(payment('linked', 100, on(3), 'luz'));
+  await repository.add(payment('loose', 100, on(2)));
+
+  const read = unwrap(await repository.inPeriod(november, MovementFilter.none));
+  expect(read.map((m) => m.serviceId)).toEqual(['luz', undefined]);
+});
+
+test('the payment of a loan is stored with its installment and no service', async () => {
+  const loans = repo(SqliteLoanRepository);
+  const loan = new Loan({
+    id: 'l1',
+    bank: 'Banco',
+    label: '',
+    pending: Money.of(1_000),
+    installment: Money.of(100),
+    dueDay: 5,
+    nextInstallment: 1,
+    nextDueOn: on(5),
+    createdAt: on(1),
+  });
+  unwrap(await loans.add(loan));
+  const paid = unwrap(loan.pay(Money.of(900)));
+  unwrap(await loans.recordPayment(paid.loan, payment('p1', 100, on(5)), 1));
+
+  const db = await appDatabase.ready();
+  expect(await db.getAllAsync('SELECT id, loan_id, installment_number, service_id FROM movement')).toEqual([
+    { id: 'p1', loan_id: 'l1', installment_number: 1, service_id: null },
+  ]);
+});
+
+test('deleting a service keeps its movements and the totals, and empties its history', async () => {
+  const repository = repo(SqliteMovementRepository);
+  const services = await seedServices();
+  await repository.add(payment('a', 100, on(2), 'luz'));
+  await repository.add(payment('b', 200, on(3), 'luz'));
+
+  unwrap(await services.remove('luz'));
+
+  const kept = unwrap(await repository.inPeriod(november, MovementFilter.none));
+  expect(kept.map((m) => [m.id, m.amount.pesos, m.detail, m.serviceId])).toEqual([
+    ['b', 200, 'Luz / Energía', undefined],
+    ['a', 100, 'Luz / Energía', undefined],
+  ]);
+  expect(unwrap(await repository.summary(november, MovementFilter.none)).expense.pesos).toBe(300);
+  expect(unwrap(await repository.servicePayments()).size).toBe(0);
+});
+
+test.each([
+  ['SQLite', SqliteMovementRepository],
+  ['mock', MockMovementRepository],
+])('%s groups the payments by service, newest first, without the unlinked ones', async (_, type) => {
+  const repository: MovementRepository = repo<MovementRepository>(type);
+  await seedServices();
+  await repository.add(payment('old', 100, on(2, 10), 'luz'));
+  await repository.add(payment('new', 300, on(2), 'luz'));
+  await repository.add(payment('middle', 200, on(20, 10), 'luz'));
+  await repository.add(payment('water', 50, on(1), 'agua'));
+  await repository.add(payment('loose', 999, on(4)));
+
+  const payments = unwrap(await repository.servicePayments());
+  expect([...payments.keys()].sort()).toEqual(['agua', 'luz']);
+  expect(payments.get('luz')?.map((p) => [p.amount.pesos, p.paidAt.getTime()])).toEqual([
+    [300, on(2).getTime()],
+    [200, on(20, 10).getTime()],
+    [100, on(2, 10).getTime()],
+  ]);
+  expect(payments.get('agua')?.map((p) => p.amount.pesos)).toEqual([50]);
 });

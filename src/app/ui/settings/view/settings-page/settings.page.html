@@ -57,6 +57,9 @@
         (submitted)="vm.save()"
         (cancelled)="vm.cancelEdit()"
       />
+      @if (vm.notice()) {
+        <text accessibilityLiveRegion="polite" class="text-body-sm text-on-surface-variant">{{ vm.notice() }}</text>
+      }
 
       <catalog-list
         [title]="vm.section().listTitle"

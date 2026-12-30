@@ -21,7 +21,11 @@ import { CreditCardService } from '@src/app/core/services/credit-card/credit-car
 import { LoanService } from '@src/app/core/services/loan/loan.service.ts';
 import { MockNotificationRepository } from '@src/app/core/repositories/notification/mock-notification.repository.ts';
 import { NotificationRepository } from '@src/app/core/repositories/notification/notification.repository.ts';
+import { SqliteNotificationRepository } from '@src/app/core/repositories/notification/sqlite-notification.repository.ts';
 import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
+import { NotificationReconciler } from '@src/app/core/services/notification/notification-reconciler.ts';
+import { NoopNotificationScheduler } from '@src/app/core/services/notification-scheduler/noop-notification-scheduler.service.ts';
+import { NotificationScheduler } from '@src/app/core/services/notification-scheduler/notification-scheduler.service.ts';
 import { DatabaseInfoService } from '@src/app/core/services/database-info.service.ts';
 import { MockMovementRepository } from '@src/app/core/repositories/movement/mock-movement.repository.ts';
 import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
@@ -64,11 +68,13 @@ const services: Provider[] = [
   ProfileService,
   SetupService,
   NotificationService,
+  NotificationReconciler,
 ];
 
 /**
- * Binds each repository port to its SQLite implementation. `SplashService` and `DatabaseFileService` are
- * bound in `main.ts`, since their Expo implementations load native modules that tests cannot.
+ * Binds each repository port to its SQLite implementation. `SplashService`, `DatabaseFileService` and
+ * `NotificationScheduler` are bound in `main.ts`, to their Expo implementations: they use native
+ * modules that tests do not have.
  */
 export function provideCore(): Provider[] {
   return [
@@ -82,8 +88,7 @@ export function provideCore(): Provider[] {
     { provide: ProfileRepository, useClass: SqliteProfileRepository },
     { provide: SetupRepository, useClass: SqliteSetupRepository },
     { provide: DatabaseInfoRepository, useClass: SqliteDatabaseInfoRepository },
-    // Demo data until there is a real source of notifications.
-    { provide: NotificationRepository, useClass: MockNotificationRepository },
+    { provide: NotificationRepository, useClass: SqliteNotificationRepository },
     ...services,
   ];
 }
@@ -104,6 +109,7 @@ export function provideCoreMocks(): Provider[] {
     { provide: NotificationRepository, useClass: MockNotificationRepository },
     { provide: SplashService, useClass: NoopSplashService },
     { provide: DatabaseFileService, useClass: NoopDatabaseFileService },
+    { provide: NotificationScheduler, useClass: NoopNotificationScheduler },
     ...services,
   ];
 }

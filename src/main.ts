@@ -23,6 +23,8 @@ import { provideCore } from '@src/app/core/core.providers.ts';
 import { forceLightScheme } from '@src/app/core/utils/appearance/force-light-scheme.ts';
 import { DatabaseFileService } from '@src/app/core/services/database-file/database-file.service.ts';
 import { ExpoDatabaseFileService } from '@src/app/core/services/database-file/expo-database-file.service.ts';
+import { ExpoNotificationScheduler } from '@src/app/core/services/notification-scheduler/expo-notification-scheduler.service.ts';
+import { NotificationScheduler } from '@src/app/core/services/notification-scheduler/notification-scheduler.service.ts';
 import { ExpoSplashService } from '@src/app/core/services/splash/expo-splash.service.ts';
 import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
@@ -54,6 +56,7 @@ AppRegistry.registerRunnable('main', async ({ rootTag }) => {
       provideNativeRouter(routes, withComponentInputBinding()),
       { provide: SplashService, useClass: ExpoSplashService },
       { provide: DatabaseFileService, useClass: ExpoDatabaseFileService },
+      { provide: NotificationScheduler, useClass: ExpoNotificationScheduler },
     ],
     // The Tailwind sheet Metro generates from `src/styles.css`.
     globalStyles: tailwind,

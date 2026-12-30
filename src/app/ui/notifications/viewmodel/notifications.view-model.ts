@@ -1,7 +1,8 @@
 import { PlatformLocation } from '@angular/common';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { NativeNavigation, type NativePlatformLocation } from '@ng-native/router';
 import type { AppNotification } from '@src/app/core/entities/app-notification.ts';
+import { NotificationScheduler } from '@src/app/core/services/notification-scheduler/notification-scheduler.service.ts';
 import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { differenceInCalendarDays, formatDayMonth, formatTime12h, now, type Moment } from '@src/app/core/utils/calendar.ts';
 import type { NotificationRow } from '@src/app/shared/molecules/notification-item/notification-item.ts';
@@ -29,6 +30,21 @@ const textsOf = ({ content }: AppNotification) => {
         action: 'Ver tarjeta',
       };
     }
+    case 'card-payment': {
+      const card = `${content.cardName} •••• ${content.last4}`;
+      const due = formatDayMonth(content.dueDate);
+      const amount = content.amount.format();
+      const purchases = `${content.purchases} ${content.purchases === 1 ? 'compra' : 'compras'}`;
+      return {
+        icon: 'payments',
+        tone: 'primary' as const,
+        category: 'Tarjetas',
+        title: `Cuotas por pagar: ${card}`,
+        preview: `${amount} · ${due}`,
+        description: `Las cuotas de ${purchases} suman ${amount}. Fecha de pago: ${due}.`,
+        action: 'Ver tarjeta',
+      };
+    }
     case 'service-due': {
       const due = formatDayMonth(content.dueDate);
       const amount = `aprox. ${content.estimatedAmount.format()}`;
@@ -48,9 +64,9 @@ const textsOf = ({ content }: AppNotification) => {
         icon: 'subscriptions',
         tone: 'neutral' as const,
         category: 'Suscripciones',
-        title: `Cargo confirmado: ${content.subscriptionName} (${amount})`,
+        title: `Cobro previsto: ${content.subscriptionName} (${amount})`,
         preview: card,
-        description: `Se cargaron ${amount} de ${content.subscriptionName} el ${formatDayMonth(content.chargedAt)} a tu tarjeta ${card}.`,
+        description: `El cobro de ${amount} de ${content.subscriptionName} está previsto para el ${formatDayMonth(content.chargedAt)} en tu tarjeta ${card}.`,
         action: 'Ver suscripción',
       };
     }
@@ -61,6 +77,7 @@ const textsOf = ({ content }: AppNotification) => {
 @Injectable()
 export class NotificationsViewModel {
   private readonly service = inject(NotificationService);
+  private readonly scheduler = inject(NotificationScheduler);
   private readonly navigation = inject(NativeNavigation);
   private readonly location = inject(PlatformLocation) as NativePlatformLocation;
 
@@ -88,8 +105,28 @@ export class NotificationsViewModel {
     return unread === 0 ? 'Todo al día' : `${unread} sin leer`;
   });
 
+  /** The system does not let the app show notifications: the list works, but nothing arrives. */
+  readonly remindersOff = computed(() => !this.scheduler.granted());
+
+  /** Only the answer to the latest read is kept. */
+  private reads = 0;
+
   constructor() {
-    void this.load();
+    effect(() => {
+      this.service.revision();
+      untracked(() => void this.load());
+    });
+  }
+
+  /** Asks for the permission, or opens the settings when the system no longer asks. */
+  async turnOnReminders(): Promise<void> {
+    if (this.scheduler.blocked()) this.scheduler.openSettings();
+    else await this.scheduler.ensurePermission();
+  }
+
+  async markRead(id: string): Promise<void> {
+    const marked = await this.service.markRead(id);
+    if (!marked.isOk) console.error('Notification not marked as read', marked.error);
   }
 
   chooseFilter(filter: NotificationFilter): void {
@@ -109,7 +146,10 @@ export class NotificationsViewModel {
   }
 
   private async load(): Promise<void> {
+    const read = ++this.reads;
     const notifications = await this.service.notifications();
+    if (read !== this.reads) return;
+
     if (notifications.isOk) this.notifications.set(notifications.data);
     this.status.set(notifications.isOk ? 'ready' : 'error');
   }

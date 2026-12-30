@@ -1,7 +1,8 @@
-import { Injectable, inject, linkedSignal } from '@angular/core';
+import { Injectable, effect, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
+import { NotificationReconciler } from '@src/app/core/services/notification/notification-reconciler.ts';
 import { SetupService } from '@src/app/core/services/setup.service.ts';
 import { SplashService } from '@src/app/core/services/splash/splash.service.ts';
 
@@ -24,6 +25,11 @@ export class StartupViewModel {
   });
 
   constructor() {
+    const reconciler = inject(NotificationReconciler);
+    // Not before: during the initial setup there is nothing to tell the user about.
+    effect(() => {
+      if (this.state() === 'ready') reconciler.start();
+    });
     void this.start();
   }
 

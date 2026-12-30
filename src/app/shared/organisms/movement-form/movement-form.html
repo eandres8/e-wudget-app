@@ -30,6 +30,12 @@
     </scroll-view>
   </form-field>
 
+  @if (kind() === 'expense' && services().length > 0) {
+  <form-field label="Servicio (opcional)">
+    <chip-select [options]="services()" [hint]="serviceHint()" [(selected)]="serviceId" />
+  </form-field>
+  }
+
   @if (error()) {
   <text class="text-body-sm text-danger" accessibilityRole="alert"
     >{{ error() }}</text

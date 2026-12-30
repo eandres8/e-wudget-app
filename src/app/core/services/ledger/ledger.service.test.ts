@@ -1,6 +1,7 @@
 import { Injector, runInInjectionContext } from '@angular/core';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
+import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { Tag } from '@src/app/core/entities/tag.ts';
 import { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
@@ -9,6 +10,7 @@ import { MockTagRepository } from '@src/app/core/repositories/tag/mock-tag.repos
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { TagRepository } from '@src/app/core/repositories/tag/tag.repository.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
+import { Result } from '@src/app/core/utils/types/result.type.ts';
 
 const tag = (id: string) => new Tag(id, id, '', 'home');
 const tags = ['a', 'b', 'c', 'd'].map(tag);
@@ -138,4 +140,46 @@ test('lists every tag, the system\'s among them, and offers them all to filter b
     'Cuota',
   ]);
   expect(filterable.data).toEqual(all.data);
+});
+
+const water = new MonthlyService('agua', 'Agua', 'water_drop');
+
+test('registers an expense that pays a service, and one that pays none', async () => {
+  const expense = { kind: 'expense', concept: 'Recibo', amount: '1000', category: housing, tags: [] } as const;
+
+  const linked = await ledger.registerMovement({ ...expense, service: water });
+  expect(linked.isOk && [linked.data.serviceId, linked.data.detail]).toEqual(['agua', 'Agua']);
+
+  const loose = await ledger.registerMovement(expense);
+  expect(loose.isOk && [loose.data.serviceId, loose.data.detail]).toEqual([undefined, housing.label]);
+
+  const payments = await repository.servicePayments();
+  expect(payments.isOk && payments.data.get('agua')).toHaveLength(1);
+});
+
+test('fails, without throwing or saving, an income that pays a service', async () => {
+  const result = await ledger.registerMovement({
+    kind: 'income',
+    concept: 'Nómina',
+    amount: '1000',
+    category: salary,
+    tags: [],
+    service: water,
+  });
+
+  expect(result.isOk ? undefined : result.error.message).toContain('ingreso');
+  const payments = await repository.servicePayments();
+  expect(payments.isOk && payments.data.size).toBe(0);
+});
+
+test('the revision goes up only when a movement is stored', async () => {
+  const command = { kind: 'expense' as const, concept: 'Recibo', amount: '1000', category: housing, tags: [] };
+
+  await ledger.registerMovement(command);
+  expect(ledger.revision()).toBe(1);
+
+  await ledger.registerMovement({ ...command, amount: '' });
+  vi.spyOn(repository, 'add').mockResolvedValue(Result.fail(new Error('disk')));
+  await ledger.registerMovement(command);
+  expect(ledger.revision()).toBe(1);
 });

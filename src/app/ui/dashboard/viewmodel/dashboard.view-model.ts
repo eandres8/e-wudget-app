@@ -5,6 +5,7 @@ import { Movement } from '@src/app/core/entities/movement.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import type { Period } from '@src/app/core/entities/period.ts';
 import { LedgerService } from '@src/app/core/services/ledger/ledger.service.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { ProfileService } from '@src/app/core/services/profile.service.ts';
 import { UserProfile } from '@src/app/core/entities/user-profile.ts';
 import { now } from '@src/app/core/utils/calendar.ts';
@@ -26,6 +27,8 @@ export class DashboardViewModel {
   readonly registration = inject(RegisterMovementViewModel);
   readonly filters = inject(FiltersViewModel);
 
+  /** The bell shows its dot. */
+  readonly hasUnread = inject(NotificationService).hasUnread;
   readonly status = signal<'loading' | 'ready' | 'error'>('loading');
   readonly balanceHidden = signal(false);
 

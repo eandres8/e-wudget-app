@@ -3,6 +3,7 @@ import { NativeNavigation } from '@ng-native/router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render, screen, userEvent, waitFor } from '@ng-native/testing';
 import { provideCoreMocks } from '@src/app/core/core.providers.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { DashboardPage } from '@src/app/ui/dashboard/view/dashboard-page/dashboard.page.ts';
 
 @Component({
@@ -283,4 +284,47 @@ test('the bell opens the notifications', async () => {
   await press('Notificaciones');
 
   expect(push).toHaveBeenCalledWith(['/notificaciones']);
+});
+
+test('registers an expense that pays a service and names it in the list', async () => {
+  await renderDashboard();
+  const user = userEvent.setup();
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Servicio (opcional)')).toBeTruthy());
+  await press('Servicios');
+  expect(screen.getByText('Elige el servicio para estimar su próximo pago')).toBeTruthy();
+  await press('Agua');
+  expect(screen.queryByText('Elige el servicio para estimar su próximo pago')).toBeNull();
+  await user.type(screen.getByLabelText('Concepto'), 'Recibo noviembre');
+  await user.type(screen.getByLabelText('Monto'), '180000');
+  await press('Guardar Movimiento');
+
+  await waitFor(() => expect(screen.getByText('Recibo noviembre')).toBeTruthy());
+  expect(screen.getByText('Agua')).toBeTruthy();
+});
+
+test('changing to an income hides the services and forgets the one chosen', async () => {
+  await renderDashboard();
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Servicio (opcional)')).toBeTruthy());
+  await press('Agua');
+  await press('Ingreso');
+  expect(screen.queryByText('Servicio (opcional)')).toBeNull();
+
+  await press('Egreso / Gasto');
+  expect(screen.getByRole('button', { name: 'Agua' }).props['accessibilityState']).toMatchObject({ selected: false });
+});
+
+test('the bell has its dot only while something is unread', async () => {
+  const { injector } = (await renderDashboard()).componentRef;
+  await waitFor(() => expect(screen.getByLabelText('Sin leer')).toBeTruthy());
+
+  const notifications = injector.get(NotificationService);
+  await notifications.markRead('cutoff-nu');
+  expect(screen.getByLabelText('Sin leer')).toBeTruthy();
+  await notifications.markRead('due-luz');
+
+  await waitFor(() => expect(screen.queryByLabelText('Sin leer')).toBeNull());
 });

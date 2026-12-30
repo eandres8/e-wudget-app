@@ -5,6 +5,7 @@ import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { LoanRepository } from '@src/app/core/repositories/loan/loan.repository.ts';
 import { MockLoanRepository } from '@src/app/core/repositories/loan/mock-loan.repository.ts';
 import { LoanService } from '@src/app/core/services/loan/loan.service.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { LoansPage } from '@src/app/ui/loans/view/loans-page/loans.page.ts';
 
@@ -142,4 +143,16 @@ test('the bell opens the notifications', async () => {
   await press('Notificaciones');
 
   expect(push).toHaveBeenCalledWith(['/notificaciones']);
+});
+
+test('the bell has its dot only while something is unread', async () => {
+  const injector = await renderLoans();
+  await waitFor(() => expect(screen.getByLabelText('Sin leer')).toBeTruthy());
+
+  const notifications = injector.get(NotificationService);
+  await notifications.markRead('cutoff-nu');
+  expect(screen.getByLabelText('Sin leer')).toBeTruthy();
+  await notifications.markRead('due-luz');
+
+  await waitFor(() => expect(screen.queryByLabelText('Sin leer')).toBeNull());
 });

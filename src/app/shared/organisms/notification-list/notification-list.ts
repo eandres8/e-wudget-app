@@ -18,7 +18,7 @@ const FILTERS: readonly { value: NotificationFilter; label: string }[] = [
  *
  * @level Organism
  * @composition ChoiceChip, NotificationItem
- * @example <notification-list [rows]="rows()" [filter]="filter()" (filterChosen)="choose($event)" (open)="open($event)" />
+ * @example <notification-list [rows]="rows()" [filter]="filter()" (filterChosen)="choose($event)" (read)="markRead($event)" (open)="open($event)" />
  */
 @Component({
   selector: 'notification-list',
@@ -31,6 +31,8 @@ export class NotificationList {
   readonly filterChosen = output<NotificationFilter>();
   /** The id of the notification whose link was pressed. */
   readonly open = output<string>();
+  /** The id of the unread notification that was expanded. */
+  readonly read = output<string>();
 
   protected readonly filters = FILTERS;
 }

@@ -4,14 +4,17 @@ import type { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import type { Movement } from '@src/app/core/entities/movement.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
 import { Period } from '@src/app/core/entities/period.ts';
+import type { ServicePayment } from '@src/app/core/entities/service-payment-estimate.ts';
 import {
   movementInsert,
+  paymentsByService,
   tagsByMovement,
   toBalanceSummary,
   toMovement,
   type BalanceModel,
   type MovementModel,
   type MovementTagModel,
+  type ServicePaymentModel,
 } from '@src/app/core/models/movement.model.ts';
 import { MovementRepository } from '@src/app/core/repositories/movement/movement.repository.ts';
 import { StorageService } from '@src/app/core/services/storage.service.ts';
@@ -81,6 +84,14 @@ export class SqliteMovementRepository extends MovementRepository {
     if (!row.isOk) return row;
     const first = row.data?.first;
     return Result.ok(first == null ? undefined : Period.of(new Date(first)));
+  }
+
+  async servicePayments(): Promise<Result<ReadonlyMap<string, readonly ServicePayment[]>>> {
+    const rows = await this.storage.all<ServicePaymentModel>(
+      `SELECT service_id, amount, occurred_at FROM movement
+       WHERE service_id IS NOT NULL ORDER BY occurred_at DESC`,
+    );
+    return rows.isOk ? Result.ok(paymentsByService(rows.data)) : rows;
   }
 
   nextId(): string {

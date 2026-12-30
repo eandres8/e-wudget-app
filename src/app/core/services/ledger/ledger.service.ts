@@ -1,9 +1,10 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 
 import { MAX_MOVEMENT_TAGS } from '@src/app/core/constants/system-tags.ts';
 import type { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementKind } from '@src/app/core/entities/movement.ts';
+import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import type { MovementCategory } from '@src/app/core/entities/movement-category.ts';
 import type { Tag } from '@src/app/core/entities/tag.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
@@ -22,6 +23,8 @@ export interface RegisterMovementCommand {
   category: MovementCategory | undefined;
   /** 0 to 3 tags, in the order they were marked. */
   tags: readonly Tag[];
+  /** The monthly service an expense pays. */
+  service?: MonthlyService;
   detail?: string;
 }
 
@@ -30,6 +33,10 @@ export interface RegisterMovementCommand {
 export class LedgerService {
   private readonly movements = inject(MovementRepository);
   private readonly tagsRepository = inject(TagRepository);
+
+  private readonly writes = signal(0);
+  /** Goes up with every successful change: whoever depends on the movements reads again. */
+  readonly revision = this.writes.asReadonly();
 
   /** The movements of a period that pass the filter, newest first. */
   movementsIn(period: Period, filter: MovementFilter): Promise<Result<readonly Movement[]>> {
@@ -65,10 +72,10 @@ export class LedgerService {
       return Result.fail(new Error(`Máximo ${MAX_MOVEMENT_TAGS} etiquetas por movimiento`));
     }
 
-    const { kind, concept, category, tags, detail } = command;
+    const { kind, concept, category, tags, service, detail } = command;
     const registered = await attempt(async () =>
       Movement.register(
-        { kind, concept, amount: Money.of(digits), category, tags, detail },
+        { kind, concept, amount: Money.of(digits), category, tags, service, detail },
         this.movements.nextId(),
         now(),
       ),
@@ -76,6 +83,8 @@ export class LedgerService {
     if (!registered.isOk) return registered;
 
     const saved = await this.movements.add(registered.data);
-    return saved.isOk ? registered : saved;
+    if (!saved.isOk) return saved;
+    this.writes.update((count) => count + 1);
+    return registered;
   }
 }

@@ -1,4 +1,5 @@
 import {
+  addDays as addDaysTo,
   addMonths as addMonthsTo,
   differenceInCalendarDays as diffInCalendarDays,
   format,
@@ -62,6 +63,18 @@ export function startOfMonth(value: Moment): Moment {
 /** The moment `months` months after `value` (before it when negative), clamped to the month's end. */
 export function addMonths(value: Moment, months: number): Moment {
   return addMonthsTo(value, months);
+}
+
+/** The moment `days` calendar days after `value` (before it when negative), at the same local time. */
+export function addDays(value: Moment, days: number): Moment {
+  return addDaysTo(value, days);
+}
+
+/** The day `value` falls in, at the given local time. */
+export function atTime(value: Moment, time: { hours: number; minutes: number }): Moment {
+  const date = new Date(value);
+  date.setHours(time.hours, time.minutes, 0, 0);
+  return date;
 }
 
 /** The Spanish month name, capitalised: `Noviembre`. `month` is 1 to 12. */

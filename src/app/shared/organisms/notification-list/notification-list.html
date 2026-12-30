@@ -20,7 +20,7 @@
 
   <view class="gap-2.5">
     @for (row of rows(); track row.id) {
-    <notification-item [row]="row" (open)="open.emit(row.id)" />
+    <notification-item [row]="row" (read)="read.emit(row.id)" (open)="open.emit(row.id)" />
     } @empty {
     <text class="px-1 py-section text-center font-body text-body-md text-on-surface-variant"
       >{{ filter() === 'all' ? 'No tienes notificaciones' : 'No hay notificaciones en esta categoría' }}</text

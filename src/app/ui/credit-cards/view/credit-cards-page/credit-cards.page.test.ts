@@ -5,6 +5,7 @@ import { provideCoreMocks } from '@src/app/core/core.providers.ts';
 import { CreditCardRepository } from '@src/app/core/repositories/credit-card/credit-card.repository.ts';
 import { MockCreditCardRepository } from '@src/app/core/repositories/credit-card/mock-credit-card.repository.ts';
 import { CardPurchaseService } from '@src/app/core/services/card-purchase/card-purchase.service.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { Result } from '@src/app/core/utils/types/result.type.ts';
 import { CreditCardsPage } from '@src/app/ui/credit-cards/view/credit-cards-page/credit-cards.page.ts';
 
@@ -171,4 +172,16 @@ test('the bell opens the notifications', async () => {
   await press('Notificaciones');
 
   expect(push).toHaveBeenCalledWith(['/notificaciones']);
+});
+
+test('the bell has its dot only while something is unread', async () => {
+  const injector = await renderCards();
+  await waitFor(() => expect(screen.getByLabelText('Sin leer')).toBeTruthy());
+
+  const notifications = injector.get(NotificationService);
+  await notifications.markRead('cutoff-nu');
+  expect(screen.getByLabelText('Sin leer')).toBeTruthy();
+  await notifications.markRead('due-luz');
+
+  await waitFor(() => expect(screen.queryByLabelText('Sin leer')).toBeNull());
 });

@@ -5,6 +5,7 @@ import { CreditLine } from '@src/app/core/entities/credit-line.ts';
 import { CardPurchaseService } from '@src/app/core/services/card-purchase/card-purchase.service.ts';
 import { CreditCardService } from '@src/app/core/services/credit-card/credit-card.service.ts';
 import { DatabaseGeneration } from '@src/app/core/services/database-generation.ts';
+import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import type { CreditCardRow } from '@src/app/shared/organisms/credit-card-list/credit-card-list.ts';
 import { CreditCardFormViewModel } from '@src/app/ui/credit-cards/viewmodel/credit-card-form.view-model.ts';
 
@@ -31,6 +32,8 @@ export class CreditCardsViewModel {
   private readonly purchases = inject(CardPurchaseService);
   private readonly generation = inject(DatabaseGeneration);
 
+  /** The bell shows its dot. */
+  readonly hasUnread = inject(NotificationService).hasUnread;
   readonly status = signal<'loading' | 'ready' | 'error'>('loading');
   private readonly accounts = signal<readonly CardAccount[]>([]);
   private readonly line = computed(() => CreditLine.of(this.accounts()));

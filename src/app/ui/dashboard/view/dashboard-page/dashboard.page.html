@@ -1,7 +1,7 @@
 <dashboard-template>
   <dashboard-header
     [name]="vm.userName()"
-    [hasNotifications]="true"
+    [hasNotifications]="vm.hasUnread()"
     (notificationsPress)="vm.openNotifications()"
   />
   <balance-card
@@ -39,10 +39,14 @@
     [kinds]="form.kindOptions"
     [categories]="form.categoryOptions()"
     [tags]="form.tagOptions()"
+    [services]="form.serviceOptions()"
+    [serviceHint]="form.serviceHint()"
     [submitting]="form.submitting()"
     [error]="form.error()"
-    [(kind)]="form.kindValue"
+    [kind]="form.kindValue()"
+    (kindChange)="form.chooseKind($event)"
     [(categoryId)]="form.categoryId"
+    [(serviceId)]="form.serviceId"
     [(tagIds)]="form.tagIds"
     [(concept)]="form.concept"
     [(amount)]="form.amount"

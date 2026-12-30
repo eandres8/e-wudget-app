@@ -32,6 +32,7 @@
       "@ng-native/metro",
       "expo-status-bar",
       "expo-sqlite",
+      "expo-notifications",
       [
         "expo-splash-screen",
         {

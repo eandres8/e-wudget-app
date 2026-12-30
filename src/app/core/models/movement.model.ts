@@ -1,6 +1,7 @@
 import { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementKind } from '@src/app/core/entities/movement.ts';
+import type { ServicePayment } from '@src/app/core/entities/service-payment-estimate.ts';
 import type { Tag } from '@src/app/core/entities/tag.ts';
 import type { TagModel } from '@src/app/core/models/tag.model.ts';
 import { toTag } from '@src/app/core/models/tag.model.ts';
@@ -13,6 +14,14 @@ export interface MovementModel {
   kind: MovementKind;
   detail: string;
   icon: string;
+  occurred_at: number;
+  service_id: string | null;
+}
+
+/** A payment of a monthly service as it is stored: the columns of its movement that matter. */
+export interface ServicePaymentModel {
+  service_id: string;
+  amount: number;
   occurred_at: number;
 }
 
@@ -37,6 +46,17 @@ export function tagsByMovement(rows: readonly MovementTagModel[]): Map<string, T
   return byMovement;
 }
 
+/** The payments of each service, by its id, in the order of the rows. */
+export function paymentsByService(rows: readonly ServicePaymentModel[]): Map<string, ServicePayment[]> {
+  const byService = new Map<string, ServicePayment[]>();
+  for (const row of rows) {
+    const payments = byService.get(row.service_id) ?? [];
+    payments.push({ paidAt: new Date(row.occurred_at), amount: Money.of(row.amount) });
+    byService.set(row.service_id, payments);
+  }
+  return byService;
+}
+
 export function toMovement(model: MovementModel, tags: readonly Tag[] = []): Movement {
   return new Movement({
     id: model.id,
@@ -47,6 +67,7 @@ export function toMovement(model: MovementModel, tags: readonly Tag[] = []): Mov
     detail: model.detail,
     icon: model.icon,
     occurredAt: new Date(model.occurred_at),
+    serviceId: model.service_id ?? undefined,
   });
 }
 
@@ -63,8 +84,8 @@ export function movementInsert(
   return [
     {
       sql: `INSERT INTO movement
-              (id, concept, amount, kind, detail, icon, occurred_at, loan_id, installment_number)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              (id, concept, amount, kind, detail, icon, occurred_at, service_id, loan_id, installment_number)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       params: [
         movement.id,
         movement.concept,
@@ -73,6 +94,7 @@ export function movementInsert(
         movement.detail,
         movement.icon,
         movement.occurredAt.getTime(),
+        movement.serviceId ?? null,
         payment?.loanId ?? null,
         payment?.installmentNumber ?? null,
       ],

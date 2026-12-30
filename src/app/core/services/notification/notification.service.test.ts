@@ -1,7 +1,9 @@
 import { Injector } from '@angular/core';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { AppNotification } from '@src/app/core/entities/app-notification.ts';
 import { Money } from '@src/app/core/entities/money.ts';
+import type { PlannedNotification } from '@src/app/core/entities/notification-plan/notification-plan.ts';
+import { MockNotificationRepository } from '@src/app/core/repositories/notification/mock-notification.repository.ts';
 import { NotificationRepository } from '@src/app/core/repositories/notification/notification.repository.ts';
 import { NotificationService } from '@src/app/core/services/notification/notification.service.ts';
 import { moment } from '@src/app/core/utils/calendar.ts';
@@ -44,4 +46,54 @@ test('turns a thrown error into a failure', async () => {
   });
 
   expect((await service.notifications()).isOk).toBe(false);
+});
+
+const mockService = () => {
+  const injector = Injector.create({
+    providers: [NotificationService, { provide: NotificationRepository, useClass: MockNotificationRepository }],
+  });
+  return { service: injector.get(NotificationService), repository: injector.get(NotificationRepository) };
+};
+const NOW = moment({ year: 2026, month: 12, day: 23, hours: 10 });
+const DAY = moment({ year: 2026, month: 12, day: 23 });
+const planned: PlannedNotification = {
+  id: 'new',
+  eventOn: DAY,
+  reminders: [DAY],
+  since: DAY,
+  content: { kind: 'service-due', serviceId: 'luz', serviceName: 'Luz', icon: 'bolt', dueDate: DAY, estimatedAmount: Money.of(1) },
+};
+
+test('there is something unread until the last one is read', async () => {
+  const { service } = mockService();
+  await vi.waitFor(() => expect(service.hasUnread()).toBe(true));
+
+  await service.markRead('cutoff-nu');
+  expect([service.hasUnread(), service.revision()]).toEqual([true, 1]);
+
+  await service.markRead('due-luz');
+  expect([service.hasUnread(), service.revision()]).toEqual([false, 2]);
+});
+
+test('a new notification from the plan is unread, and planning it again changes nothing', async () => {
+  const { service } = mockService();
+  await service.clear();
+  expect(service.hasUnread()).toBe(false);
+  const before = service.revision();
+
+  await service.reconcile([planned], NOW);
+  expect([service.hasUnread(), service.revision()]).toEqual([true, before + 1]);
+
+  await service.reconcile([planned], NOW);
+  expect(service.revision()).toBe(before + 1);
+});
+
+test('a failed write changes neither the revision nor what is unread', async () => {
+  const { service, repository } = mockService();
+  await vi.waitFor(() => expect(service.hasUnread()).toBe(true));
+  vi.spyOn(repository, 'markRead').mockRejectedValue(new Error('disk'));
+
+  expect((await service.markRead('cutoff-nu')).isOk).toBe(false);
+
+  expect([service.hasUnread(), service.revision()]).toEqual([true, 0]);
 });
