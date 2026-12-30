@@ -61,3 +61,34 @@ test("marks a tag and keeps the marks in order", async () => {
   expect(screen.getByRole("button", { name: "Comida" }).props['accessibilityState']).toMatchObject({ selected: true });
   expect(screen.getByRole("button", { name: "Casa" }).props['accessibilityState']).toMatchObject({ selected: true });
 });
+
+const serviceField = {
+  kinds: [
+    { value: "expense", label: "Egreso / Gasto" },
+    { value: "income", label: "Ingreso" },
+  ],
+  categories: [],
+  tags: [],
+  services: [{ id: "agua", label: "Agua", icon: "water_drop" }],
+  serviceHint: "Elige uno",
+  kind: "expense",
+};
+
+test("offers the services in an expense, with the hint", async () => {
+  await render(MovementForm, { inputs: serviceField });
+
+  expect(screen.getByText("Servicio (opcional)")).toBeTruthy();
+  expect(screen.getByText("Elige uno")).toBeTruthy();
+  await userEvent.setup().press(screen.getByRole("button", { name: "Agua" }));
+  expect(screen.getByRole("button", { name: "Agua" }).props['accessibilityState']).toMatchObject({ selected: true });
+});
+
+test.each([
+  ["in an income", { kind: "income" }],
+  ["without services", { services: [] }],
+])("does not show the service field %s", async (_, changes) => {
+  await render(MovementForm, { inputs: { ...serviceField, ...changes } });
+
+  expect(screen.getByText("Guardar Movimiento")).toBeTruthy();
+  expect(screen.queryByText("Servicio (opcional)")).toBeNull();
+});

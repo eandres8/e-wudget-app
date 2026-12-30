@@ -284,3 +284,34 @@ test('the bell opens the notifications', async () => {
 
   expect(push).toHaveBeenCalledWith(['/notificaciones']);
 });
+
+test('registers an expense that pays a service and names it in the list', async () => {
+  await renderDashboard();
+  const user = userEvent.setup();
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Servicio (opcional)')).toBeTruthy());
+  await press('Servicios');
+  expect(screen.getByText('Elige el servicio para estimar su próximo pago')).toBeTruthy();
+  await press('Agua');
+  expect(screen.queryByText('Elige el servicio para estimar su próximo pago')).toBeNull();
+  await user.type(screen.getByLabelText('Concepto'), 'Recibo noviembre');
+  await user.type(screen.getByLabelText('Monto'), '180000');
+  await press('Guardar Movimiento');
+
+  await waitFor(() => expect(screen.getByText('Recibo noviembre')).toBeTruthy());
+  expect(screen.getByText('Agua')).toBeTruthy();
+});
+
+test('changing to an income hides the services and forgets the one chosen', async () => {
+  await renderDashboard();
+
+  await press('Registrar');
+  await waitFor(() => expect(screen.getByText('Servicio (opcional)')).toBeTruthy());
+  await press('Agua');
+  await press('Ingreso');
+  expect(screen.queryByText('Servicio (opcional)')).toBeNull();
+
+  await press('Egreso / Gasto');
+  expect(screen.getByRole('button', { name: 'Agua' }).props['accessibilityState']).toMatchObject({ selected: false });
+});

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { moment } from '@src/app/core/utils/calendar.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { categoriesOf } from '@src/app/core/constants/movement-categories.ts';
+import { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
 import { Tag } from '@src/app/core/entities/tag.ts';
 
@@ -52,6 +53,22 @@ describe('Movement.register', () => {
     expect(movement.icon).toBe(housing.icon);
     expect(movement.detail).toBe(housing.label);
     expect(Movement.register({ ...registration, detail: 'Enel' }, 'mv-9', at).detail).toBe('Enel');
+  });
+
+  test('links the service it pays and takes its name as the detail', () => {
+    const service = new MonthlyService('luz', 'Luz / Energía', 'bolt');
+    const movement = Movement.register({ ...registration, service }, 'mv', at);
+    expect(movement.serviceId).toBe('luz');
+    expect(movement.detail).toBe('Luz / Energía');
+    expect(Movement.register({ ...registration, service, detail: 'Enel' }, 'mv', at).detail).toBe('Enel');
+    expect(Movement.register(registration, 'mv', at).serviceId).toBeUndefined();
+  });
+
+  test('rejects an income that pays a service', () => {
+    const service = new MonthlyService('luz', 'Luz / Energía', 'bolt');
+    const income = { ...registration, kind: 'income', category: salary } as const;
+    expect(() => Movement.register({ ...income, service }, 'mv', at)).toThrow('Un ingreso no puede pagar un servicio');
+    expect(() => Movement.register(income, 'mv', at)).not.toThrow();
   });
 
   test('rejects a blank concept or a category of the other kind', () => {

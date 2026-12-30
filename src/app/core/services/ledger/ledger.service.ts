@@ -4,6 +4,7 @@ import { MAX_MOVEMENT_TAGS } from '@src/app/core/constants/system-tags.ts';
 import type { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementKind } from '@src/app/core/entities/movement.ts';
+import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import type { MovementCategory } from '@src/app/core/entities/movement-category.ts';
 import type { Tag } from '@src/app/core/entities/tag.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
@@ -22,6 +23,8 @@ export interface RegisterMovementCommand {
   category: MovementCategory | undefined;
   /** 0 to 3 tags, in the order they were marked. */
   tags: readonly Tag[];
+  /** The monthly service an expense pays. */
+  service?: MonthlyService;
   detail?: string;
 }
 
@@ -65,10 +68,10 @@ export class LedgerService {
       return Result.fail(new Error(`Máximo ${MAX_MOVEMENT_TAGS} etiquetas por movimiento`));
     }
 
-    const { kind, concept, category, tags, detail } = command;
+    const { kind, concept, category, tags, service, detail } = command;
     const registered = await attempt(async () =>
       Movement.register(
-        { kind, concept, amount: Money.of(digits), category, tags, detail },
+        { kind, concept, amount: Money.of(digits), category, tags, service, detail },
         this.movements.nextId(),
         now(),
       ),

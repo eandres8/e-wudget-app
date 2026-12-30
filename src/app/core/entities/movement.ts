@@ -5,6 +5,7 @@ import {
   type Moment,
 } from '@src/app/core/utils/calendar.ts';
 import { Money } from '@src/app/core/entities/money.ts';
+import type { MonthlyService } from '@src/app/core/entities/monthly-service.ts';
 import type { MovementCategory } from '@src/app/core/entities/movement-category.ts';
 import { MAX_MOVEMENT_TAGS } from '@src/app/core/constants/system-tags.ts';
 import type { Tag } from '@src/app/core/entities/tag.ts';
@@ -19,7 +20,9 @@ export interface MovementRegistration {
   category: MovementCategory;
   /** 0 to 3 tags, in the order they were marked. */
   tags: readonly Tag[];
-  /** Who it was paid to, or what it was for. Falls back to the category. */
+  /** The monthly service it pays. Only an expense can pay one. */
+  service?: MonthlyService;
+  /** Who it was paid to, or what it was for. Falls back to the service, then to the category. */
   detail?: string;
 }
 
@@ -35,6 +38,8 @@ export interface MovementProps {
   occurredAt: Moment;
   /** Material Symbols name that illustrates the concept. */
   icon: string;
+  /** The id of the monthly service it pays, if any. */
+  serviceId?: string;
 }
 
 /** Entity: one income or expense recorded with up to three tags. */
@@ -51,6 +56,11 @@ export class Movement {
       throw new Error('The category does not belong to this kind of movement');
     }
 
+    const service = registration.service;
+    if (service && registration.kind === 'income') {
+      throw new Error('Un ingreso no puede pagar un servicio');
+    }
+
     const tags = registration.tags;
     if (tags.length > MAX_MOVEMENT_TAGS) {
       throw new Error(`A movement carries at most ${MAX_MOVEMENT_TAGS} tags`);
@@ -65,9 +75,10 @@ export class Movement {
       amount: registration.amount,
       kind: registration.kind,
       tags,
-      detail: registration.detail?.trim() || registration.category.label,
+      detail: registration.detail?.trim() || service?.name || registration.category.label,
       occurredAt: at,
       icon: registration.category.icon,
+      serviceId: service?.id,
     });
   }
 
@@ -91,6 +102,9 @@ export class Movement {
   }
   get icon(): string {
     return this.props.icon;
+  }
+  get serviceId(): string | undefined {
+    return this.props.serviceId;
   }
   get occurredAt(): Moment {
     return this.props.occurredAt;

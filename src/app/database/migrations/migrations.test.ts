@@ -51,7 +51,7 @@ test('an old install applies only the missing migrations', async () => {
   const db = await databaseAt(3, '');
   const ups = migrations.map((migration) => vi.spyOn(migration, 'up'));
   await openOn(db);
-  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1, 1]);
+  expect(ups.map((up) => up.mock.calls.length)).toEqual([0, 0, 0, 1, 1, 1, 1, 1, 1]);
   ups.forEach((up) => up.mockRestore());
   expect(await versionOf(db)).toBe(latest);
 });
@@ -346,4 +346,70 @@ test.each([
   await db.execAsync(card());
 
   await expect(db.execAsync(statement)).rejects.toThrow();
+});
+
+const service = `INSERT INTO monthly_service (id, name, icon) VALUES ('internet', 'Internet', 'wifi');`;
+
+const expense = (id: string, serviceId: string | null) =>
+  insert('movement', {
+    id,
+    concept: 'Pago',
+    amount: 100,
+    kind: 'expense',
+    detail: 'Internet',
+    icon: 'wifi',
+    occurred_at: 1,
+    service_id: serviceId,
+  });
+
+test('upgrading a version 8 database keeps movements, tags and loan payments, without a service', async () => {
+  const db = await databaseAt(
+    8,
+    `${loan}
+     ${payment('p1', 1)}
+     INSERT INTO movement (id, concept, amount, kind, detail, icon, occurred_at)
+     VALUES ('m1', 'Mercado', 5000, 'expense', 'Semana', 'cart', 2);
+     INSERT INTO movement_tag (id, name, description, icon) VALUES ('casa', 'Casa', '', 'home');
+     INSERT INTO movement_tag_link (movement_id, tag_id, position) VALUES ('m1', 'casa', 0);`,
+  );
+  await openOn(db);
+
+  expect(await versionOf(db)).toBe(latest);
+  expect(
+    await db.getAllAsync(
+      'SELECT id, concept, amount, loan_id, installment_number, service_id FROM movement ORDER BY id',
+    ),
+  ).toEqual([
+    { id: 'm1', concept: 'Mercado', amount: 5000, loan_id: null, installment_number: null, service_id: null },
+    { id: 'p1', concept: 'Cuota', amount: 100, loan_id: 'l1', installment_number: 1, service_id: null },
+  ]);
+  expect(await db.getAllAsync('SELECT movement_id, tag_id, position FROM movement_tag_link')).toEqual([
+    { movement_id: 'm1', tag_id: 'casa', position: 0 },
+  ]);
+});
+
+test('deleting a service keeps its movements and removes their link', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  await db.execAsync('PRAGMA foreign_keys = ON;');
+  await db.execAsync(service);
+  await db.execAsync(expense('m1', 'internet'));
+  await db.execAsync(expense('m2', 'internet'));
+
+  await db.execAsync(`DELETE FROM monthly_service WHERE id = 'internet'`);
+
+  expect(
+    await db.getAllAsync('SELECT id, amount, detail, occurred_at, service_id FROM movement ORDER BY id'),
+  ).toEqual([
+    { id: 'm1', amount: 100, detail: 'Internet', occurred_at: 1, service_id: null },
+    { id: 'm2', amount: 100, detail: 'Internet', occurred_at: 1, service_id: null },
+  ]);
+});
+
+test('a movement refuses a service that does not exist', async () => {
+  const db = memoryDatabase();
+  await openOn(db);
+  await db.execAsync('PRAGMA foreign_keys = ON;');
+
+  await expect(db.execAsync(expense('m1', 'missing'))).rejects.toThrow(/FOREIGN KEY/);
 });

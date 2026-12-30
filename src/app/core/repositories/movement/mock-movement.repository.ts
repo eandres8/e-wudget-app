@@ -4,6 +4,7 @@ import { BalanceSummary } from '@src/app/core/entities/balance-summary.ts';
 import { Money } from '@src/app/core/entities/money.ts';
 import { Movement, type MovementProps } from '@src/app/core/entities/movement.ts';
 import type { MovementFilter } from '@src/app/core/entities/movement-filter.ts';
+import type { ServicePayment } from '@src/app/core/entities/service-payment-estimate.ts';
 import { mockFamily, mockHome, mockRental } from '@src/app/core/repositories/tag/mock-tag.repository.ts';
 import { Period } from '@src/app/core/entities/period.ts';
 import { moment, now } from '@src/app/core/utils/calendar.ts';
@@ -39,6 +40,16 @@ export class MockMovementRepository extends MovementRepository {
       .map((movement) => movement.occurredAt)
       .sort((a, b) => a.getTime() - b.getTime());
     return Result.ok(oldest ? Period.of(oldest) : undefined);
+  }
+
+  async servicePayments(): Promise<Result<ReadonlyMap<string, readonly ServicePayment[]>>> {
+    const byService = new Map<string, ServicePayment[]>();
+    const newestFirst = this.all().sort((a, b) => b.occurredAt.getTime() - a.occurredAt.getTime());
+    for (const { serviceId, occurredAt, amount } of newestFirst) {
+      if (!serviceId) continue;
+      byService.set(serviceId, [...(byService.get(serviceId) ?? []), { paidAt: occurredAt, amount }]);
+    }
+    return Result.ok(byService);
   }
 
   nextId(): string {

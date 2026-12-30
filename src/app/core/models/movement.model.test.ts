@@ -74,6 +74,7 @@ test('reads a movement row with the tags it is given, or none', () => {
     detail: 'semana',
     icon: 'cart',
     occurred_at: 1_700_000_000_000,
+    service_id: null,
   };
   expect(toMovement(model).tags).toEqual([]);
   expect(toMovement(model, movement.tags).tags.map((tag) => tag.name)).toEqual(['Comida', 'Casa']);
