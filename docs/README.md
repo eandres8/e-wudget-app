@@ -4,6 +4,7 @@ Decisiones de arquitectura de eWudget. Se escriben en español; los identificado
 
 | Documento | Contenido |
 |---|---|
+| [case-study.md](./case-study.md) | Caso de estudio: arquitectura, decisiones técnicas, Angular Native frente a React Native, ausencia de servidor y proceso. |
 | [database.md](./database.md) | Modelo entidad-relación, diccionario de tablas y decisiones de almacenamiento (SQLite). |
 
 ## Convenciones
