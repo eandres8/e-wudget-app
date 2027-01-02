@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear Primer Presupuesto Base 0 — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-label-lg font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Contextual Navigation Header -->
+      <div class="px-5 py-2 flex items-center justify-between">
+        <a
+          href="../presupuesto-base-cero-quincenal/PresupuestoBaseCeroQuincenal.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <div class="text-center">
+          <h1
+            class="font-headline text-headline-sm font-bold text-light-on-surface leading-tight"
+            data-design-text-token="headline-sm"
+          >
+            Primer Presupuesto
+          </h1>
+          <span
+            class="font-label text-label-sm text-light-on-surface-variant block"
+            >Asistente Base 0</span
+          >
+        </div>
+        <button
+          type="button"
+          onclick="toggleHelpModal()"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Guía Base 0"
+          title="¿Qué es Base 0?"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >help_outline</span
+          >
+        </button>
+      </div>
+
+      <!-- Main Form Content -->
+      <main class="px-5 pt-2 flex-1 flex flex-col gap-5 overflow-y-auto">
+        <!-- Intro / Golden Rule Helper Banner -->
+        <article
+          class="bg-light-surface rounded-xl p-4 border border-outline/50 shadow-sm flex items-start gap-3"
+        >
+          <div
+            class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center flex-shrink-0 mt-0.5"
+          >
+            <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+          </div>
+          <div class="min-w-0">
+            <h2
+              class="font-headline text-label-lg font-semibold text-light-on-surface leading-snug"
+            >
+              Regla de oro del Base 0
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty"
+            >
+              Presupuesta solo el dinero que ya tienes en mano hoy, hasta que el
+              saldo por asignar llegue a $0.
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 1: Frecuencia del Presupuesto (Quincenal vs Mensual) -->
+        <section class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span
+              class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+              >1. Frecuencia según tus ingresos</span
+            >
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-stretch">
+            <!-- Opción Quincenal -->
+            <button
+              id="freq-quincenal"
+              type="button"
+              onclick="selectFrequency('quincenal')"
+              class="h-full bg-light-surface rounded-xl p-3.5 border-2 border-light-primary shadow-sm flex flex-col items-start text-left gap-2 transition-all"
+            >
+              <div class="w-full flex items-center justify-between">
+                <div
+                  class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[17px]"
+                    >calendar_view_week</span
+                  >
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-full bg-success/15 text-on-success font-label text-[10px] font-semibold"
+                  >Recomendado</span
+                >
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-bold text-light-on-surface"
+                >
+                  Quincenal
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant mt-0.5"
+                >
+                  2 presupuestos (1–15 y 16–30) para evitar iliquidez.
+                </p>
+              </div>
+            </button>
+
+            <!-- Opción Mensual -->
+            <button
+              id="freq-mensual"
+              type="button"
+              onclick="selectFrequency('mensual')"
+              class="h-full bg-light-surface rounded-xl p-3.5 border border-outline/60 shadow-sm flex flex-col items-start text-left gap-2 transition-all hover:border-outline-variant"
+            >
+              <div class="w-full flex items-center justify-between">
+                <div
+                  class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[17px]"
+                    >calendar_month</span
+                  >
+                </div>
+              </div>
+              <div>
+                <h3
+                  class="font-headline text-body-md font-bold text-light-on-surface"
+                >
+                  Mensual
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant mt-0.5"
+                >
+                  1 solo presupuesto si cobras una vez al mes.
+                </p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Contextual theory tip based on frequency -->
+          <div
+            id="freq-tip"
+            class="bg-light-surface-variant border border-outline/50 rounded-md px-3.5 py-2.5 flex items-center gap-2"
+          >
+            <span
+              class="material-symbols-outlined text-[16px] text-light-secondary flex-shrink-0"
+              >info</span
+            >
+            <p
+              id="freq-tip-text"
+              class="font-body text-body-sm text-light-secondary text-pretty"
+            >
+              Si un gasto grande (como el arriendo) cae en una sola quincena,
+              reserva la mitad en la quincena anterior.
+            </p>
+          </div>
+        </section>
+
+        <!-- Step 2: Dinero en mano -->
+        <section class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span
+              id="income-step-label"
+              class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+              >2. Dinero en mano · Quincena</span
+            >
+          </div>
+
+          <article
+            class="bg-light-surface rounded-xl p-4 border border-outline/50 shadow-sm flex flex-col gap-3"
+          >
+            <div class="flex flex-col gap-1.5">
+              <label
+                for="base-income"
+                class="font-label text-label-md text-light-secondary"
+                >¿Cuánto dinero tienes disponible para asignar?</label
+              >
+              <div class="relative">
+                <span
+                  class="absolute left-4 top-1/2 -translate-y-1/2 font-headline text-headline-md font-bold text-light-on-surface-variant"
+                  >$</span
+                >
+                <input
+                  id="base-income"
+                  type="number"
+                  step="50000"
+                  min="0"
+                  value="2000000"
+                  oninput="onIncomeChange()"
+                  class="w-full pl-9 pr-4 py-3 rounded-md bg-light-surface-variant border border-outline font-headline text-headline-md font-bold text-light-primary tabular-nums focus:border-light-primary focus:ring-0"
+                />
+              </div>
+            </div>
+
+            <div id="income-presets" class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onclick="setIncomePreset(1500000)"
+                class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50"
+              >
+                $1,500,000
+              </button>
+              <button
+                type="button"
+                onclick="setIncomePreset(2000000)"
+                class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50"
+              >
+                $2,000,000
+              </button>
+              <button
+                type="button"
+                onclick="setIncomePreset(3000000)"
+                class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50"
+              >
+                $3,000,000
+              </button>
+            </div>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              ¿Ingresos variables? Usa el promedio del mes más bajo de los
+              últimos 6 meses.
+            </p>
+          </article>
+        </section>
+
+        <!-- Step 3: Distribución en bolsas con ayudas -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between px-1">
+            <span
+              class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider"
+              >3. Reparte hasta llegar a $0</span
+            >
+            <button
+              type="button"
+              onclick="autoDistribute()"
+              class="font-label text-label-sm font-semibold text-light-primary hover:underline flex items-center gap-1"
+            >
+              <span class="material-symbols-outlined text-[15px]"
+                >auto_fix_high</span
+              >
+              <span>Sugerir montos</span>
+            </button>
+          </div>
+
+          <!-- Live Remaining Pill -->
+          <div
+            class="bg-light-surface rounded-xl p-3.5 border border-outline/60 shadow-sm flex items-center justify-between gap-2"
+          >
+            <div>
+              <span
+                class="font-label text-label-sm text-light-on-surface-variant block"
+                >Por asignar</span
+              >
+              <span
+                id="form-remaining"
+                class="font-headline text-headline-sm font-bold text-light-primary tabular-nums"
+                >$0</span
+              >
+            </div>
+            <div
+              id="form-status-pill"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success/15 text-on-success font-label text-label-sm font-semibold"
+            >
+              <span class="material-symbols-outlined text-[15px]"
+                >check_circle</span
+              >
+              <span id="form-status-text">Base 0 lograda</span>
+            </div>
+          </div>
+
+          <!-- Starter Bolsas List -->
+          <div id="starter-bolsas" class="flex flex-col gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+
+          <button
+            type="button"
+            onclick="openAddCustomSheet()"
+            class="w-full py-2.5 px-4 rounded-xl border border-dashed border-outline-variant bg-light-surface/60 hover:bg-light-surface text-light-primary font-label text-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >add_circle</span
+            >
+            <span>Agregar otra bolsa</span>
+          </button>
+        </section>
+      </main>
+
+      <!-- Sticky Bottom CTA -->
+      <div
+        class="fixed bottom-0 w-full max-w-[390px] bg-light-surface border-t border-outline/60 px-5 py-3.5 flex items-center gap-3 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
+      >
+        <a
+          href="../presupuesto-base-cero-quincenal/PresupuestoBaseCeroQuincenal.html"
+          class="w-full py-3 px-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.98] transition-all"
+        >
+          <span class="material-symbols-outlined text-[18px]"
+            >rocket_launch</span
+          >
+          <span data-design-text-token="label-lg"
+            >Crear mi Presupuesto Base 0</span
+          >
+        </a>
+      </div>
+
+      <!-- Bottomsheet: Guía rápida Base 0 -->
+      <div
+        id="help-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 hidden flex items-end justify-center"
+        onclick="if (event.target === this) toggleHelpModal();"
+      >
+        <div
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 flex flex-col gap-3.5 shadow-2xl"
+        >
+          <div class="w-10 h-1 bg-outline-variant rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <h3
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Guía rápida Base 0
+            </h3>
+            <button
+              type="button"
+              onclick="toggleHelpModal()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <ul
+            class="flex flex-col gap-2.5 font-body text-body-sm text-light-on-surface-variant"
+          >
+            <li class="flex items-start gap-2">
+              <span
+                class="material-symbols-outlined text-[16px] text-light-primary mt-0.5"
+                >check</span
+              >
+              <span
+                ><strong class="text-light-on-surface"
+                  >Tu cuenta no queda en cero:</strong
+                >
+                el dinero que no gastas se etiqueta en bolsas de ahorro o
+                inversión.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span
+                class="material-symbols-outlined text-[16px] text-light-primary mt-0.5"
+                >check</span
+              >
+              <span
+                ><strong class="text-light-on-surface"
+                  >Tarjetas de crédito:</strong
+                >
+                úsalas como medio de pago reservando el valor desde tu bolsa de
+                gasto.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span
+                class="material-symbols-outlined text-[16px] text-light-primary mt-0.5"
+                >check</span
+              >
+              <span
+                ><strong class="text-light-on-surface"
+                  >Servicios variables:</strong
+                >
+                estima con +10% de margen; lo que sobre se queda como
+                colchón.</span
+              >
+            </li>
+          </ul>
+          <button
+            type="button"
+            onclick="toggleHelpModal()"
+            class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold mt-1"
+          >
+            Entendido
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottomsheet: Agregar bolsa personalizada -->
+      <div
+        id="custom-bolsa-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 hidden flex items-end justify-center"
+        onclick="if (event.target === this) closeAddCustomSheet();"
+      >
+        <div
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 flex flex-col gap-4 shadow-2xl"
+        >
+          <div class="w-10 h-1 bg-outline-variant rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <h3
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Agregar bolsa al registro
+            </h3>
+            <button
+              type="button"
+              onclick="closeAddCustomSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="custom-name"
+              class="font-label text-label-md text-light-secondary"
+              >Nombre de la bolsa</label
+            >
+            <input
+              id="custom-name"
+              type="text"
+              placeholder="Ej. Mascota, Gimnasio, SOAT"
+              class="w-full px-4 py-2.5 rounded-md bg-light-surface-variant border border-outline font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="custom-amount"
+              class="font-label text-label-md text-light-secondary"
+              >Monto a asignar</label
+            >
+            <div class="relative">
+              <span
+                class="absolute left-4 top-1/2 -translate-y-1/2 font-headline text-headline-md font-bold text-light-on-surface-variant"
+                >$</span
+              >
+              <input
+                id="custom-amount"
+                type="number"
+                step="50000"
+                min="0"
+                value="100000"
+                class="w-full pl-9 pr-4 py-3 rounded-md bg-light-surface-variant border border-outline font-headline text-headline-md font-bold text-light-primary tabular-nums focus:border-light-primary focus:ring-0"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="addCustomBolsa()"
+            class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold"
+          >
+            Añadir bolsa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let frequency = "quincenal";
+      let income = 2000000;
+
+      let starterBolsas = [
+        {
+          id: 1,
+          name: "Arriendo / Vivienda",
+          icon: "home",
+          tag: "Fijo",
+          help: "Reserva la mitad si es quincenal",
+          pct: 0.25,
+          amount: 500000,
+        },
+        {
+          id: 2,
+          name: "Mercado y Alimentación",
+          icon: "shopping_cart",
+          tag: "Variable",
+          help: "Estima tu gasto real del periodo",
+          pct: 0.2,
+          amount: 400000,
+        },
+        {
+          id: 3,
+          name: "Servicios públicos",
+          icon: "bolt",
+          tag: "Colchón +10%",
+          help: "Promedio +10%; el sobrante se acumula",
+          pct: 0.075,
+          amount: 150000,
+        },
+        {
+          id: 4,
+          name: "Cuota préstamo / Deudas",
+          icon: "account_balance",
+          tag: "Obligatorio",
+          help: "Valor exacto de la cuota o mínimo TC",
+          pct: 0.15,
+          amount: 300000,
+        },
+        {
+          id: 5,
+          name: "Transporte y Salidas",
+          icon: "directions_car",
+          tag: "Variable",
+          help: "Movilidad diaria y ocio del periodo",
+          pct: 0.175,
+          amount: 350000,
+        },
+        {
+          id: 6,
+          name: "Fondo de emergencia y Metas",
+          icon: "savings",
+          tag: "Ahorro",
+          help: "Envía aquí tus sobrantes o reserva SOAT",
+          pct: 0.15,
+          amount: 300000,
+        },
+      ];
+
+      function formatCOP(val) {
+        const sign = val < 0 ? "-" : "";
+        return sign + "$" + Math.abs(Math.round(val)).toLocaleString("en-US");
+      }
+
+      function selectFrequency(freq) {
+        frequency = freq;
+        const qBtn = document.getElementById("freq-quincenal");
+        const mBtn = document.getElementById("freq-mensual");
+        const stepLabel = document.getElementById("income-step-label");
+        const tipText = document.getElementById("freq-tip-text");
+        const presets = document.getElementById("income-presets");
+
+        if (freq === "quincenal") {
+          qBtn.className =
+            "h-full bg-light-surface rounded-xl p-3.5 border-2 border-light-primary shadow-sm flex flex-col items-start text-left gap-2 transition-all";
+          mBtn.className =
+            "h-full bg-light-surface rounded-xl p-3.5 border border-outline/60 shadow-sm flex flex-col items-start text-left gap-2 transition-all hover:border-outline-variant";
+          stepLabel.textContent = "2. Dinero en mano · Quincena";
+          tipText.textContent =
+            "Si un gasto grande (como el arriendo) cae en una sola quincena, reserva la mitad en la quincena anterior.";
+          income = 2000000;
+          presets.innerHTML = `
+          <button type="button" onclick="setIncomePreset(1500000)" class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50">$1,500,000</button>
+          <button type="button" onclick="setIncomePreset(2000000)" class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50">$2,000,000</button>
+          <button type="button" onclick="setIncomePreset(3000000)" class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50">$3,000,000</button>
+        `;
+        } else {
+          mBtn.className =
+            "h-full bg-light-surface rounded-xl p-3.5 border-2 border-light-primary shadow-sm flex flex-col items-start text-left gap-2 transition-all";
+          qBtn.className =
+            "h-full bg-light-surface rounded-xl p-3.5 border border-outline/60 shadow-sm flex flex-col items-start text-left gap-2 transition-all hover:border-outline-variant";
+          stepLabel.textContent = "2. Dinero en mano · Mes completo";
+          tipText.textContent =
+            "Presupuesto mensual completo: incluye tus pagos fijos del mes, gastos diarios y metas de ahorro.";
+          income = 4000000;
+          presets.innerHTML = `
+          <button type="button" onclick="setIncomePreset(3000000)" class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50">$3,000,000</button>
+          <button type="button" onclick="setIncomePreset(4000000)" class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50">$4,000,000</button>
+          <button type="button" onclick="setIncomePreset(6000000)" class="py-1.5 px-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm font-medium hover:bg-outline/50">$6,000,000</button>
+        `;
+        }
+        document.getElementById("base-income").value = income;
+        autoDistribute();
+      }
+
+      function setIncomePreset(val) {
+        income = val;
+        document.getElementById("base-income").value = val;
+        autoDistribute();
+      }
+
+      function onIncomeChange() {
+        const v = parseInt(
+          document.getElementById("base-income").value || "0",
+          10,
+        );
+        income = isNaN(v) ? 0 : Math.max(0, v);
+        updateTotalsOnly();
+      }
+
+      function autoDistribute() {
+        let assignedSoFar = 0;
+        starterBolsas.forEach((b, idx) => {
+          if (idx === starterBolsas.length - 1) {
+            b.amount = Math.max(0, income - assignedSoFar);
+          } else {
+            b.amount = Math.round((income * (b.pct || 0.1)) / 10000) * 10000;
+            assignedSoFar += b.amount;
+          }
+        });
+        renderBolsas();
+      }
+
+      function updateTotalsOnly() {
+        const assigned = starterBolsas.reduce((s, b) => s + b.amount, 0);
+        const rem = income - assigned;
+        document.getElementById("form-remaining").textContent = formatCOP(rem);
+
+        const pill = document.getElementById("form-status-pill");
+        const pillText = document.getElementById("form-status-text");
+        if (rem === 0) {
+          pill.className =
+            "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success/15 text-on-success font-label text-label-sm font-semibold";
+          pillText.textContent = "Base 0 lograda";
+        } else if (rem > 0) {
+          pill.className =
+            "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-warning/15 text-on-warning font-label text-label-sm font-semibold";
+          pillText.textContent = "Falta asignar";
+        } else {
+          pill.className =
+            "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-danger text-on-danger font-label text-label-sm font-semibold";
+          pillText.textContent = "Excedido";
+        }
+      }
+
+      function updateBolsaAmount(id, val) {
+        const b = starterBolsas.find((x) => x.id === id);
+        const num = parseInt(val || "0", 10);
+        if (b) {
+          b.amount = isNaN(num) ? 0 : Math.max(0, num);
+          updateTotalsOnly();
+        }
+      }
+
+      function removeStarterBolsa(id) {
+        starterBolsas = starterBolsas.filter((x) => x.id !== id);
+        renderBolsas();
+      }
+
+      function renderBolsas() {
+        const container = document.getElementById("starter-bolsas");
+        container.innerHTML = starterBolsas
+          .map(
+            (b) => `
+        <article class="bg-light-surface rounded-xl p-3.5 border border-outline/50 shadow-sm flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-light-surface-variant border border-outline/50 flex items-center justify-center text-light-primary flex-shrink-0">
+                <span class="material-symbols-outlined text-[18px]">${b.icon}</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h3 class="font-headline text-body-md font-semibold text-light-on-surface truncate">${b.name}</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant truncate">${b.help}</p>
+              </div>
+            </div>
+            <button type="button" onclick="removeStarterBolsa(${b.id})" class="w-7 h-7 rounded-full text-light-on-surface-variant hover:text-danger flex items-center justify-center flex-shrink-0" aria-label="Quitar ${b.name}">
+              <span class="material-symbols-outlined text-[17px]">close</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline/40">
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-secondary font-label text-label-sm font-medium">${b.tag}</span>
+            <div class="relative w-40">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-headline text-body-md font-bold text-light-on-surface-variant">$</span>
+              <input
+                type="number"
+                step="50000"
+                min="0"
+                value="${b.amount}"
+                oninput="updateBolsaAmount(${b.id}, this.value)"
+                class="w-full pl-7 pr-3 py-1.5 rounded-md bg-light-surface-variant border border-outline font-headline text-body-md font-bold text-light-primary tabular-nums text-right focus:border-light-primary focus:ring-0"
+              >
+            </div>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+        updateTotalsOnly();
+      }
+
+      function toggleHelpModal() {
+        document.getElementById("help-backdrop").classList.toggle("hidden");
+      }
+
+      function openAddCustomSheet() {
+        document.getElementById("custom-name").value = "";
+        const assigned = starterBolsas.reduce((s, b) => s + b.amount, 0);
+        document.getElementById("custom-amount").value = Math.max(
+          0,
+          income - assigned,
+        );
+        document
+          .getElementById("custom-bolsa-backdrop")
+          .classList.remove("hidden");
+      }
+      function closeAddCustomSheet() {
+        document
+          .getElementById("custom-bolsa-backdrop")
+          .classList.add("hidden");
+      }
+      function addCustomBolsa() {
+        const name =
+          document.getElementById("custom-name").value.trim() || "Nueva Bolsa";
+        const amt = Math.max(
+          0,
+          parseInt(document.getElementById("custom-amount").value || "0", 10),
+        );
+        starterBolsas.push({
+          id: Date.now(),
+          name,
+          icon: "folder_open",
+          tag: "Personalizada",
+          help: "Bolsa agregada manualmente",
+          pct: 0.05,
+          amount: amt,
+        });
+        renderBolsas();
+        closeAddCustomSheet();
+      }
+
+      renderBolsas();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1792 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presupuesto Base Cero (Base 0) — Plantilla Interactiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Smooth transitions and clean scrollbars */
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        opacity: 0.4;
+      }
+      .progress-bar {
+        transition:
+          width 0.35s ease,
+          background-color 0.25s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+    <!-- Contenedor principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <!-- ENCABEZADO Y CONTROLES SUPERIORES -->
+      <header
+        class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm"
+      >
+        <div
+          class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+        >
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <div
+                class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm"
+              >
+                0$
+              </div>
+              <h1
+                class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900"
+              >
+                Presupuesto Base Cero
+              </h1>
+              <span
+                class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200"
+              >
+                Plantilla Interactiva
+              </span>
+            </div>
+            <p class="text-sm text-slate-500">
+              Asigna un trabajo a cada peso que ingresa hasta que
+              <strong class="text-slate-700">Por Asignar = $0</strong>.
+            </p>
+          </div>
+
+          <!-- Selector de Periodo + Acciones -->
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
+          >
+            <!-- Selector de periodo -->
+            <div
+              class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200"
+              role="tablist"
+              aria-label="Selector de periodo"
+            >
+              <button
+                data-period="q1"
+                class="period-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer"
+              >
+                Quincena 1 (1-15)
+              </button>
+              <button
+                data-period="q2"
+                class="period-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer"
+              >
+                Quincena 2 (16-30)
+              </button>
+              <button
+                data-period="mes"
+                class="period-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer"
+              >
+                Mes completo
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="toggle-guide-btn"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                Guía rápida Base 0
+              </button>
+              <button
+                id="reset-btn"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 transition-colors cursor-pointer"
+                title="Reiniciar y cargar datos de ejemplo"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  />
+                </svg>
+                Reiniciar / Ejemplo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL COLAPSABLE: GUÍA RÁPIDA BASE 0 -->
+        <div
+          id="guide-panel"
+          class="hidden mt-5 pt-5 border-t border-slate-200"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+              <h3 class="text-sm font-bold text-emerald-900 mb-1">
+                1. Solo presupuesta dinero en mano
+              </h3>
+              <p class="text-xs text-emerald-800 leading-relaxed">
+                No cuentes ingresos futuros ni variables que aún no recibes. En
+                quincenas, divide tus gastos fijos o reserva la mitad de pagos
+                grandes (como el arriendo).
+              </p>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+              <h3 class="text-sm font-bold text-indigo-900 mb-1">
+                2. No dupliques gastos de Tarjeta de Crédito
+              </h3>
+              <p class="text-xs text-indigo-800 leading-relaxed">
+                Si compras mercado con TC a 1 cuota, descuenta de
+                <strong>Mercado</strong> hoy mismo. Ese dinero se separa en tu
+                <strong>Reserva para pago de TC</strong> para pagar el extracto
+                sin intereses.
+              </p>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+              <h3 class="text-sm font-bold text-rose-900 mb-1">
+                3. Regla de "Cubrir el rojo"
+              </h3>
+              <p class="text-xs text-rose-800 leading-relaxed">
+                Si una categoría se excede (saldo negativo), muévele dinero
+                desde otra categoría que tenga saldo disponible para devolverla
+                a <strong>$0</strong>. Así evitas endeudarte.
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD DE RESUMEN PRINCIPAL -->
+      <section
+        aria-label="Resumen principal"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+      >
+        <!-- Tarjeta: Total Ingresos -->
+        <div
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >Total Ingresos</span
+            >
+            <span
+              class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"
+              >En mano</span
+            >
+          </div>
+          <div
+            id="kpi-ingresos"
+            class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums"
+          >
+            $0
+          </div>
+          <div id="kpi-ingresos-sub" class="text-xs text-slate-500 mt-1">
+            0 ingresos registrados
+          </div>
+        </div>
+
+        <!-- Tarjeta: Total Asignado -->
+        <div
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >Total Asignado</span
+            >
+            <span
+              class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"
+              >Presupuestado</span
+            >
+          </div>
+          <div
+            id="kpi-asignado"
+            class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums"
+          >
+            $0
+          </div>
+          <div id="kpi-asignado-sub" class="text-xs text-slate-500 mt-1">
+            0% de tus ingresos
+          </div>
+        </div>
+
+        <!-- Tarjeta: Por Asignar (BASE 0) -->
+        <div
+          id="kpi-base0-card"
+          class="bg-white border-2 border-emerald-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-colors"
+        >
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-600"
+              >Por Asignar</span
+            >
+            <span
+              id="kpi-base0-badge"
+              class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap"
+            >
+              Base 0 logrado ($0)
+            </span>
+          </div>
+          <div
+            id="kpi-por-asignar"
+            class="text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums"
+          >
+            $0
+          </div>
+          <div id="kpi-base0-sub" class="text-xs text-slate-600 mt-1">
+            Ingresos − Asignado
+          </div>
+        </div>
+
+        <!-- Tarjeta: Gastado Real y Disponible -->
+        <div
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >Gastado Real</span
+            >
+            <span
+              id="kpi-tc-pill"
+              class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800"
+              title="Dinero separado para pagar compras con Tarjeta de Crédito (1 cuota)"
+            >
+              TC: $0
+            </span>
+          </div>
+          <div
+            id="kpi-gastado"
+            class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums"
+          >
+            $0
+          </div>
+          <div class="flex items-center justify-between text-xs mt-1">
+            <span class="text-slate-500">Disponible total:</span>
+            <span
+              id="kpi-disponible"
+              class="font-bold text-slate-800 tabular-nums"
+              >$0</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ALERTA / INDICADOR DE RESERVA PARA TARJETA DE CRÉDITO -->
+      <div
+        id="tc-reserve-banner"
+        class="bg-violet-50 border border-violet-200 rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+      >
+        <div class="flex items-start sm:items-center gap-3">
+          <div
+            class="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-violet-950">
+              Reserva para pago de Tarjeta de Crédito (1 cuota):
+              <span
+                id="tc-reserve-amount"
+                class="font-extrabold text-violet-700 tabular-nums"
+                >$0</span
+              >
+            </p>
+            <p class="text-xs text-violet-800">
+              Este monto corresponde a compras del periodo hechas con TC a 1
+              cuota. Ya fue descontado de sus categorías; sepáralo en tu cuenta
+              para pagar el extracto sin intereses.
+            </p>
+          </div>
+        </div>
+        <span
+          id="tc-old-badge"
+          class="text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-violet-200 text-violet-800 whitespace-nowrap self-start sm:self-center"
+        >
+          Cuotas viejas TC: $0
+        </span>
+      </div>
+
+      <!-- LAYOUT PRINCIPAL EN 2 COLUMNAS (Escritorio) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- COLUMNA IZQUIERDA: CATEGORÍAS Y PRESUPUESTO (7 cols) -->
+        <section class="xl:col-span-7 space-y-5">
+          <div
+            class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+          >
+            <div
+              class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">
+                  Categorías y Presupuesto (Base 0)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Edita el valor <strong>Presupuestado</strong> directamente en
+                  cada fila. Los cambios se guardan solos.
+                </p>
+              </div>
+              <button
+                id="open-add-cat-btn"
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>+ Agregar categoría</span>
+              </button>
+            </div>
+
+            <!-- Formulario inline colapsable para agregar categoría -->
+            <div
+              id="add-cat-form-wrap"
+              class="hidden bg-slate-50 border-b border-slate-200 p-4"
+            >
+              <form
+                id="add-cat-form"
+                class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+              >
+                <div class="sm:col-span-5">
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Nombre de la categoría</label
+                  >
+                  <input
+                    id="new-cat-name"
+                    type="text"
+                    required
+                    placeholder="Ej. Mascota, Gimnasio..."
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <div class="sm:col-span-4">
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Grupo</label
+                  >
+                  <select
+                    id="new-cat-group"
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <option value="fijos">Gastos Fijos</option>
+                    <option value="variables">
+                      Gastos Variables y Servicios
+                    </option>
+                    <option value="deudas">Deudas y Tarjetas de Crédito</option>
+                    <option value="ahorro">Ahorro y Reservas</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-3">
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Presupuestado ($)</label
+                  >
+                  <input
+                    id="new-cat-budget"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    required
+                    placeholder="100000"
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <div class="sm:col-span-12 flex justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    id="cancel-add-cat-btn"
+                    class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-200 rounded-lg cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    class="px-4 py-1.5 text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg cursor-pointer"
+                  >
+                    Guardar categoría
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Lista agrupada de categorías -->
+            <div id="categories-container" class="divide-y divide-slate-200">
+              <!-- Renderizado dinámicamente por JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMNA DERECHA: INGRESOS + MOVIMIENTOS (5 cols) -->
+        <div class="xl:col-span-5 space-y-6">
+          <!-- SECCIÓN DE INGRESOS -->
+          <section
+            class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+          >
+            <div
+              class="p-5 border-b border-slate-200 flex items-center justify-between gap-2"
+            >
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Ingresos</h2>
+                <p class="text-xs text-slate-500">
+                  Dinero ya recibido en este periodo.
+                </p>
+              </div>
+              <button
+                id="toggle-add-income-btn"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
+              >
+                + Ingreso
+              </button>
+            </div>
+
+            <!-- Formulario para agregar ingreso -->
+            <div
+              id="add-income-wrap"
+              class="hidden bg-slate-50 border-b border-slate-200 p-4"
+            >
+              <form id="income-form" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label
+                      class="block text-[11px] font-semibold text-slate-600 mb-1"
+                      >Descripción</label
+                    >
+                    <input
+                      id="inc-desc"
+                      type="text"
+                      required
+                      placeholder="Ej. Salario quincena, Proyecto freelance..."
+                      class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-[11px] font-semibold text-slate-600 mb-1"
+                      >Monto ($)</label
+                    >
+                    <input
+                      id="inc-amount"
+                      type="number"
+                      min="1"
+                      step="1000"
+                      required
+                      placeholder="500000"
+                      class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-[11px] font-semibold text-slate-600 mb-1"
+                      >Tipo</label
+                    >
+                    <select
+                      id="inc-type"
+                      class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    >
+                      <option value="Fijo">Fijo</option>
+                      <option value="Variable">Variable</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label
+                      class="block text-[11px] font-semibold text-slate-600 mb-1"
+                      >Quincena</label
+                    >
+                    <select
+                      id="inc-period"
+                      class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    >
+                      <option value="q1">Quincena 1 (1-15)</option>
+                      <option value="q2">Quincena 2 (16-30)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    id="cancel-income-btn"
+                    class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-200 rounded-lg cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    class="px-4 py-1.5 text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg cursor-pointer"
+                  >
+                    Guardar ingreso
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Lista de ingresos -->
+            <div
+              id="incomes-list"
+              class="divide-y divide-slate-100 max-h-64 overflow-y-auto"
+            >
+              <!-- Renderizado dinámicamente por JS -->
+            </div>
+          </section>
+
+          <!-- SECCIÓN DE REGISTRO DE MOVIMIENTOS / GASTOS -->
+          <section
+            class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+          >
+            <div class="p-5 border-b border-slate-200">
+              <h2 class="text-lg font-bold text-slate-900">
+                Registrar Movimiento / Gasto
+              </h2>
+              <p class="text-xs text-slate-500">
+                Si pagas con <strong>TC (1 cuota)</strong>, se descuenta de tu
+                categoría y se suma a tu reserva para pagar el extracto.
+              </p>
+            </div>
+
+            <form
+              id="tx-form"
+              class="p-5 bg-slate-50/70 border-b border-slate-200 space-y-3"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Descripción</label
+                  >
+                  <input
+                    id="tx-desc"
+                    type="text"
+                    required
+                    placeholder="Ej. Supermercado Éxito, Recibo luz..."
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Monto ($)</label
+                  >
+                  <input
+                    id="tx-amount"
+                    type="number"
+                    min="1"
+                    step="100"
+                    required
+                    placeholder="85000"
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Categoría</label
+                  >
+                  <select
+                    id="tx-cat"
+                    required
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <!-- Opciones dinámicas -->
+                  </select>
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Medio de pago</label
+                  >
+                  <select
+                    id="tx-method"
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <option value="debito">Débito / Efectivo</option>
+                    <option value="tc_1">Tarjeta de Crédito (1 cuota)</option>
+                    <option value="tc_vieja">
+                      Tarjeta de Crédito (cuota vieja)
+                    </option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold text-slate-600 mb-1"
+                    >Quincena</label
+                  >
+                  <select
+                    id="tx-period"
+                    class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <option value="q1">Quincena 1 (1-15)</option>
+                    <option value="q2">Quincena 2 (16-30)</option>
+                  </select>
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full py-2.5 text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                + Registrar movimiento
+              </button>
+            </form>
+
+            <!-- Lista de movimientos -->
+            <div class="p-4 pb-2 flex items-center justify-between">
+              <h3
+                class="text-xs font-bold uppercase tracking-wider text-slate-500"
+              >
+                Movimientos del periodo
+              </h3>
+              <span id="tx-count" class="text-xs font-medium text-slate-500"
+                >0 registros</span
+              >
+            </div>
+            <div
+              id="tx-list"
+              class="divide-y divide-slate-100 max-h-96 overflow-y-auto px-2 pb-2"
+            >
+              <!-- Renderizado dinámicamente por JS -->
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Pie de página -->
+      <footer class="text-center text-xs text-slate-400 pt-2 pb-6">
+        Tus datos se guardan automáticamente en este navegador mediante
+        <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-slate-600"
+          >localStorage</code
+        >. Puedes editar libremente y usar "Reiniciar / Ejemplo" cuando quieras.
+      </footer>
+    </div>
+
+    <!-- MODAL: CUBRIR EL ROJO -->
+    <div
+      id="cover-modal"
+      class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4"
+      >
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Cubrir el rojo</h3>
+            <p id="cover-modal-desc" class="text-xs text-slate-500 mt-1"></p>
+          </div>
+          <button
+            id="close-cover-modal"
+            class="text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <form id="cover-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Tomar fondos desde:
+            </label>
+            <select
+              id="cover-source-select"
+              required
+              class="w-full px-3 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <!-- Opciones dinámicas -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Monto a mover ($)
+            </label>
+            <input
+              id="cover-amount-input"
+              type="number"
+              min="1"
+              required
+              class="w-full px-3 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button
+              type="button"
+              id="cancel-cover-btn"
+              class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl cursor-pointer"
+            >
+              Mover dinero y cubrir
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: CONFIRMAR REINICIO -->
+    <div
+      id="reset-modal"
+      class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-6 space-y-4"
+      >
+        <h3 class="text-lg font-bold text-slate-900">
+          ¿Reiniciar con datos de ejemplo?
+        </h3>
+        <p class="text-sm text-slate-600">
+          Se borrarán tus cambios actuales y se volverán a cargar los ingresos,
+          categorías y movimientos de ejemplo para aprender Base 0.
+        </p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button
+            id="cancel-reset-btn"
+            class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            id="confirm-reset-btn"
+            class="px-4 py-2 text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 rounded-xl cursor-pointer"
+          >
+            Sí, reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIONES -->
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50"
+    ></div>
+
+    <!-- LÓGICA DE LA APLICACIÓN -->
+    <script>
+      (() => {
+        const STORAGE_KEY = "presupuesto_base0_app_v1";
+
+        const GROUPS = [
+          {
+            key: "fijos",
+            label: "Gastos Fijos",
+            badge: "bg-blue-50 text-blue-700 border-blue-200",
+          },
+          {
+            key: "variables",
+            label: "Gastos Variables y Servicios",
+            badge: "bg-amber-50 text-amber-700 border-amber-200",
+          },
+          {
+            key: "deudas",
+            label: "Deudas y Tarjetas de Crédito",
+            badge: "bg-violet-50 text-violet-700 border-violet-200",
+          },
+          {
+            key: "ahorro",
+            label: "Ahorro y Reservas",
+            badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          },
+        ];
+
+        const PAYMENT_LABELS = {
+          debito: {
+            text: "Débito / Efectivo",
+            cls: "bg-slate-100 text-slate-700",
+          },
+          tc_1: { text: "TC (1 cuota)", cls: "bg-violet-100 text-violet-800" },
+          tc_vieja: {
+            text: "TC (cuota vieja)",
+            cls: "bg-amber-100 text-amber-800",
+          },
+        };
+
+        // Datos iniciales de ejemplo (optimizados para mostrar Base 0 exacto en Q1, Q2 y Mes)
+        function getExampleState() {
+          return {
+            period: "q1",
+            incomes: [
+              {
+                id: "inc-1",
+                desc: "Salario principal (Q1)",
+                amount: 2000000,
+                type: "Fijo",
+                period: "q1",
+              },
+              {
+                id: "inc-2",
+                desc: "Asesoría freelance",
+                amount: 300000,
+                type: "Variable",
+                period: "q1",
+              },
+              {
+                id: "inc-3",
+                desc: "Salario principal (Q2)",
+                amount: 2000000,
+                type: "Fijo",
+                period: "q2",
+              },
+            ],
+            categories: [
+              // Gastos Fijos
+              {
+                id: "cat-arriendo",
+                name: "Arriendo (reserva / pago)",
+                group: "fijos",
+                q1: 600000,
+                q2: 600000,
+              },
+              {
+                id: "cat-internet",
+                name: "Internet y telefonía",
+                group: "fijos",
+                q1: 100000,
+                q2: 0,
+              },
+              // Variables y Servicios
+              {
+                id: "cat-mercado",
+                name: "Mercado",
+                group: "variables",
+                q1: 450000,
+                q2: 450000,
+              },
+              {
+                id: "cat-servicios",
+                name: "Servicios públicos (estimado)",
+                group: "variables",
+                q1: 0,
+                q2: 180000,
+              },
+              {
+                id: "cat-transporte",
+                name: "Transporte",
+                group: "variables",
+                q1: 150000,
+                q2: 150000,
+              },
+              {
+                id: "cat-ocio",
+                name: "Salidas y restaurantes",
+                group: "variables",
+                q1: 200000,
+                q2: 170000,
+              },
+              // Deudas y TC
+              {
+                id: "cat-prestamo",
+                name: "Cuota préstamo bancario",
+                group: "deudas",
+                q1: 300000,
+                q2: 0,
+              },
+              {
+                id: "cat-tc-vieja",
+                name: "Pago cuota vieja TC",
+                group: "deudas",
+                q1: 100000,
+                q2: 100000,
+              },
+              // Ahorro y Reservas
+              {
+                id: "cat-emergencia",
+                name: "Fondo de emergencia",
+                group: "ahorro",
+                q1: 250000,
+                q2: 200000,
+              },
+              {
+                id: "cat-anuales",
+                name: "Reserva gastos anuales (SOAT/imp.)",
+                group: "ahorro",
+                q1: 150000,
+                q2: 150000,
+              },
+            ],
+            transactions: [
+              {
+                id: "tx-1",
+                desc: "Reserva mitad arriendo",
+                amount: 600000,
+                catId: "cat-arriendo",
+                method: "debito",
+                period: "q1",
+              },
+              {
+                id: "tx-2",
+                desc: "Compra supermercado",
+                amount: 320000,
+                catId: "cat-mercado",
+                method: "tc_1",
+                period: "q1",
+              },
+              {
+                id: "tx-3",
+                desc: "Internet fibra óptica",
+                amount: 100000,
+                catId: "cat-internet",
+                method: "debito",
+                period: "q1",
+              },
+              {
+                id: "tx-4",
+                desc: "Recarga tarjeta transporte",
+                amount: 90000,
+                catId: "cat-transporte",
+                method: "debito",
+                period: "q1",
+              },
+              {
+                id: "tx-5",
+                desc: "Cena y cine fin de semana",
+                amount: 245000,
+                catId: "cat-ocio",
+                method: "tc_1",
+                period: "q1",
+              }, // Excedido intencionalmente para mostrar "Cubrir el rojo"
+              {
+                id: "tx-6",
+                desc: "Cuota préstamo libre inversión",
+                amount: 300000,
+                catId: "cat-prestamo",
+                method: "debito",
+                period: "q1",
+              },
+              {
+                id: "tx-7",
+                desc: "Cuota #3 compras pasadas TC",
+                amount: 100000,
+                catId: "cat-tc-vieja",
+                method: "tc_vieja",
+                period: "q1",
+              },
+              {
+                id: "tx-8",
+                desc: "Transferencia a cuenta ahorro",
+                amount: 250000,
+                catId: "cat-emergencia",
+                method: "debito",
+                period: "q1",
+              },
+              // Q2
+              {
+                id: "tx-9",
+                desc: "Pago arriendo mes",
+                amount: 600000,
+                catId: "cat-arriendo",
+                method: "debito",
+                period: "q2",
+              },
+              {
+                id: "tx-10",
+                desc: "Recibo energía y agua",
+                amount: 165000,
+                catId: "cat-servicios",
+                method: "debito",
+                period: "q2",
+              },
+              {
+                id: "tx-11",
+                desc: "Mercado quincenal",
+                amount: 380000,
+                catId: "cat-mercado",
+                method: "tc_1",
+                period: "q2",
+              },
+            ],
+          };
+        }
+
+        let state = loadState();
+        let coverTargetCatId = null;
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (
+                parsed &&
+                Array.isArray(parsed.incomes) &&
+                Array.isArray(parsed.categories) &&
+                Array.isArray(parsed.transactions)
+              ) {
+                return parsed;
+              }
+            }
+          } catch (err) {
+            console.warn("No se pudo leer localStorage:", err);
+          }
+          return getExampleState();
+        }
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (err) {
+            console.warn("No se pudo guardar en localStorage:", err);
+          }
+        }
+
+        // Formato de moneda en pesos sin decimales
+        function formatCOP(value) {
+          const num = Math.round(Number(value) || 0);
+          const absStr = Math.abs(num).toLocaleString("es-CO");
+          return num < 0 ? `-$${absStr}` : `$${absStr}`;
+        }
+
+        function uid(prefix) {
+          return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        }
+
+        function showToast(msg) {
+          const el = document.getElementById("toast");
+          el.textContent = msg;
+          el.classList.remove("opacity-0", "pointer-events-none");
+          el.classList.add("opacity-100");
+          clearTimeout(showToast._timer);
+          showToast._timer = setTimeout(() => {
+            el.classList.add("opacity-0", "pointer-events-none");
+            el.classList.remove("opacity-100");
+          }, 2800);
+        }
+
+        // Helpers por periodo
+        function getBudgetForPeriod(cat, period) {
+          if (period === "mes")
+            return (Number(cat.q1) || 0) + (Number(cat.q2) || 0);
+          return Number(cat[period]) || 0;
+        }
+
+        function setBudgetForPeriod(cat, period, value) {
+          const val = Math.max(0, Math.round(Number(value) || 0));
+          if (period === "mes") {
+            const half = Math.round(val / 2);
+            cat.q1 = half;
+            cat.q2 = val - half;
+          } else {
+            cat[period] = val;
+          }
+        }
+
+        function filterByPeriod(items, period) {
+          if (period === "mes") return items;
+          return items.filter((item) => item.period === period);
+        }
+
+        function getSpentByCat(catId, period) {
+          return filterByPeriod(state.transactions, period)
+            .filter((t) => t.catId === catId)
+            .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+        }
+
+        // Render completo
+        function render() {
+          const p = state.period;
+
+          // 1. Selector de periodo activo
+          document.querySelectorAll(".period-btn").forEach((btn) => {
+            const active = btn.dataset.period === p;
+            btn.className = active
+              ? "period-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer bg-white text-slate-900 shadow-sm"
+              : "period-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+          });
+
+          // Sincronizar select de quincena en formularios cuando no es mes completo
+          if (p !== "mes") {
+            document.getElementById("inc-period").value = p;
+            document.getElementById("tx-period").value = p;
+          }
+
+          // 2. Cálculos del dashboard
+          const periodIncomes = filterByPeriod(state.incomes, p);
+          const periodTxs = filterByPeriod(state.transactions, p);
+
+          const totalIngresos = periodIncomes.reduce(
+            (s, i) => s + (Number(i.amount) || 0),
+            0,
+          );
+          const totalAsignado = state.categories.reduce(
+            (s, c) => s + getBudgetForPeriod(c, p),
+            0,
+          );
+          const porAsignar = totalIngresos - totalAsignado;
+          const totalGastado = periodTxs.reduce(
+            (s, t) => s + (Number(t.amount) || 0),
+            0,
+          );
+          const totalDisponible = totalAsignado - totalGastado;
+
+          const tc1Total = periodTxs
+            .filter((t) => t.method === "tc_1")
+            .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const tcViejaTotal = periodTxs
+            .filter((t) => t.method === "tc_vieja")
+            .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+          document.getElementById("kpi-ingresos").textContent =
+            formatCOP(totalIngresos);
+          document.getElementById("kpi-ingresos-sub").textContent =
+            `${periodIncomes.length} ingreso${periodIncomes.length === 1 ? "" : "s"} registrado${periodIncomes.length === 1 ? "" : "s"}`;
+
+          document.getElementById("kpi-asignado").textContent =
+            formatCOP(totalAsignado);
+          const pctAssigned =
+            totalIngresos > 0
+              ? Math.round((totalAsignado / totalIngresos) * 100)
+              : 0;
+          document.getElementById("kpi-asignado-sub").textContent =
+            `${pctAssigned}% de tus ingresos`;
+
+          document.getElementById("kpi-por-asignar").textContent =
+            formatCOP(porAsignar);
+          document.getElementById("kpi-gastado").textContent =
+            formatCOP(totalGastado);
+          const dispEl = document.getElementById("kpi-disponible");
+          dispEl.textContent = formatCOP(totalDisponible);
+          dispEl.className = `font-bold tabular-nums ${totalDisponible < 0 ? "text-rose-600" : "text-emerald-700"}`;
+
+          // Estado visual Base 0
+          const card = document.getElementById("kpi-base0-card");
+          const badge = document.getElementById("kpi-base0-badge");
+          const amountEl = document.getElementById("kpi-por-asignar");
+          const subEl = document.getElementById("kpi-base0-sub");
+
+          if (porAsignar === 0 && totalIngresos > 0) {
+            card.className =
+              "bg-emerald-50/40 border-2 border-emerald-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-colors";
+            badge.className =
+              "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap";
+            badge.textContent = "Base 0 logrado ($0)";
+            amountEl.className =
+              "text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums";
+            subEl.textContent = "Cada peso tiene un propósito";
+          } else if (porAsignar > 0) {
+            card.className =
+              "bg-amber-50/40 border-2 border-amber-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-colors";
+            badge.className =
+              "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 whitespace-nowrap";
+            badge.textContent = "Sobra por asignar";
+            amountEl.className =
+              "text-2xl sm:text-3xl font-extrabold text-amber-700 tabular-nums";
+            subEl.textContent = "Asígnalo a ahorro, metas o deudas";
+          } else if (porAsignar < 0) {
+            card.className =
+              "bg-rose-50/40 border-2 border-rose-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-colors";
+            badge.className =
+              "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 whitespace-nowrap";
+            badge.textContent = "Presupuesto excedido";
+            amountEl.className =
+              "text-2xl sm:text-3xl font-extrabold text-rose-700 tabular-nums";
+            subEl.textContent = "Reduce alguna categoría para volver a $0";
+          } else {
+            card.className =
+              "bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-colors";
+            badge.className =
+              "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 whitespace-nowrap";
+            badge.textContent = "Sin ingresos";
+            amountEl.className =
+              "text-2xl sm:text-3xl font-extrabold text-slate-700 tabular-nums";
+            subEl.textContent = "Agrega un ingreso para empezar";
+          }
+
+          // Reserva de Tarjeta de Crédito
+          document.getElementById("kpi-tc-pill").textContent =
+            `TC: ${formatCOP(tc1Total)}`;
+          document.getElementById("tc-reserve-amount").textContent =
+            formatCOP(tc1Total);
+          document.getElementById("tc-old-badge").textContent =
+            `Cuotas viejas TC: ${formatCOP(tcViejaTotal)}`;
+
+          // 3. Renderizar Categorías agrupadas
+          renderCategories(p);
+
+          // 4. Renderizar Ingresos
+          renderIncomes(periodIncomes);
+
+          // 5. Renderizar Movimientos y select de categorías
+          renderTxCategorySelect();
+          renderTransactions(periodTxs);
+        }
+
+        function renderCategories(period) {
+          const container = document.getElementById("categories-container");
+          container.innerHTML = "";
+
+          GROUPS.forEach((group) => {
+            const cats = state.categories.filter((c) => c.group === group.key);
+            const groupBudget = cats.reduce(
+              (s, c) => s + getBudgetForPeriod(c, period),
+              0,
+            );
+            const groupSpent = cats.reduce(
+              (s, c) => s + getSpentByCat(c.id, period),
+              0,
+            );
+
+            const section = document.createElement("div");
+            section.className = "p-4 sm:p-5";
+
+            // Cabecera de grupo
+            const header = document.createElement("div");
+            header.className = "flex items-center justify-between gap-2 mb-3";
+            header.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${group.badge}">
+                ${group.label}
+              </span>
+              <span class="text-xs text-slate-400">${cats.length}</span>
+            </div>
+            <div class="text-xs text-slate-500 tabular-nums">
+              Asignado: <strong class="text-slate-800">${formatCOP(groupBudget)}</strong>
+              <span class="mx-1 text-slate-300">|</span>
+              Gastado: <strong class="text-slate-800">${formatCOP(groupSpent)}</strong>
+            </div>
+          `;
+            section.appendChild(header);
+
+            if (cats.length === 0) {
+              const empty = document.createElement("p");
+              empty.className = "text-xs text-slate-400 italic py-2";
+              empty.textContent = "No hay categorías en este grupo.";
+              section.appendChild(empty);
+            } else {
+              const list = document.createElement("div");
+              list.className = "space-y-2.5";
+
+              cats.forEach((cat) => {
+                const budget = getBudgetForPeriod(cat, period);
+                const spent = getSpentByCat(cat.id, period);
+                const available = budget - spent;
+                const isOver = available < 0;
+                const rawPct =
+                  budget > 0 ? (spent / budget) * 100 : spent > 0 ? 100 : 0;
+                const barPct = Math.min(100, Math.max(0, rawPct));
+
+                const row = document.createElement("div");
+                row.className = `rounded-xl border p-3 transition-colors ${
+                  isOver
+                    ? "bg-rose-50/70 border-rose-200"
+                    : "bg-white border-slate-200 hover:border-slate-300"
+                }`;
+
+                row.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                    <span class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(cat.name)}</span>
+                    <button data-del-cat="${cat.id}" class="text-slate-300 hover:text-rose-600 p-1 rounded transition-colors cursor-pointer" title="Eliminar categoría">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-4 text-xs">
+                    <!-- Presupuestado editable inline -->
+                    <div class="flex flex-col sm:items-end">
+                      <span class="text-[10px] uppercase tracking-wider text-slate-400">Presupuestado</span>
+                      <div class="flex items-center gap-0.5">
+                        <span class="text-slate-400">$</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="10000"
+                          value="${budget}"
+                          data-edit-budget="${cat.id}"
+                          class="w-24 text-right font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Gastado real -->
+                    <div class="flex flex-col sm:items-end">
+                      <span class="text-[10px] uppercase tracking-wider text-slate-400">Gastado</span>
+                      <span class="font-semibold text-slate-700 tabular-nums py-0.5">${formatCOP(spent)}</span>
+                    </div>
+
+                    <!-- Disponible -->
+                    <div class="flex flex-col sm:items-end min-w-[78px]">
+                      <span class="text-[10px] uppercase tracking-wider text-slate-400">Disponible</span>
+                      <span class="font-bold tabular-nums py-0.5 ${isOver ? "text-rose-600" : available === 0 ? "text-slate-500" : "text-emerald-700"}">
+                        ${formatCOP(available)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Barra de progreso -->
+                <div class="mt-2.5 flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full rounded-full ${isOver ? "bg-rose-500" : rawPct >= 90 ? "bg-amber-500" : "bg-emerald-500"}" style="width: ${barPct}%"></div>
+                  </div>
+                  <span class="text-[11px] font-medium tabular-nums ${isOver ? "text-rose-600 font-bold" : "text-slate-500"}">
+                    ${Math.round(rawPct)}%
+                  </span>
+                </div>
+
+                ${
+                  isOver
+                    ? `
+                  <div class="mt-2.5 pt-2 border-t border-rose-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-rose-700">
+                      Excedido por <strong>${formatCOP(Math.abs(available))}</strong>. Cúbrelo desde otra categoría.
+                    </span>
+                    <button data-cover-cat="${cat.id}" class="px-2.5 py-1 text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 rounded-lg transition-colors cursor-pointer">
+                      Cubrir el rojo
+                    </button>
+                  </div>`
+                    : ""
+                }
+              `;
+
+                list.appendChild(row);
+              });
+
+              section.appendChild(list);
+            }
+
+            container.appendChild(section);
+          });
+
+          // Listeners inline de presupuesto
+          container.querySelectorAll("[data-edit-budget]").forEach((input) => {
+            input.addEventListener("change", (e) => {
+              const cat = state.categories.find(
+                (c) => c.id === e.target.dataset.editBudget,
+              );
+              if (!cat) return;
+              setBudgetForPeriod(cat, state.period, e.target.value);
+              saveState();
+              render();
+            });
+          });
+
+          // Eliminar categoría
+          container.querySelectorAll("[data-del-cat]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              const id = e.currentTarget.dataset.delCat;
+              state.categories = state.categories.filter((c) => c.id !== id);
+              state.transactions = state.transactions.filter(
+                (t) => t.catId !== id,
+              );
+              saveState();
+              render();
+              showToast("Categoría eliminada.");
+            });
+          });
+
+          // Botón Cubrir el rojo
+          container.querySelectorAll("[data-cover-cat]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              openCoverModal(e.currentTarget.dataset.coverCat);
+            });
+          });
+        }
+
+        function renderIncomes(incomes) {
+          const list = document.getElementById("incomes-list");
+          if (incomes.length === 0) {
+            list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No hay ingresos registrados en este periodo.</div>`;
+            return;
+          }
+          list.innerHTML = incomes
+            .map(
+              (inc) => `
+          <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(inc.desc)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
+                  inc.type === "Fijo"
+                    ? "bg-blue-50 text-blue-700"
+                    : "bg-amber-50 text-amber-700"
+                }">${inc.type}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">${inc.period === "q1" ? "Quincena 1 (1-15)" : "Quincena 2 (16-30)"}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-sm font-bold text-emerald-700 tabular-nums">${formatCOP(inc.amount)}</span>
+              <button data-del-inc="${inc.id}" class="text-slate-300 hover:text-rose-600 p-1 rounded cursor-pointer" title="Eliminar ingreso">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>`,
+            )
+            .join("");
+
+          list.querySelectorAll("[data-del-inc]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              const id = e.currentTarget.dataset.delInc;
+              state.incomes = state.incomes.filter((i) => i.id !== id);
+              saveState();
+              render();
+              showToast("Ingreso eliminado.");
+            });
+          });
+        }
+
+        function renderTxCategorySelect() {
+          const select = document.getElementById("tx-cat");
+          const currentVal = select.value;
+          select.innerHTML = GROUPS.map((g) => {
+            const cats = state.categories.filter((c) => c.group === g.key);
+            if (cats.length === 0) return "";
+            return `<optgroup label="${g.label}">${cats
+              .map(
+                (c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`,
+              )
+              .join("")}</optgroup>`;
+          }).join("");
+          if (currentVal && state.categories.some((c) => c.id === currentVal)) {
+            select.value = currentVal;
+          }
+        }
+
+        function renderTransactions(txs) {
+          document.getElementById("tx-count").textContent =
+            `${txs.length} registro${txs.length === 1 ? "" : "s"}`;
+          const list = document.getElementById("tx-list");
+
+          if (txs.length === 0) {
+            list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No hay movimientos en este periodo.</div>`;
+            return;
+          }
+
+          const reversed = [...txs].reverse();
+          list.innerHTML = reversed
+            .map((tx) => {
+              const cat = state.categories.find((c) => c.id === tx.catId);
+              const m = PAYMENT_LABELS[tx.method] || PAYMENT_LABELS.debito;
+              return `
+            <div class="px-3 py-2.5 flex items-center justify-between gap-2 rounded-xl hover:bg-slate-50">
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-slate-800 truncate">${escapeHtml(tx.desc)}</p>
+                <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
+                  <span class="text-[11px] text-slate-500">${cat ? escapeHtml(cat.name) : "Sin categoría"}</span>
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${m.cls}">${m.text}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">-${formatCOP(tx.amount).replace("-", "")}</span>
+                <button data-del-tx="${tx.id}" class="text-slate-300 hover:text-rose-600 p-1 rounded cursor-pointer" title="Eliminar movimiento">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>`;
+            })
+            .join("");
+
+          list.querySelectorAll("[data-del-tx]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              const id = e.currentTarget.dataset.delTx;
+              state.transactions = state.transactions.filter(
+                (t) => t.id !== id,
+              );
+              saveState();
+              render();
+              showToast("Movimiento eliminado.");
+            });
+          });
+        }
+
+        // Modal Cubrir el rojo
+        function openCoverModal(catId) {
+          const cat = state.categories.find((c) => c.id === catId);
+          if (!cat) return;
+          const p = state.period;
+          const needed = getSpentByCat(cat.id, p) - getBudgetForPeriod(cat, p);
+          if (needed <= 0) return;
+
+          const sources = state.categories
+            .filter((c) => c.id !== cat.id)
+            .map((c) => ({
+              cat: c,
+              avail: getBudgetForPeriod(c, p) - getSpentByCat(c.id, p),
+            }))
+            .filter((x) => x.avail > 0)
+            .sort((a, b) => b.avail - a.avail);
+
+          if (sources.length === 0) {
+            showToast(
+              "No hay categorías con saldo disponible para cubrir el rojo.",
+            );
+            return;
+          }
+
+          coverTargetCatId = cat.id;
+          document.getElementById("cover-modal-desc").innerHTML = `
+          La categoría <strong>${escapeHtml(cat.name)}</strong> se excedió por <strong class="text-rose-600">${formatCOP(needed)}</strong>.
+        `;
+          document.getElementById("cover-source-select").innerHTML = sources
+            .map(
+              (s) =>
+                `<option value="${s.cat.id}">${escapeHtml(s.cat.name)} (Disp: ${formatCOP(s.avail)})</option>`,
+            )
+            .join("");
+          document.getElementById("cover-amount-input").value = needed;
+
+          const modal = document.getElementById("cover-modal");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+
+        function closeCoverModal() {
+          const modal = document.getElementById("cover-modal");
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          coverTargetCatId = null;
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        // ================= EVENT LISTENERS =================
+        // Cambio de periodo
+        document.querySelectorAll(".period-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.period = btn.dataset.period;
+            saveState();
+            render();
+          });
+        });
+
+        // Guía rápida colapsable
+        document
+          .getElementById("toggle-guide-btn")
+          .addEventListener("click", () => {
+            document.getElementById("guide-panel").classList.toggle("hidden");
+          });
+
+        // Reiniciar / Cargar ejemplo (modal)
+        document.getElementById("reset-btn").addEventListener("click", () => {
+          const modal = document.getElementById("reset-modal");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+        document
+          .getElementById("cancel-reset-btn")
+          .addEventListener("click", () => {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+          });
+        document
+          .getElementById("confirm-reset-btn")
+          .addEventListener("click", () => {
+            state = getExampleState();
+            saveState();
+            render();
+            const modal = document.getElementById("reset-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            showToast("Datos de ejemplo restaurados.");
+          });
+
+        // Toggle formulario categoría
+        const addCatWrap = document.getElementById("add-cat-form-wrap");
+        document
+          .getElementById("open-add-cat-btn")
+          .addEventListener("click", () => {
+            addCatWrap.classList.toggle("hidden");
+          });
+        document
+          .getElementById("cancel-add-cat-btn")
+          .addEventListener("click", () => {
+            addCatWrap.classList.add("hidden");
+          });
+        document
+          .getElementById("add-cat-form")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("new-cat-name").value.trim();
+            const group = document.getElementById("new-cat-group").value;
+            const budget = Math.max(
+              0,
+              Number(document.getElementById("new-cat-budget").value) || 0,
+            );
+            if (!name) return;
+
+            const newCat = { id: uid("cat"), name, group, q1: 0, q2: 0 };
+            setBudgetForPeriod(newCat, state.period, budget);
+            state.categories.push(newCat);
+            saveState();
+            render();
+            e.target.reset();
+            addCatWrap.classList.add("hidden");
+            showToast(`Categoría "${name}" agregada.`);
+          });
+
+        // Toggle formulario ingresos
+        const addIncWrap = document.getElementById("add-income-wrap");
+        document
+          .getElementById("toggle-add-income-btn")
+          .addEventListener("click", () => {
+            addIncWrap.classList.toggle("hidden");
+          });
+        document
+          .getElementById("cancel-income-btn")
+          .addEventListener("click", () => {
+            addIncWrap.classList.add("hidden");
+          });
+        document
+          .getElementById("income-form")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const desc = document.getElementById("inc-desc").value.trim();
+            const amount = Math.max(
+              1,
+              Number(document.getElementById("inc-amount").value) || 0,
+            );
+            const type = document.getElementById("inc-type").value;
+            const period = document.getElementById("inc-period").value;
+            if (!desc || !amount) return;
+
+            state.incomes.push({ id: uid("inc"), desc, amount, type, period });
+            saveState();
+            render();
+            e.target.reset();
+            addIncWrap.classList.add("hidden");
+            showToast("Ingreso agregado.");
+          });
+
+        // Registrar movimiento / gasto
+        document.getElementById("tx-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const desc = document.getElementById("tx-desc").value.trim();
+          const amount = Math.max(
+            1,
+            Number(document.getElementById("tx-amount").value) || 0,
+          );
+          const catId = document.getElementById("tx-cat").value;
+          const method = document.getElementById("tx-method").value;
+          const period = document.getElementById("tx-period").value;
+          if (!desc || !amount || !catId) return;
+
+          state.transactions.push({
+            id: uid("tx"),
+            desc,
+            amount,
+            catId,
+            method,
+            period,
+          });
+          saveState();
+          render();
+          document.getElementById("tx-desc").value = "";
+          document.getElementById("tx-amount").value = "";
+          showToast(
+            method === "tc_1"
+              ? "Gasto registrado y sumado a la reserva de TC."
+              : "Movimiento registrado.",
+          );
+        });
+
+        // Eventos modal Cubrir el rojo
+        document
+          .getElementById("close-cover-modal")
+          .addEventListener("click", closeCoverModal);
+        document
+          .getElementById("cancel-cover-btn")
+          .addEventListener("click", closeCoverModal);
+        document
+          .getElementById("cover-form")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const sourceId = document.getElementById(
+              "cover-source-select",
+            ).value;
+            const moveAmt = Math.max(
+              1,
+              Math.round(
+                Number(document.getElementById("cover-amount-input").value) ||
+                  0,
+              ),
+            );
+            const target = state.categories.find(
+              (c) => c.id === coverTargetCatId,
+            );
+            const source = state.categories.find((c) => c.id === sourceId);
+            if (!target || !source) return;
+
+            const p = state.period;
+            setBudgetForPeriod(
+              source,
+              p,
+              Math.max(0, getBudgetForPeriod(source, p) - moveAmt),
+            );
+            setBudgetForPeriod(
+              target,
+              p,
+              getBudgetForPeriod(target, p) + moveAmt,
+            );
+            saveState();
+            render();
+            closeCoverModal();
+            showToast(`Se movieron ${formatCOP(moveAmt)} para cubrir el rojo.`);
+          });
+
+        // Inicio
+        render();
+      })();
+    </script>
+  </body>
+</html>

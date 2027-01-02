@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presupuesto Base 0 (Alternativa) — FinanzApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="0a8f189ecc4ee073===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#16A34A",
+              "on-success": "#272727",
+              danger: "#DC2626",
+              "on-danger": "#FFFFFF",
+              warning: "#D97706",
+              "on-warning": "#2A2A2A",
+              info: "#2563EB",
+              "on-info": "#FFFFFF",
+              outline: "#E2E8F0",
+              "outline-variant": "#CBD5E1",
+              "light-primary": "#121316",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#F1F3F5",
+              "light-on-primary-container": "#121316",
+              "light-secondary": "#475467",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#F2F4F7",
+              "light-on-secondary-container": "#1D2939",
+              "light-surface": "#FFFFFF",
+              "light-on-surface": "#101828",
+              "light-surface-variant": "#F8F9FA",
+              "light-on-surface-variant": "#667085",
+              "light-background": "#F2F4F7",
+              "light-on-background": "#101828",
+              "dark-primary": "#F8F9FA",
+              "dark-on-primary": "#121316",
+              "dark-primary-container": "#1E2229",
+              "dark-on-primary-container": "#F8F9FA",
+              "dark-secondary": "#98A2B3",
+              "dark-on-secondary": "#121316",
+              "dark-secondary-container": "#1F242F",
+              "dark-on-secondary-container": "#EAECF0",
+              "dark-surface": "#16191F",
+              "dark-on-surface": "#F8F9FA",
+              "dark-surface-variant": "#1F232B",
+              "dark-on-surface-variant": "#98A2B3",
+              "dark-background": "#0E1014",
+              "dark-on-background": "#F8F9FA",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "28px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-1.0px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.3px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", fontWeight: "600" },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+              "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "280ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+              "surface-exit": "cubic-bezier(0.4, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-light-background text-light-on-surface font-body min-h-[884px] flex justify-center selection:bg-light-primary selection:text-light-on-primary"
+    data-stitch-vh="min-h-[884px]===min-h-screen"
+  >
+    <!-- Mobile Device Shell Frame (390px max-width) -->
+    <div
+      class="w-full max-w-[390px] min-h-[884px] bg-light-background flex flex-col relative pb-24 shadow-2xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Status Bar -->
+      <header
+        class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-light-on-surface z-10"
+      >
+        <span class="font-headline text-label-lg font-semibold">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-[17px]"
+            >signal_cellular_alt</span
+          >
+          <span class="material-symbols-outlined text-[17px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px]"
+            >battery_full</span
+          >
+        </div>
+      </header>
+
+      <!-- Contextual Navigation Header -->
+      <div class="px-5 py-2 flex items-center justify-between">
+        <a
+          href="../home-movimientos/HomeMovimientos.html"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Volver al inicio"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >arrow_back_ios_new</span
+          >
+        </a>
+        <div class="text-center">
+          <h1
+            class="font-headline text-headline-sm font-bold text-light-on-surface leading-tight"
+            data-design-text-token="headline-sm"
+          >
+            Control Base 0
+          </h1>
+          <span
+            class="font-label text-label-sm text-light-on-surface-variant block"
+            >Cada peso con propósito</span
+          >
+        </div>
+        <button
+          type="button"
+          onclick="openIncomeSheet()"
+          class="w-10 h-10 rounded-full bg-light-surface border border-outline/70 flex items-center justify-center text-light-on-surface hover:bg-light-surface-variant transition-colors shadow-sm"
+          aria-label="Agregar ingreso extra"
+          title="Agregar ingreso en mano"
+        >
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+        </button>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="px-5 pt-2 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <!-- Period Selector: Quincena 1 | Quincena 2 (Base 0 quincenal) -->
+        <div
+          data-component-id="tabs-horizontal"
+          data-component-type="tabs"
+          data-component-variant="horizontal"
+          class="bg-light-surface-variant p-1 rounded-full border border-outline/60 grid grid-cols-2 gap-1"
+        >
+          <button
+            id="tab-q1"
+            type="button"
+            onclick="switchPeriod('q1')"
+            class="py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <span class="material-symbols-outlined text-[16px]"
+              >calendar_today</span
+            >
+            <span>Quincena 1 (1–15)</span>
+          </button>
+          <button
+            id="tab-q2"
+            type="button"
+            onclick="switchPeriod('q2')"
+            class="py-2 px-3 rounded-full text-light-on-surface hover:bg-light-surface/60 font-label text-label-md font-medium flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <span class="material-symbols-outlined text-[16px]"
+              >date_range</span
+            >
+            <span>Quincena 2 (16–30)</span>
+          </button>
+        </div>
+
+        <!-- Base 0 Equation & Status Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-light-surface w-full rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-outline/50 flex flex-col gap-3"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span
+                class="font-body text-body-sm text-light-on-surface-variant block"
+                data-design-text-token="body-sm"
+                >Dinero en mano · Quincena</span
+              >
+              <h2
+                id="income-total"
+                class="font-headline text-headline-lg-mobile font-bold text-light-primary tabular-nums mt-0.5"
+                data-design-text-token="headline-lg-mobile"
+              >
+                $2,000,000
+              </h2>
+            </div>
+            <div
+              id="base0-status-pill"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-on-success font-label text-label-sm font-semibold"
+            >
+              <span class="material-symbols-outlined text-[14px]"
+                >check_circle</span
+              >
+              <span id="base0-status-text">Base 0 lograda</span>
+            </div>
+          </div>
+
+          <!-- Equation Breakdown -->
+          <div
+            class="grid grid-cols-3 gap-2 pt-2.5 border-t border-outline/40 text-center"
+          >
+            <div class="bg-light-surface-variant rounded-md py-2 px-1 min-w-0">
+              <span
+                class="font-label text-label-sm text-light-on-surface-variant block"
+                >Asignado</span
+              >
+              <span
+                id="eq-assigned"
+                class="font-headline text-label-md font-bold text-light-primary tabular-nums"
+                >$2,000,000</span
+              >
+            </div>
+            <div class="bg-light-surface-variant rounded-md py-2 px-1 min-w-0">
+              <span
+                class="font-label text-label-sm text-light-on-surface-variant block"
+                >Gastado</span
+              >
+              <span
+                id="eq-spent"
+                class="font-headline text-label-md font-bold text-light-secondary tabular-nums"
+                >$1,320,000</span
+              >
+            </div>
+            <div class="bg-light-surface-variant rounded-md py-2 px-1 min-w-0">
+              <span
+                class="font-label text-label-sm text-light-on-surface-variant block"
+                >Sin asignar</span
+              >
+              <span
+                id="eq-unassigned"
+                class="font-headline text-label-md font-bold text-light-primary tabular-nums"
+                >$0</span
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Rule Alert Banner: "Cubre el rojo" (visible when any category is overspent) -->
+        <div
+          id="red-alert-banner"
+          class="bg-light-surface border border-danger/50 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div
+              class="w-8 h-8 rounded-full bg-danger text-on-danger flex items-center justify-center flex-shrink-0"
+            >
+              <span class="material-symbols-outlined text-[18px]">warning</span>
+            </div>
+            <div class="min-w-0">
+              <span
+                class="font-headline text-label-md font-bold text-danger block"
+                >1 categoría en rojo (-$50,000)</span
+              >
+              <span class="font-body text-body-sm text-light-on-surface block"
+                >Cúbrelo con saldo de otra bolsa</span
+              >
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="openCoverRedSheet(6)"
+            class="px-3 py-1.5 rounded-full bg-danger text-on-danger font-label text-label-sm font-semibold flex-shrink-0 hover:opacity-90"
+          >
+            Cubrir
+          </button>
+        </div>
+
+        <!-- Credit Card Reserve Callout (Base 0 rule: TC as payment method) -->
+        <article
+          class="bg-light-surface rounded-xl p-4 border border-outline/50 shadow-sm flex items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <div
+              class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center flex-shrink-0"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >credit_card</span
+              >
+            </div>
+            <div class="min-w-0">
+              <h3
+                class="font-headline text-body-md font-semibold text-light-on-surface truncate"
+              >
+                Reserva Pago TC (1 cuota)
+              </h3>
+              <span
+                class="font-body text-body-sm text-light-on-surface-variant block"
+                >Respaldo listo para tu extracto</span
+              >
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              id="tc-reserve-amount"
+              class="font-headline text-body-md font-bold text-light-primary tabular-nums block"
+              >$200,000</span
+            >
+            <span class="font-label text-label-sm text-light-on-surface-variant"
+              >Reservado</span
+            >
+          </div>
+        </article>
+
+        <!-- Grouped Categories Container -->
+        <section id="grouped-categories" class="flex flex-col gap-4">
+          <!-- Rendered dynamically by JS -->
+        </section>
+      </main>
+
+      <!-- Sticky Bottom Action Bar -->
+      <div
+        class="fixed bottom-0 w-full max-w-[390px] bg-light-surface border-t border-outline/60 px-5 py-3.5 flex items-center gap-3 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
+      >
+        <button
+          type="button"
+          onclick="openExpenseSheet()"
+          class="w-full py-3 px-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.98] transition-all"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >add_shopping_cart</span
+          >
+          <span data-design-text-token="label-lg">Registrar gasto Base 0</span>
+        </button>
+      </div>
+
+      <!-- Bottomsheet 1: Registrar Gasto Base 0 (with Medio de Pago: Débito vs TC 1 cuota) -->
+      <div
+        id="expense-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 hidden flex items-end justify-center"
+        onclick="if (event.target === this) closeExpenseSheet();"
+      >
+        <div
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 flex flex-col gap-4 shadow-2xl"
+        >
+          <div class="w-10 h-1 bg-outline-variant rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <h3
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Registrar gasto
+            </h3>
+            <button
+              type="button"
+              onclick="closeExpenseSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="exp-amount"
+              class="font-label text-label-md text-light-secondary"
+              >Monto del gasto</label
+            >
+            <div class="relative">
+              <span
+                class="absolute left-4 top-1/2 -translate-y-1/2 font-headline text-headline-md font-bold text-light-on-surface-variant"
+                >$</span
+              >
+              <input
+                id="exp-amount"
+                type="number"
+                step="5000"
+                min="0"
+                value="85000"
+                class="w-full pl-9 pr-4 py-3 rounded-md bg-light-surface-variant border border-outline font-headline text-headline-md font-bold text-light-primary tabular-nums focus:border-light-primary focus:ring-0"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="exp-category"
+              class="font-label text-label-md text-light-secondary"
+              >Bolsa a descontar</label
+            >
+            <select
+              id="exp-category"
+              class="w-full px-4 py-2.5 rounded-md bg-light-surface-variant border border-outline font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+            ></select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-secondary"
+              >Medio de pago</span
+            >
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="pay-debit"
+                onclick="setPaymentMethod('debit')"
+                class="py-2.5 px-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-md font-semibold flex items-center justify-center gap-1.5"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >account_balance_wallet</span
+                >
+                <span>Débito / Efectivo</span>
+              </button>
+              <button
+                type="button"
+                id="pay-tc"
+                onclick="setPaymentMethod('tc')"
+                class="py-2.5 px-3 rounded-md bg-light-surface-variant border border-outline text-light-on-surface font-label text-label-md font-medium flex items-center justify-center gap-1.5"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >credit_card</span
+                >
+                <span>TC (1 cuota)</span>
+              </button>
+            </div>
+            <p
+              id="tc-hint"
+              class="hidden font-body text-body-sm text-light-on-surface-variant bg-light-surface-variant rounded-md p-2.5 border border-outline/50"
+            >
+              El dinero saldrá de tu bolsa y se moverá automáticamente a
+              <strong>Reserva Pago TC</strong>.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="saveExpense()"
+            class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold"
+          >
+            Aplicar gasto
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottomsheet 2: Regla "Cubre el rojo" -->
+      <div
+        id="cover-red-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 hidden flex items-end justify-center"
+        onclick="if (event.target === this) closeCoverRedSheet();"
+      >
+        <div
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 flex flex-col gap-4 shadow-2xl"
+        >
+          <div class="w-10 h-1 bg-outline-variant rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span
+                class="font-label text-label-sm text-danger font-semibold block"
+                >Regla: Cubre el rojo</span
+              >
+              <h3
+                id="cover-red-title"
+                class="font-headline text-headline-sm font-bold text-light-on-surface"
+              >
+                Salidas y ocio (-$50,000)
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="closeCoverRedSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Elige de qué bolsa con saldo disponible tomarás el valor faltante
+            para devolver esta categoría a $0.
+          </p>
+
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="cover-source"
+              class="font-label text-label-md text-light-secondary"
+              >Tomar saldo desde</label
+            >
+            <select
+              id="cover-source"
+              class="w-full px-4 py-2.5 rounded-md bg-light-surface-variant border border-outline font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+            ></select>
+          </div>
+
+          <button
+            type="button"
+            onclick="executeCoverRed()"
+            class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold"
+          >
+            Cubrir faltante
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottomsheet 3: Ingreso Extra en Mano -->
+      <div
+        id="income-backdrop"
+        class="fixed inset-0 bg-light-primary/40 z-40 hidden flex items-end justify-center"
+        onclick="if (event.target === this) closeIncomeSheet();"
+      >
+        <div
+          class="w-full max-w-[390px] bg-light-surface rounded-t-xl p-6 flex flex-col gap-4 shadow-2xl"
+        >
+          <div class="w-10 h-1 bg-outline-variant rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <h3
+              class="font-headline text-headline-sm font-bold text-light-on-surface"
+            >
+              Ingreso extra en mano
+            </h3>
+            <button
+              type="button"
+              onclick="closeIncomeSheet()"
+              class="w-8 h-8 rounded-full bg-light-surface-variant flex items-center justify-center text-light-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="extra-inc-amount"
+              class="font-label text-label-md text-light-secondary"
+              >Monto recibido</label
+            >
+            <div class="relative">
+              <span
+                class="absolute left-4 top-1/2 -translate-y-1/2 font-headline text-headline-md font-bold text-light-on-surface-variant"
+                >$</span
+              >
+              <input
+                id="extra-inc-amount"
+                type="number"
+                step="50000"
+                min="0"
+                value="300000"
+                class="w-full pl-9 pr-4 py-3 rounded-md bg-light-surface-variant border border-outline font-headline text-headline-md font-bold text-light-primary tabular-nums focus:border-light-primary focus:ring-0"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label
+              for="extra-inc-dest"
+              class="font-label text-label-md text-light-secondary"
+              >Asignar a prioridad</label
+            >
+            <select
+              id="extra-inc-dest"
+              class="w-full px-4 py-2.5 rounded-md bg-light-surface-variant border border-outline font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+            ></select>
+          </div>
+
+          <button
+            type="button"
+            onclick="saveExtraIncome()"
+            class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold"
+          >
+            Sumar y asignar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentPeriod = "q1";
+      let paymentMethod = "debit";
+      let redTargetId = null;
+
+      const periodData = {
+        q1: {
+          income: 2000000,
+          tcReserve: 200000,
+          categories: [
+            {
+              id: 1,
+              group: "Fijos y Reservas",
+              name: "Arriendo (mitad reservada)",
+              icon: "home",
+              budget: 500000,
+              spent: 500000,
+              tag: "Reserva",
+            },
+            {
+              id: 2,
+              group: "Fijos y Reservas",
+              name: "Cuota préstamo bancario",
+              icon: "account_balance",
+              budget: 300000,
+              spent: 300000,
+              tag: "Deuda",
+            },
+            {
+              id: 3,
+              group: "Fijos y Reservas",
+              name: "Servicios públicos (+10% colchón)",
+              icon: "bolt",
+              budget: 150000,
+              spent: 120000,
+              tag: "Rollover +$30k",
+            },
+            {
+              id: 4,
+              group: "Variables y Control",
+              name: "Mercado",
+              icon: "shopping_cart",
+              budget: 400000,
+              spent: 250000,
+              tag: "Variable",
+            },
+            {
+              id: 5,
+              group: "Variables y Control",
+              name: "Transporte",
+              icon: "directions_car",
+              budget: 150000,
+              spent: 100000,
+              tag: "Variable",
+            },
+            {
+              id: 6,
+              group: "Variables y Control",
+              name: "Salidas y ocio",
+              icon: "celebration",
+              budget: 200000,
+              spent: 250000,
+              tag: "Excedido",
+            },
+            {
+              id: 7,
+              group: "Ahorro y Metas",
+              name: "Fondo de emergencia",
+              icon: "savings",
+              budget: 200000,
+              spent: 0,
+              tag: "Ahorro",
+            },
+            {
+              id: 8,
+              group: "Ahorro y Metas",
+              name: "Reserva anuales (SOAT / Viaje)",
+              icon: "flight",
+              budget: 100000,
+              spent: 0,
+              tag: "Meta",
+            },
+          ],
+        },
+        q2: {
+          income: 2000000,
+          tcReserve: 140000,
+          categories: [
+            {
+              id: 11,
+              group: "Fijos y Reservas",
+              name: "Arriendo (pago total mes)",
+              icon: "home",
+              budget: 500000,
+              spent: 0,
+              tag: "Quincena 2",
+            },
+            {
+              id: 12,
+              group: "Fijos y Reservas",
+              name: "Pago Deuda TC anterior",
+              icon: "credit_card",
+              budget: 250000,
+              spent: 250000,
+              tag: "Deuda",
+            },
+            {
+              id: 13,
+              group: "Variables y Control",
+              name: "Mercado",
+              icon: "shopping_cart",
+              budget: 450000,
+              spent: 140000,
+              tag: "Variable",
+            },
+            {
+              id: 14,
+              group: "Variables y Control",
+              name: "Transporte",
+              icon: "directions_car",
+              budget: 150000,
+              spent: 60000,
+              tag: "Variable",
+            },
+            {
+              id: 15,
+              group: "Variables y Control",
+              name: "Salidas y ocio",
+              icon: "celebration",
+              budget: 200000,
+              spent: 80000,
+              tag: "Variable",
+            },
+            {
+              id: 16,
+              group: "Ahorro y Metas",
+              name: "Fondo de emergencia",
+              icon: "savings",
+              budget: 300000,
+              spent: 0,
+              tag: "Ahorro",
+            },
+            {
+              id: 17,
+              group: "Ahorro y Metas",
+              name: "Inversión mensual",
+              icon: "trending_up",
+              budget: 150000,
+              spent: 0,
+              tag: "Inversión",
+            },
+          ],
+        },
+      };
+
+      function formatCOP(val) {
+        const sign = val < 0 ? "-" : "";
+        return sign + "$" + Math.abs(Math.round(val)).toLocaleString("en-US");
+      }
+
+      function switchPeriod(p) {
+        currentPeriod = p;
+        const t1 = document.getElementById("tab-q1");
+        const t2 = document.getElementById("tab-q2");
+        if (p === "q1") {
+          t1.className =
+            "py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-colors";
+          t2.className =
+            "py-2 px-3 rounded-full text-light-on-surface hover:bg-light-surface/60 font-label text-label-md font-medium flex items-center justify-center gap-1.5 transition-colors";
+        } else {
+          t2.className =
+            "py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-colors";
+          t1.className =
+            "py-2 px-3 rounded-full text-light-on-surface hover:bg-light-surface/60 font-label text-label-md font-medium flex items-center justify-center gap-1.5 transition-colors";
+        }
+        render();
+      }
+
+      function render() {
+        const state = periodData[currentPeriod];
+        const assigned = state.categories.reduce((s, c) => s + c.budget, 0);
+        const spent = state.categories.reduce((s, c) => s + c.spent, 0);
+        const unassigned = state.income - assigned;
+
+        document.getElementById("income-total").textContent = formatCOP(
+          state.income,
+        );
+        document.getElementById("eq-assigned").textContent =
+          formatCOP(assigned);
+        document.getElementById("eq-spent").textContent = formatCOP(spent);
+        document.getElementById("eq-unassigned").textContent =
+          formatCOP(unassigned);
+        document.getElementById("tc-reserve-amount").textContent = formatCOP(
+          state.tcReserve,
+        );
+
+        const pill = document.getElementById("base0-status-pill");
+        const pillText = document.getElementById("base0-status-text");
+        if (unassigned === 0) {
+          pill.className =
+            "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-on-success font-label text-label-sm font-semibold";
+          pillText.textContent = "Base 0 lograda";
+        } else if (unassigned > 0) {
+          pill.className =
+            "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning/15 text-on-warning font-label text-label-sm font-semibold";
+          pillText.textContent = "Falta asignar";
+        } else {
+          pill.className =
+            "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-danger/10 text-danger font-label text-label-sm font-semibold";
+          pillText.textContent = "Excedido";
+        }
+
+        const redCats = state.categories.filter((c) => c.budget - c.spent < 0);
+        const alertBanner = document.getElementById("red-alert-banner");
+        if (redCats.length > 0) {
+          const firstRed = redCats[0];
+          const deficit = firstRed.budget - firstRed.spent;
+          alertBanner.classList.remove("hidden");
+          alertBanner.querySelector("span.text-danger").textContent =
+            redCats.length +
+            (redCats.length === 1
+              ? " categoría en rojo ("
+              : " categorías en rojo (") +
+            formatCOP(deficit) +
+            ")";
+          alertBanner
+            .querySelector("button")
+            .setAttribute("onclick", `openCoverRedSheet(${firstRed.id})`);
+        } else {
+          alertBanner.classList.add("hidden");
+        }
+
+        const groups = [
+          "Fijos y Reservas",
+          "Variables y Control",
+          "Ahorro y Metas",
+        ];
+        const container = document.getElementById("grouped-categories");
+        container.innerHTML = groups
+          .map((gName) => {
+            const items = state.categories.filter((c) => c.group === gName);
+            if (!items.length) return "";
+            return `
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant font-semibold uppercase tracking-wider">${gName}</span>
+              <span class="font-label text-label-sm text-light-secondary">${items.length} bolsas</span>
+            </div>
+            ${items
+              .map((c) => {
+                const avail = c.budget - c.spent;
+                const pct =
+                  c.budget > 0
+                    ? Math.min(100, Math.round((c.spent / c.budget) * 100))
+                    : 0;
+                const isRed = avail < 0;
+                const barColor = isRed
+                  ? "bg-danger"
+                  : pct >= 85
+                    ? "bg-warning"
+                    : "bg-light-primary";
+                const availBadge = isRed
+                  ? `<button type="button" onclick="openCoverRedSheet(${c.id})" class="px-2.5 py-0.5 rounded-full bg-danger text-on-danger font-label text-label-sm font-semibold flex-shrink-0 whitespace-nowrap">En rojo: ${formatCOP(avail)}</button>`
+                  : `<span class="px-2.5 py-0.5 rounded-full bg-success/15 text-on-success font-label text-label-sm font-semibold tabular-nums flex-shrink-0">Queda: ${formatCOP(avail)}</span>`;
+
+                return `
+                <article class="bg-light-surface rounded-xl p-4 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] border ${isRed ? "border-danger/40" : "border-outline/50"} flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-light-surface-variant border border-outline/50 flex items-center justify-center ${isRed ? "text-danger" : "text-light-primary"} flex-shrink-0">
+                        <span class="material-symbols-outlined text-[20px]">${c.icon}</span>
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="font-headline text-body-md font-semibold text-light-on-surface truncate">${c.name}</h3>
+                        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${formatCOP(c.spent)} de ${formatCOP(c.budget)}</span>
+                      </div>
+                    </div>
+                    ${availBadge}
+                  </div>
+                  <div class="w-full bg-light-surface-variant h-2 rounded-full overflow-hidden">
+                    <div class="${barColor} h-full rounded-full transition-all duration-state-change" style="width: ${pct}%"></div>
+                  </div>
+                </article>
+              `;
+              })
+              .join("")}
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      function openExpenseSheet() {
+        const state = periodData[currentPeriod];
+        const sel = document.getElementById("exp-category");
+        sel.innerHTML = state.categories
+          .map((c) => {
+            const avail = c.budget - c.spent;
+            return `<option value="${c.id}">${c.name} (${formatCOP(avail)})</option>`;
+          })
+          .join("");
+        document.getElementById("expense-backdrop").classList.remove("hidden");
+      }
+      function closeExpenseSheet() {
+        document.getElementById("expense-backdrop").classList.add("hidden");
+      }
+      function setPaymentMethod(method) {
+        paymentMethod = method;
+        const dBtn = document.getElementById("pay-debit");
+        const tBtn = document.getElementById("pay-tc");
+        const hint = document.getElementById("tc-hint");
+        if (method === "debit") {
+          dBtn.className =
+            "py-2.5 px-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-md font-semibold flex items-center justify-center gap-1.5";
+          tBtn.className =
+            "py-2.5 px-3 rounded-md bg-light-surface-variant border border-outline text-light-on-surface font-label text-label-md font-medium flex items-center justify-center gap-1.5";
+          hint.classList.add("hidden");
+        } else {
+          tBtn.className =
+            "py-2.5 px-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-md font-semibold flex items-center justify-center gap-1.5";
+          dBtn.className =
+            "py-2.5 px-3 rounded-md bg-light-surface-variant border border-outline text-light-on-surface font-label text-label-md font-medium flex items-center justify-center gap-1.5";
+          hint.classList.remove("hidden");
+        }
+      }
+      function saveExpense() {
+        const state = periodData[currentPeriod];
+        const catId = parseInt(
+          document.getElementById("exp-category").value,
+          10,
+        );
+        const amt = Math.max(
+          0,
+          parseInt(document.getElementById("exp-amount").value || "0", 10),
+        );
+        const cat = state.categories.find((c) => c.id === catId);
+        if (cat && amt > 0) {
+          cat.spent += amt;
+          if (paymentMethod === "tc") {
+            state.tcReserve += amt;
+          }
+          render();
+        }
+        closeExpenseSheet();
+      }
+
+      function openCoverRedSheet(catId) {
+        const state = periodData[currentPeriod];
+        const target = state.categories.find((c) => c.id === catId);
+        if (!target) return;
+        redTargetId = catId;
+        const deficit = target.budget - target.spent;
+        document.getElementById("cover-red-title").textContent =
+          `${target.name} (${formatCOP(deficit)})`;
+        const sel = document.getElementById("cover-source");
+        const sources = state.categories.filter(
+          (c) => c.id !== catId && c.budget - c.spent > 0,
+        );
+        sel.innerHTML = sources
+          .map(
+            (c) =>
+              `<option value="${c.id}">${c.name} (Queda: ${formatCOP(c.budget - c.spent)})</option>`,
+          )
+          .join("");
+        document
+          .getElementById("cover-red-backdrop")
+          .classList.remove("hidden");
+      }
+      function closeCoverRedSheet() {
+        document.getElementById("cover-red-backdrop").classList.add("hidden");
+      }
+      function executeCoverRed() {
+        const state = periodData[currentPeriod];
+        const target = state.categories.find((c) => c.id === redTargetId);
+        const srcId = parseInt(
+          document.getElementById("cover-source").value,
+          10,
+        );
+        const src = state.categories.find((c) => c.id === srcId);
+        if (target && src) {
+          const needed = Math.max(0, target.spent - target.budget);
+          const avail = Math.max(0, src.budget - src.spent);
+          const transfer = Math.min(needed, avail);
+          src.budget -= transfer;
+          target.budget += transfer;
+          render();
+        }
+        closeCoverRedSheet();
+      }
+
+      function openIncomeSheet() {
+        const state = periodData[currentPeriod];
+        const sel = document.getElementById("extra-inc-dest");
+        sel.innerHTML = state.categories
+          .map((c) => `<option value="${c.id}">${c.name}</option>`)
+          .join("");
+        document.getElementById("income-backdrop").classList.remove("hidden");
+      }
+      function closeIncomeSheet() {
+        document.getElementById("income-backdrop").classList.add("hidden");
+      }
+      function saveExtraIncome() {
+        const state = periodData[currentPeriod];
+        const amt = Math.max(
+          0,
+          parseInt(
+            document.getElementById("extra-inc-amount").value || "0",
+            10,
+          ),
+        );
+        const destId = parseInt(
+          document.getElementById("extra-inc-dest").value,
+          10,
+        );
+        const dest = state.categories.find((c) => c.id === destId);
+        if (amt > 0 && dest) {
+          state.income += amt;
+          dest.budget += amt;
+          render();
+        }
+        closeIncomeSheet();
+      }
+
+      render();
+    </script>
+  </body>
+</html>
